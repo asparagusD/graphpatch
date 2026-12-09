@@ -2,7 +2,7 @@ import { cleanup, render, screen } from '@testing-library/react';
 import { afterEach, describe, expect, it } from 'vitest';
 import committedMeta from '../../public/model/meta.json';
 import { parseMeta } from '../model/meta';
-import { REPOSITORY_URL, ValidityNote } from './ValidityNote';
+import { ValidityNote } from './ValidityNote';
 
 const meta = parseMeta(structuredClone(committedMeta));
 
@@ -43,12 +43,10 @@ describe('ValidityNote', () => {
     expect(screen.getByText(/mean absolute error/).textContent).not.toContain('single-band');
   });
 
-  it('links to the repository only (no paper citation)', () => {
+  it('has no links and no mention of the repository or a paper', () => {
     render(<ValidityNote N={25} scope={meta.scope} />);
-    const links = screen.getAllByRole('link');
-    expect(links).toHaveLength(1);
-    expect(links[0]?.getAttribute('href')).toBe(REPOSITORY_URL);
-    expect(REPOSITORY_URL).toBe('https://github.com/asparagusD/graphpatch');
-    expect(document.body.textContent).not.toMatch(/paper|IEEE|doi/i);
+    expect(screen.queryAllByRole('link')).toHaveLength(0);
+    expect(document.body.innerHTML).not.toMatch(/github|graphpatch\.git|asparagusD/i);
+    expect(document.body.textContent).not.toMatch(/paper|IEEE|doi|source code|repository/i);
   });
 });

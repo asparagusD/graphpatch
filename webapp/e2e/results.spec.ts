@@ -123,7 +123,7 @@ test('on 25×25 the scope notice says that grid also saw multi-band antennas', a
   await expect(page.getByRole('note')).toContainText('25×25 training data included multi-band antennas');
 });
 
-test('the validity note shows the selected grid’s test MAE and links to the repository', async ({ page }) => {
+test('the validity note shows the selected grid’s test MAE and no repository link', async ({ page }) => {
   await open(page);
   const note = page.getByRole('region', { name: 'About this prediction' });
   await expect(note).toContainText(
@@ -133,5 +133,6 @@ test('the validity note shows the selected grid’s test MAE and links to the re
   await expect(note).toContainText(
     'Test error on 45×45: 0.31 dB mean absolute error over 500 test antennas (single-band and non-functioning only).',
   );
-  await expect(note.getByRole('link')).toHaveAttribute('href', 'https://github.com/asparagusD/graphpatch');
+  await expect(note.getByRole('link')).toHaveCount(0);
+  expect(await page.content()).not.toMatch(/github\.com|asparagusD/i);
 });
