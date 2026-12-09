@@ -25,13 +25,3 @@
 .validity-metric {
   font-weight: 600;
 }
-
-.validity-link {
-  color: var(--text);
-  text-decoration-color: var(--text-muted);
-  text-underline-offset: 3px;
-}
-
-.validity-link:hover {
-  text-decoration-color: var(--text);
-}

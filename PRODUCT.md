@@ -43,7 +43,7 @@ One 587,129-parameter GATv2 graph neural network covers five pixel resolutions (
 - **Name:** GraphPatch.
 - **Feel (from the brief):** precise, calm, scientific-instrument quality; trustworthy rather than playful. Dark and light themes.
 - **Voice:** factual and measured. Scope warnings inform; they do not alarm.
-- **Paper:** under review; do not cite it or claim publication. Link only to the GitHub repository.
+- **Paper:** under review; do not cite it or claim publication. The site has no external links (no repository link either).
 
 ## Evidence on Hand
 

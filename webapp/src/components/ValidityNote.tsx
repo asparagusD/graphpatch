@@ -1,14 +1,12 @@
 /**
  * Domain-of-validity note (PRODUCT.md "Honest scope over impressive output"): what the model learned,
  * where it may not hold, that it is a surrogate, and the selected grid's test error from
- * meta.json → scope.test. Calm, factual; links only to the repository (the paper is under review and
- * is not cited, PRODUCT.md).
+ * meta.json → scope.test. Calm, factual; no external links (the paper is under review and is not
+ * cited, PRODUCT.md).
  */
 import { useId } from 'react';
 import type { ModelMeta } from '../model/meta';
 import './ValidityNote.css';
-
-export const REPOSITORY_URL = 'https://github.com/asparagusD/graphpatch';
 
 export interface ValidityNoteProps {
   N: number;
@@ -40,11 +38,6 @@ export function ValidityNote({ N, scope }: ValidityNoteProps) {
           {`Test error on ${grid}: ${test.test_mae_db.toFixed(2)} dB mean absolute error over ${test.n_test.toLocaleString('en-US')} test antennas${balanced ? ' (single-band and non-functioning only)' : ''}.`}
         </p>
       )}
-      <p>
-        <a className="validity-link" href={REPOSITORY_URL}>
-          Source code and training notebooks on GitHub
-        </a>
-      </p>
     </section>
   );
 }
