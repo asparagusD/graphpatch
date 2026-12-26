@@ -4573,9 +4573,9 @@
   {
    "path": "notebooks/chunk57_two_phase_replay_12x12.ipynb",
    "type": "notebook",
-   "size": 1152695,
+   "size": 644348,
    "chunk": 57,
-   "sha": "cc037581fbea89ddd20e0d9a3e2c44e23c528313",
+   "sha": "f7a451964cf835bf0558379a47430400ac4f30fb",
    "cells": 27,
    "code_cells": 13,
    "src_imports": [
@@ -4606,8 +4606,8 @@
     "ch57_test_predictions.npz",
     "ch57_{}_p1.pt"
    ],
-   "summary": "Repeats Chunk 56's two-phase air/RO3006 fine-tuning with RO3006 12x12 replayed in Phase 2 (16 RO3006 12x12 + 16 RO3006 35x35 + 32 air 25x25), because Chunk 56 forgot 12x12. Saves the Phase 1 and Phase 2 models separately, restarts the optimiser per phase, and scores both models on the Chunk 55 and air 25x25 test sets, with a forgetting check (S5) and a comparison with Chunk 56 (S6). Controls: no substrate input, and random start. By default only Phase 1 of the main model is trained (about 35 min) and section 8b reports its test MSE and MAE; the full study is optional. Only Phase 1 has been run: test MSE/MAE 0.981/0.317 on RO3006 12x12 (average curve 1.260/0.384) and 1.410/0.390 on air 25x25 (theta_0 1.318/0.374); no functioning RO3006 antenna is predicted below -10 dB.",
-   "summary_sha": "cc037581fbea89ddd20e0d9a3e2c44e23c528313"
+   "summary": "Repeats Chunk 56's two-phase air/RO3006 fine-tuning with RO3006 12x12 replayed in Phase 2 (16 RO3006 12x12 + 16 RO3006 35x35 + 32 air 25x25), because Chunk 56 forgot 12x12. Saves the Phase 1 and Phase 2 models separately, restarts the optimiser per phase, and scores both models on the Chunk 55 and air 25x25 test sets, with a forgetting check (S5) and a comparison with Chunk 56 (S6). Controls: no substrate input, and random start. By default only Phase 1 of the main model is trained (about 35 min) and section 8b reports its test MSE and MAE; the full study is optional. Only Phase 1 has been run. With substrate input: test MSE/MAE 0.981/0.317 on RO3006 12x12 (average curve 1.260/0.384) and 1.410/0.390 on air 25x25 (theta_0 1.318/0.374); no functioning RO3006 antenna is predicted below -10 dB. Without it (stopped early, epoch 14 kept): 1.062/0.346 and 1.434/0.398.",
+   "summary_sha": "f7a451964cf835bf0558379a47430400ac4f30fb"
   },
   {
    "path": "notebooks/chunk_prereq_multigrid_cache.ipynb",
@@ -4669,9 +4669,9 @@
   {
    "path": "notebooks/ro3006_test_results_table.png",
    "type": "other",
-   "size": 167531,
+   "size": 213868,
    "chunk": null,
-   "sha": "15d5ce80c0d1a0ca7a2eadc8cbf985d62663a6ad",
+   "sha": "30fd5d7071818214d407d7c45989b21243ce1e46",
    "summary": "",
    "summary_sha": null
   },
