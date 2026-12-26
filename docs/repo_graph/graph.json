@@ -759,9 +759,9 @@
   {
    "path": "PRODUCT.md",
    "type": "markdown",
-   "size": 5867,
+   "size": 5891,
    "chunk": null,
-   "sha": "05ac5329c7eb9c718c41d35ad0a4df88b0ed0e35",
+   "sha": "8179654a262aa58d14512aee4aea80b0a885f89d",
    "summary": "Product record for GraphPatch (Impeccable init): users (RF researchers, students, reviewers of the paper under review), purpose (instant in-browser |S11| prediction from a painted pattern), positioning (one 587k-parameter GATv2 for five grids, client-side, single-band scope), constraints (static, offline, WCAG AA, 1e-4 dB parity), brand commitments, evidence (Chunk 52 per-grid test error and Chunk 53 CNN comparison) and product principles.",
    "summary_sha": "05ac5329c7eb9c718c41d35ad0a4df88b0ed0e35"
   },
@@ -777,9 +777,9 @@
   {
    "path": "README.md",
    "type": "markdown",
-   "size": 24252,
+   "size": 26419,
    "chunk": null,
-   "sha": "1b041f8b5a39935abae4c4daa9946d9482b34588",
+   "sha": "920949f11dda09690e213afed38ddf5ec3dca31a",
    "summary": "Project README for GraphPatch: a Web app section (live link https://asparagusd.github.io/graphpatch/, the deployed ch52_bal_ft45_s0 model, Chunk 52 accuracy, parity and speed, links to webapp/README.md and the docs), then the research: problem and data (five grids, 201-point |S11| from alternate.m simulations), graph representation, GATv2 architecture, model lineage up to the Chunk 44/45/50 natural-distribution models, the Gupta et al. CNN baseline, a research log of every notebook, source modules, conventions (Drive paths still MyDrive/antenna_gnn/) and known caveats. It predates Chunks 51-53 in its headline table (it names ch44_ft15_from4_replay_p100_s0 as the final five-grid model).",
    "summary_sha": "1b041f8b5a39935abae4c4daa9946d9482b34588"
   },
@@ -2368,6 +2368,15 @@
    "summary_sha": null
   },
   {
+   "path": "artifact:seed_mask_{}_ro3006.npy",
+   "type": "artifact",
+   "size": null,
+   "chunk": 55,
+   "external": true,
+   "summary": "",
+   "summary_sha": null
+  },
+  {
    "path": "artifact:seed_stability_ch22.csv",
    "type": "artifact",
    "size": null,
@@ -2460,11 +2469,11 @@
   {
    "path": "docs/repo_graph/REPO_MAP.md",
    "type": "markdown",
-   "size": 22774,
+   "size": 23063,
    "chunk": null,
-   "sha": "aaf69716388c927cde30c16a45bb68491bf1a0fa",
-   "summary": "Human-readable repository map: Mermaid diagrams of the model lineage (deployed Chunk 52 chain best_model -> bal_ft12 -> bal_ft15 -> bal_ft35 -> bal_ft45, with Chunk 51 data and Chunk 53 CNN comparison, plus the earlier natural-distribution lineage), src/ module dependencies and the planned web-app data flow; a table of every notebook through Chunk 54; the browser model assets and golden fixtures; and the files and exact graph-builder specification the web app depends on.",
-   "summary_sha": "aaf69716388c927cde30c16a45bb68491bf1a0fa"
+   "sha": "e58361ba310e1317e500ff39cf2e2407cc14d28e",
+   "summary": "Human-readable repository map: Mermaid diagrams of the model lineage (deployed Chunk 52 chain best_model -> bal_ft12 -> bal_ft15 -> bal_ft35 -> bal_ft45, with Chunk 51 data and Chunk 53 CNN comparison, plus the earlier natural-distribution lineage), src/ module dependencies and the planned web-app data flow; a table of every notebook through Chunk 55; the browser model assets and golden fixtures; and the files and exact graph-builder specification the web app depends on.",
+   "summary_sha": "e58361ba310e1317e500ff39cf2e2407cc14d28e"
   },
   {
    "path": "docs/repo_graph/graph.json",
@@ -4266,6 +4275,30 @@
    "summary_sha": "189b8907758386995d318abb8a71ae0f774cf6a8"
   },
   {
+   "path": "notebooks/chunk55_ro3006_balanced_data.ipynb",
+   "type": "notebook",
+   "size": 40668,
+   "chunk": 55,
+   "sha": "97b2e90826c6774b53bb2cabcbc1003d62ce3980",
+   "cells": 29,
+   "code_cells": 14,
+   "src_imports": [
+    "src/feed_component.py",
+    "src/model.py"
+   ],
+   "reads": [
+    "s11_mean.npy",
+    "s11_std.npy",
+    "sample_{}.pt"
+   ],
+   "writes": [
+    "sample_{}.pt",
+    "seed_mask_{}_ro3006.npy"
+   ],
+   "summary": "Selects and preprocesses balanced RO3006 (eps_r 6.15, inset-fed) datasets from the 9,999 12x12 and 10,000 35x35 pool in Drive's 'fine-tuning dataset/new dataset': Chunk 51 classification, pattern de-duplication, 2,500 single-band functioning + 2,500 non-functioning per grid, 4,000/500/500 splits each exactly 50% functioning. Builds graphs with the frozen builder, new seed masks and a stored feed_component 6th feature, because the air feed pixel lies in the inset notch and AppendFeedComponentFeature would return zeros. Trains nothing.",
+   "summary_sha": "97b2e90826c6774b53bb2cabcbc1003d62ce3980"
+  },
+  {
    "path": "notebooks/chunk_prereq_multigrid_cache.ipynb",
    "type": "notebook",
    "size": 7221,
@@ -4698,9 +4731,9 @@
   {
    "path": "webapp/e2e/results.spec.ts",
    "type": "typescript",
-   "size": 5675,
+   "size": 5688,
    "chunk": null,
-   "sha": "1a7fff44ba13ed9ef62ef1d38727cc1c132a29be",
+   "sha": "fa433154a579f706166048f833fe632690558dea",
    "summary": "Playwright tests of C5.4 using the e2e test hook: results panel values (functioning, resonance, depth, band count, bandwidth and range) match analyse() of fixture 25x25 rand-fill70; the scope notice appears for a synthetic 2-band curve (band_vectors.json) and is absent for the real single-band prediction of 35x35 rand-fill70; the 25x25 wording; the validity note's per-grid MAE and repository link (github.com/asparagusD/graphpatch).",
    "summary_sha": "1a7fff44ba13ed9ef62ef1d38727cc1c132a29be"
   },
@@ -5193,27 +5226,27 @@
   {
    "path": "webapp/src/components/ValidityNote.css",
    "type": "other",
-   "size": 847,
+   "size": 667,
    "chunk": null,
-   "sha": "f0e05d6fc341d4f77b820a47ddd9d9a55ad56e1b",
+   "sha": "51f2d9c78cacc4d6acb7bb23770230945e821300",
    "summary": "Validity note styles: ruled section under the results, uppercase heading, small body text capped at 60ch per paragraph, bold test-error line, underlined repository link.",
    "summary_sha": "f0e05d6fc341d4f77b820a47ddd9d9a55ad56e1b"
   },
   {
    "path": "webapp/src/components/ValidityNote.test.tsx",
    "type": "typescript",
-   "size": 2451,
+   "size": 2388,
    "chunk": null,
-   "sha": "bfe2b4c2d1c0dba4369702a0c8fc8cce6ac91c4b",
+   "sha": "df2fe230be085e32c0c6d32730cc053dd872ff6a",
    "summary": "Vitest tests of ValidityNote: the stated training facts and surrogate caveat, per-grid test MAE and test-set size from meta.json for all five grids, the balanced-test-set caveat, and a single repository link (github.com/asparagusD/graphpatch) with no paper citation.",
    "summary_sha": "bfe2b4c2d1c0dba4369702a0c8fc8cce6ac91c4b"
   },
   {
    "path": "webapp/src/components/ValidityNote.tsx",
    "type": "typescript",
-   "size": 2004,
+   "size": 1769,
    "chunk": null,
-   "sha": "5aedf89150d5510d7e8312b9e23234f2f223a937",
+   "sha": "15aaf9847c2b27703090face369707fe19b2c395",
    "summary": "'About this prediction' note: surrogate not full-wave; trained on randomly generated pixel antennas (five grids, 1-4 GHz, fixed patch and feed); 12/15/35/45 single-band and non-functioning only; hand-drawn shapes may be out of distribution; the selected grid's test MAE from meta.json scope.test; link to the GitHub repository (https://github.com/asparagusD/graphpatch) only.",
    "summary_sha": "5aedf89150d5510d7e8312b9e23234f2f223a937"
   },
@@ -8329,11 +8362,51 @@
   },
   {
    "source": "notebooks/chunk54_independent_replay_finetune.ipynb",
+   "target": "notebooks/chunk55_ro3006_balanced_data.ipynb",
+   "kind": "precedes"
+  },
+  {
+   "source": "notebooks/chunk54_independent_replay_finetune.ipynb",
    "target": "src/feed_component.py",
    "kind": "imports"
   },
   {
    "source": "notebooks/chunk54_independent_replay_finetune.ipynb",
+   "target": "src/model.py",
+   "kind": "imports"
+  },
+  {
+   "source": "notebooks/chunk55_ro3006_balanced_data.ipynb",
+   "target": "artifact:s11_mean.npy",
+   "kind": "reads"
+  },
+  {
+   "source": "notebooks/chunk55_ro3006_balanced_data.ipynb",
+   "target": "artifact:s11_std.npy",
+   "kind": "reads"
+  },
+  {
+   "source": "notebooks/chunk55_ro3006_balanced_data.ipynb",
+   "target": "artifact:sample_{}.pt",
+   "kind": "produces"
+  },
+  {
+   "source": "notebooks/chunk55_ro3006_balanced_data.ipynb",
+   "target": "artifact:sample_{}.pt",
+   "kind": "reads"
+  },
+  {
+   "source": "notebooks/chunk55_ro3006_balanced_data.ipynb",
+   "target": "artifact:seed_mask_{}_ro3006.npy",
+   "kind": "writes"
+  },
+  {
+   "source": "notebooks/chunk55_ro3006_balanced_data.ipynb",
+   "target": "src/feed_component.py",
+   "kind": "imports"
+  },
+  {
+   "source": "notebooks/chunk55_ro3006_balanced_data.ipynb",
    "target": "src/model.py",
    "kind": "imports"
   },
