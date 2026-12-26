@@ -280,6 +280,7 @@ flowchart LR
 | 54 | `chunk54_independent_replay_finetune` | Independent per-grid fine-tunes from θ₀ (each minibatch 32 target + 32 25×25); vs zero-shot, Gupta CNN and the Chunk 52 chain | `ch54_ind_ft{12,15,35,45}_*.pt`, `ch54_*`, `ch54_table_gatv2_vs_cnn.{png,pdf}` |
 | 55 | `chunk55_ro3006_balanced_data` | RO3006 (inset-fed) 12×12 / 35×35: 5,000 per grid, exactly 50% functioning, preprocessed to graphs; trains nothing | `processed_{N}x{N}_ro3006.zip`, `ch55_{N}x{N}_ro3006_{train,val,test}.json`, `seed_mask_{N}_ro3006.npy`, `ch55_manifest.parquet` |
 | 56 | `chunk56_two_substrate_gatv2` | One GATv2 for air and RO3006: θ₀ + substrate input, RO3006-specific normalisation, 25×25 air replay; two phases (12×12, then 35×35); controls without the input and from scratch. 12×12 is forgotten in Phase 2 | `ch56_{both,nosub,scratch}_s*.pt` (best_model →), `ch56_*` |
+| 57 | `chunk57_two_phase_replay_12x12` | Chunk 56 with RO3006 12×12 replayed in Phase 2 to stop the forgetting; Phase 1 and Phase 2 models saved and scored separately (not run yet) | `ch57_{both,nosub,scratch}_s*{_p1,}.pt` (best_model →), `ch57_*` |
 | — | `chunk_prereq_multigrid_cache` | Raw `.mat` → per-grid tensor caches (before Chunk 5) | `raw_cache_{N}x{N}.pt` |
 | — | `chunk_seed_stability` | 5-seed stability of Chunk 22/23 findings | `stability/*.pt`, `seed_stability_ch2{2,3}.csv` |
 | — | `cleanup_v1_artifacts` | Quarantine invalid v1.0 fine-tune artifacts (before Chunk 12) | `v1_cleanup_report.json` |
