@@ -2143,6 +2143,123 @@
    "summary_sha": null
   },
   {
+   "path": "artifact:ch55_{}_{}.json",
+   "type": "artifact",
+   "size": null,
+   "chunk": 55,
+   "external": true,
+   "summary": "",
+   "summary_sha": null
+  },
+  {
+   "path": "artifact:ch56_curves.csv",
+   "type": "artifact",
+   "size": null,
+   "chunk": 56,
+   "external": true,
+   "summary": "",
+   "summary_sha": null
+  },
+  {
+   "path": "artifact:ch56_curves.png",
+   "type": "artifact",
+   "size": null,
+   "chunk": 56,
+   "external": true,
+   "summary": "",
+   "summary_sha": null
+  },
+  {
+   "path": "artifact:ch56_examples.png",
+   "type": "artifact",
+   "size": null,
+   "chunk": 56,
+   "external": true,
+   "summary": "",
+   "summary_sha": null
+  },
+  {
+   "path": "artifact:ch56_metrics.csv",
+   "type": "artifact",
+   "size": null,
+   "chunk": 56,
+   "external": true,
+   "summary": "",
+   "summary_sha": null
+  },
+  {
+   "path": "artifact:ch56_paired.csv",
+   "type": "artifact",
+   "size": null,
+   "chunk": 56,
+   "external": true,
+   "summary": "",
+   "summary_sha": null
+  },
+  {
+   "path": "artifact:ch56_per_sample.parquet",
+   "type": "artifact",
+   "size": null,
+   "chunk": 56,
+   "external": true,
+   "summary": "",
+   "summary_sha": null
+  },
+  {
+   "path": "artifact:ch56_report.md",
+   "type": "artifact",
+   "size": null,
+   "chunk": 56,
+   "external": true,
+   "summary": "",
+   "summary_sha": null
+  },
+  {
+   "path": "artifact:ch56_ro3006_s11_mean.npy",
+   "type": "artifact",
+   "size": null,
+   "chunk": 56,
+   "external": true,
+   "summary": "",
+   "summary_sha": null
+  },
+  {
+   "path": "artifact:ch56_ro3006_s11_std.npy",
+   "type": "artifact",
+   "size": null,
+   "chunk": 56,
+   "external": true,
+   "summary": "",
+   "summary_sha": null
+  },
+  {
+   "path": "artifact:ch56_runs.csv",
+   "type": "artifact",
+   "size": null,
+   "chunk": 56,
+   "external": true,
+   "summary": "",
+   "summary_sha": null
+  },
+  {
+   "path": "artifact:ch56_test_predictions.npz",
+   "type": "artifact",
+   "size": null,
+   "chunk": 56,
+   "external": true,
+   "summary": "",
+   "summary_sha": null
+  },
+  {
+   "path": "artifact:ch56_{}.pt",
+   "type": "artifact",
+   "size": null,
+   "chunk": 56,
+   "external": true,
+   "summary": "",
+   "summary_sha": null
+  },
+  {
    "path": "artifact:cnn_split_indices.json",
    "type": "artifact",
    "size": null,
@@ -2469,11 +2586,11 @@
   {
    "path": "docs/repo_graph/REPO_MAP.md",
    "type": "markdown",
-   "size": 23063,
+   "size": 23330,
    "chunk": null,
-   "sha": "e58361ba310e1317e500ff39cf2e2407cc14d28e",
-   "summary": "Human-readable repository map: Mermaid diagrams of the model lineage (deployed Chunk 52 chain best_model -> bal_ft12 -> bal_ft15 -> bal_ft35 -> bal_ft45, with Chunk 51 data and Chunk 53 CNN comparison, plus the earlier natural-distribution lineage), src/ module dependencies and the planned web-app data flow; a table of every notebook through Chunk 55; the browser model assets and golden fixtures; and the files and exact graph-builder specification the web app depends on.",
-   "summary_sha": "e58361ba310e1317e500ff39cf2e2407cc14d28e"
+   "sha": "c86ba95184ea0354ebcd1bef2471e66bf72e0dea",
+   "summary": "Human-readable repository map: Mermaid diagrams of the model lineage (deployed Chunk 52 chain best_model -> bal_ft12 -> bal_ft15 -> bal_ft35 -> bal_ft45, with Chunk 51 data and Chunk 53 CNN comparison, plus the earlier natural-distribution lineage), src/ module dependencies and the planned web-app data flow; a table of every notebook through Chunk 56; the browser model assets and golden fixtures; and the files and exact graph-builder specification the web app depends on.",
+   "summary_sha": "c86ba95184ea0354ebcd1bef2471e66bf72e0dea"
   },
   {
    "path": "docs/repo_graph/graph.json",
@@ -4277,9 +4394,9 @@
   {
    "path": "notebooks/chunk55_ro3006_balanced_data.ipynb",
    "type": "notebook",
-   "size": 40668,
+   "size": 386694,
    "chunk": 55,
-   "sha": "97b2e90826c6774b53bb2cabcbc1003d62ce3980",
+   "sha": "c9f981ca77a6ab90670338c262dad27ff90e0c26",
    "cells": 29,
    "code_cells": 14,
    "src_imports": [
@@ -4296,7 +4413,45 @@
     "seed_mask_{}_ro3006.npy"
    ],
    "summary": "Selects and preprocesses balanced RO3006 (eps_r 6.15, inset-fed) datasets from the 9,999 12x12 and 10,000 35x35 pool in Drive's 'fine-tuning dataset/new dataset': Chunk 51 classification, pattern de-duplication, 2,500 single-band functioning + 2,500 non-functioning per grid, 4,000/500/500 splits each exactly 50% functioning. Builds graphs with the frozen builder, new seed masks and a stored feed_component 6th feature, because the air feed pixel lies in the inset notch and AppendFeedComponentFeature would return zeros. Trains nothing.",
-   "summary_sha": "97b2e90826c6774b53bb2cabcbc1003d62ce3980"
+   "summary_sha": "c9f981ca77a6ab90670338c262dad27ff90e0c26"
+  },
+  {
+   "path": "notebooks/chunk56_two_substrate_gatv2.ipynb",
+   "type": "notebook",
+   "size": 37613,
+   "chunk": 56,
+   "sha": "a9c49066d1771016b4046c659523eabdff44bb2b",
+   "cells": 25,
+   "code_cells": 12,
+   "src_imports": [
+    "src/feed_component.py",
+    "src/model.py"
+   ],
+   "reads": [
+    "best_model.pt",
+    "ch55_{}_{}.json",
+    "indices.json",
+    "processed_{}.zip",
+    "s11_mean.npy",
+    "s11_std.npy",
+    "sample_{}.pt"
+   ],
+   "writes": [
+    "ch56_curves.csv",
+    "ch56_curves.png",
+    "ch56_examples.png",
+    "ch56_metrics.csv",
+    "ch56_paired.csv",
+    "ch56_per_sample.parquet",
+    "ch56_report.md",
+    "ch56_ro3006_s11_mean.npy",
+    "ch56_ro3006_s11_std.npy",
+    "ch56_runs.csv",
+    "ch56_test_predictions.npz",
+    "ch56_{}.pt"
+   ],
+   "summary": "Trains one GATv2 for air and RO3006 from best_model.pt widened with zero columns for the feed component and a substrate input (air 0, RO3006 1). Batches are 16 RO3006 12x12 + 16 RO3006 35x35 + 32 air 25x25; RO3006 targets use their own mean per frequency and one shared std, air keeps the canonical statistics. Controls: no substrate input, and random start on RO3006 only. Resumable; scores the Chunk 55 and air 25x25 test sets once with paired statements S1-S4. Not run yet.",
+   "summary_sha": "a9c49066d1771016b4046c659523eabdff44bb2b"
   },
   {
    "path": "notebooks/chunk_prereq_multigrid_cache.ipynb",
@@ -8402,11 +8557,121 @@
   },
   {
    "source": "notebooks/chunk55_ro3006_balanced_data.ipynb",
+   "target": "notebooks/chunk56_two_substrate_gatv2.ipynb",
+   "kind": "precedes"
+  },
+  {
+   "source": "notebooks/chunk55_ro3006_balanced_data.ipynb",
    "target": "src/feed_component.py",
    "kind": "imports"
   },
   {
    "source": "notebooks/chunk55_ro3006_balanced_data.ipynb",
+   "target": "src/model.py",
+   "kind": "imports"
+  },
+  {
+   "source": "notebooks/chunk56_two_substrate_gatv2.ipynb",
+   "target": "artifact:best_model.pt",
+   "kind": "reads"
+  },
+  {
+   "source": "notebooks/chunk56_two_substrate_gatv2.ipynb",
+   "target": "artifact:ch55_{}_{}.json",
+   "kind": "reads"
+  },
+  {
+   "source": "notebooks/chunk56_two_substrate_gatv2.ipynb",
+   "target": "artifact:ch56_curves.csv",
+   "kind": "writes"
+  },
+  {
+   "source": "notebooks/chunk56_two_substrate_gatv2.ipynb",
+   "target": "artifact:ch56_curves.png",
+   "kind": "writes"
+  },
+  {
+   "source": "notebooks/chunk56_two_substrate_gatv2.ipynb",
+   "target": "artifact:ch56_examples.png",
+   "kind": "writes"
+  },
+  {
+   "source": "notebooks/chunk56_two_substrate_gatv2.ipynb",
+   "target": "artifact:ch56_metrics.csv",
+   "kind": "writes"
+  },
+  {
+   "source": "notebooks/chunk56_two_substrate_gatv2.ipynb",
+   "target": "artifact:ch56_paired.csv",
+   "kind": "writes"
+  },
+  {
+   "source": "notebooks/chunk56_two_substrate_gatv2.ipynb",
+   "target": "artifact:ch56_per_sample.parquet",
+   "kind": "writes"
+  },
+  {
+   "source": "notebooks/chunk56_two_substrate_gatv2.ipynb",
+   "target": "artifact:ch56_report.md",
+   "kind": "writes"
+  },
+  {
+   "source": "notebooks/chunk56_two_substrate_gatv2.ipynb",
+   "target": "artifact:ch56_ro3006_s11_mean.npy",
+   "kind": "writes"
+  },
+  {
+   "source": "notebooks/chunk56_two_substrate_gatv2.ipynb",
+   "target": "artifact:ch56_ro3006_s11_std.npy",
+   "kind": "writes"
+  },
+  {
+   "source": "notebooks/chunk56_two_substrate_gatv2.ipynb",
+   "target": "artifact:ch56_runs.csv",
+   "kind": "writes"
+  },
+  {
+   "source": "notebooks/chunk56_two_substrate_gatv2.ipynb",
+   "target": "artifact:ch56_test_predictions.npz",
+   "kind": "writes"
+  },
+  {
+   "source": "notebooks/chunk56_two_substrate_gatv2.ipynb",
+   "target": "artifact:ch56_{}.pt",
+   "kind": "produces"
+  },
+  {
+   "source": "notebooks/chunk56_two_substrate_gatv2.ipynb",
+   "target": "artifact:indices.json",
+   "kind": "reads"
+  },
+  {
+   "source": "notebooks/chunk56_two_substrate_gatv2.ipynb",
+   "target": "artifact:processed_{}.zip",
+   "kind": "reads"
+  },
+  {
+   "source": "notebooks/chunk56_two_substrate_gatv2.ipynb",
+   "target": "artifact:s11_mean.npy",
+   "kind": "reads"
+  },
+  {
+   "source": "notebooks/chunk56_two_substrate_gatv2.ipynb",
+   "target": "artifact:s11_std.npy",
+   "kind": "reads"
+  },
+  {
+   "source": "notebooks/chunk56_two_substrate_gatv2.ipynb",
+   "target": "artifact:sample_{}.pt",
+   "kind": "reads"
+  },
+  {
+   "source": "notebooks/chunk56_two_substrate_gatv2.ipynb",
+   "target": "src/feed_component.py",
+   "kind": "imports"
+  },
+  {
+   "source": "notebooks/chunk56_two_substrate_gatv2.ipynb",
    "target": "src/model.py",
    "kind": "imports"
   },
