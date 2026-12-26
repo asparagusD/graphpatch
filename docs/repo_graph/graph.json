@@ -2586,11 +2586,11 @@
   {
    "path": "docs/repo_graph/REPO_MAP.md",
    "type": "markdown",
-   "size": 23330,
+   "size": 23382,
    "chunk": null,
-   "sha": "c86ba95184ea0354ebcd1bef2471e66bf72e0dea",
+   "sha": "46b94d340aa093b38025a997cfb5f91a4219b0fa",
    "summary": "Human-readable repository map: Mermaid diagrams of the model lineage (deployed Chunk 52 chain best_model -> bal_ft12 -> bal_ft15 -> bal_ft35 -> bal_ft45, with Chunk 51 data and Chunk 53 CNN comparison, plus the earlier natural-distribution lineage), src/ module dependencies and the planned web-app data flow; a table of every notebook through Chunk 56; the browser model assets and golden fixtures; and the files and exact graph-builder specification the web app depends on.",
-   "summary_sha": "c86ba95184ea0354ebcd1bef2471e66bf72e0dea"
+   "summary_sha": "46b94d340aa093b38025a997cfb5f91a4219b0fa"
   },
   {
    "path": "docs/repo_graph/graph.json",
@@ -3144,6 +3144,15 @@
    "writes": [],
    "summary": "C1.2 tests: 587,129 parameters, float64/CPU/eval model, checkpoint hash mismatch rejected, exact feed-feature parity with AppendFeedComponentFeature on all 100 reference graphs, deterministic (201,) float64 output, and a per-grid sanity check that mean MAE against the stored true curves is below 1 dB (printing the numbers).",
    "summary_sha": "54b5da10e2ffd7f2c1f3848a1b24270a04b1f9d1"
+  },
+  {
+   "path": "notebooks/ch56_test_results_table.png",
+   "type": "other",
+   "size": 127389,
+   "chunk": null,
+   "sha": "4a4b8a0900f51fd3df2eec5c67abd753e7108b63",
+   "summary": "",
+   "summary_sha": null
   },
   {
    "path": "notebooks/chunk01_data_exploration.ipynb",
@@ -4418,9 +4427,9 @@
   {
    "path": "notebooks/chunk56_two_substrate_gatv2.ipynb",
    "type": "notebook",
-   "size": 37613,
+   "size": 4177271,
    "chunk": 56,
-   "sha": "a9c49066d1771016b4046c659523eabdff44bb2b",
+   "sha": "b48c6e830ad3b912510ee043c4d6355afefe4223",
    "cells": 25,
    "code_cells": 12,
    "src_imports": [
@@ -4450,8 +4459,8 @@
     "ch56_test_predictions.npz",
     "ch56_{}.pt"
    ],
-   "summary": "Trains one GATv2 for air and RO3006 from best_model.pt widened with zero columns for the feed component and a substrate input (air 0, RO3006 1). Batches are 16 RO3006 12x12 + 16 RO3006 35x35 + 32 air 25x25; RO3006 targets use their own mean per frequency and one shared std, air keeps the canonical statistics. Controls: no substrate input, and random start on RO3006 only. Resumable; scores the Chunk 55 and air 25x25 test sets once with paired statements S1-S4. Not run yet.",
-   "summary_sha": "a9c49066d1771016b4046c659523eabdff44bb2b"
+   "summary": "Fine-tunes one GATv2 for air and RO3006 from best_model.pt (zero columns for feed component and substrate input) in two phases: RO3006 12x12 + air 25x25, then RO3006 35x35 + air 25x25. RO3006 targets use their own mean per frequency and one shared std. Test MSE/MAE of both_s0: 12x12 1.308/0.335 (worse MSE than the average curve, 1.260; forgotten in Phase 2), 35x35 0.841/0.227, air 25x25 1.442/0.395 (theta_0 1.318/0.374). Controls nosub and scratch are as good or better on 35x35. No functioning RO3006 antenna is predicted below -10 dB. The _p1 and _p2 rows are the same checkpoint.",
+   "summary_sha": "b48c6e830ad3b912510ee043c4d6355afefe4223"
   },
   {
    "path": "notebooks/chunk_prereq_multigrid_cache.ipynb",
