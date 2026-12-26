@@ -2703,11 +2703,11 @@
   {
    "path": "docs/repo_graph/REPO_MAP.md",
    "type": "markdown",
-   "size": 23636,
+   "size": 23682,
    "chunk": null,
-   "sha": "27283e164f33b7531d31b16f92dd41580411ea47",
+   "sha": "7bab5d493eec9a9a5c3bcfa810063ead1871a480",
    "summary": "Human-readable repository map: Mermaid diagrams of the model lineage (deployed Chunk 52 chain best_model -> bal_ft12 -> bal_ft15 -> bal_ft35 -> bal_ft45, with Chunk 51 data and Chunk 53 CNN comparison, plus the earlier natural-distribution lineage), src/ module dependencies and the planned web-app data flow; a table of every notebook through Chunk 57; the browser model assets and golden fixtures; and the files and exact graph-builder specification the web app depends on.",
-   "summary_sha": "27283e164f33b7531d31b16f92dd41580411ea47"
+   "summary_sha": "7bab5d493eec9a9a5c3bcfa810063ead1871a480"
   },
   {
    "path": "docs/repo_graph/graph.json",
@@ -3261,15 +3261,6 @@
    "writes": [],
    "summary": "C1.2 tests: 587,129 parameters, float64/CPU/eval model, checkpoint hash mismatch rejected, exact feed-feature parity with AppendFeedComponentFeature on all 100 reference graphs, deterministic (201,) float64 output, and a per-grid sanity check that mean MAE against the stored true curves is below 1 dB (printing the numbers).",
    "summary_sha": "54b5da10e2ffd7f2c1f3848a1b24270a04b1f9d1"
-  },
-  {
-   "path": "notebooks/ch56_test_results_table.png",
-   "type": "other",
-   "size": 126878,
-   "chunk": null,
-   "sha": "5cda52dcf5483df2acc7b463e010609d425d696c",
-   "summary": "",
-   "summary_sha": null
   },
   {
    "path": "notebooks/chunk01_data_exploration.ipynb",
@@ -4582,9 +4573,9 @@
   {
    "path": "notebooks/chunk57_two_phase_replay_12x12.ipynb",
    "type": "notebook",
-   "size": 45919,
+   "size": 1152695,
    "chunk": 57,
-   "sha": "10644d5873dbfd8043befbeb7ca09aa658dcfa8e",
+   "sha": "cc037581fbea89ddd20e0d9a3e2c44e23c528313",
    "cells": 27,
    "code_cells": 13,
    "src_imports": [
@@ -4615,8 +4606,8 @@
     "ch57_test_predictions.npz",
     "ch57_{}_p1.pt"
    ],
-   "summary": "Repeats Chunk 56's two-phase air/RO3006 fine-tuning with RO3006 12x12 replayed in Phase 2 (16 RO3006 12x12 + 16 RO3006 35x35 + 32 air 25x25), because Chunk 56 forgot 12x12. Saves the Phase 1 and Phase 2 models separately, restarts the optimiser per phase, and scores both models on the Chunk 55 and air 25x25 test sets, with a forgetting check (S5) and a comparison with Chunk 56 (S6). Controls: no substrate input, and random start. By default only Phase 1 of the main model is trained (about 35 min) and section 8b reports its test MSE and MAE; the full study is optional. Not run yet.",
-   "summary_sha": "10644d5873dbfd8043befbeb7ca09aa658dcfa8e"
+   "summary": "Repeats Chunk 56's two-phase air/RO3006 fine-tuning with RO3006 12x12 replayed in Phase 2 (16 RO3006 12x12 + 16 RO3006 35x35 + 32 air 25x25), because Chunk 56 forgot 12x12. Saves the Phase 1 and Phase 2 models separately, restarts the optimiser per phase, and scores both models on the Chunk 55 and air 25x25 test sets, with a forgetting check (S5) and a comparison with Chunk 56 (S6). Controls: no substrate input, and random start. By default only Phase 1 of the main model is trained (about 35 min) and section 8b reports its test MSE and MAE; the full study is optional. Only Phase 1 has been run: test MSE/MAE 0.981/0.317 on RO3006 12x12 (average curve 1.260/0.384) and 1.410/0.390 on air 25x25 (theta_0 1.318/0.374); no functioning RO3006 antenna is predicted below -10 dB.",
+   "summary_sha": "cc037581fbea89ddd20e0d9a3e2c44e23c528313"
   },
   {
    "path": "notebooks/chunk_prereq_multigrid_cache.ipynb",
@@ -4674,6 +4665,15 @@
    "writes": [],
    "summary": "Maintenance notebook that archives and quarantines the invalid v1.0 fine-tuning artifacts, produced when FinetuneDataset never z-scored targets while evaluate() de-normalised them. It inventories, verifies the surviving files (best_model.pt = 587,001 parameters, splits, graphs, index alignment, normalisation leakage), copies quarantined files to prenorm_archive_v1/, removes the originals, and writes v1_cleanup_report.json. It sits just before v2.0 Chunk 12 and reports no model metrics (v1.0 headline numbers noted in the README: strategy D val MAE 1.1875, AL test MAE 1.2063, random 1.0977).",
    "summary_sha": "be76a2e38a568c3620970d34bcc63a82e26191c0"
+  },
+  {
+   "path": "notebooks/ro3006_test_results_table.png",
+   "type": "other",
+   "size": 167531,
+   "chunk": null,
+   "sha": "15d5ce80c0d1a0ca7a2eadc8cbf985d62663a6ad",
+   "summary": "",
+   "summary_sha": null
   },
   {
    "path": "scripts/repo_graph/build_graph.py",
