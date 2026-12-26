@@ -2314,6 +2314,15 @@
    "summary_sha": null
   },
   {
+   "path": "artifact:ch57_phase1_test.csv",
+   "type": "artifact",
+   "size": null,
+   "chunk": 57,
+   "external": true,
+   "summary": "",
+   "summary_sha": null
+  },
+  {
    "path": "artifact:ch57_report.md",
    "type": "artifact",
    "size": null,
@@ -4573,11 +4582,11 @@
   {
    "path": "notebooks/chunk57_two_phase_replay_12x12.ipynb",
    "type": "notebook",
-   "size": 42524,
+   "size": 45919,
    "chunk": 57,
-   "sha": "dcac463c530c065433c1db210156949ef69e5501",
-   "cells": 25,
-   "code_cells": 12,
+   "sha": "10644d5873dbfd8043befbeb7ca09aa658dcfa8e",
+   "cells": 27,
+   "code_cells": 13,
    "src_imports": [
     "src/feed_component.py",
     "src/model.py"
@@ -4598,6 +4607,7 @@
     "ch57_metrics.csv",
     "ch57_paired.csv",
     "ch57_per_sample.parquet",
+    "ch57_phase1_test.csv",
     "ch57_report.md",
     "ch57_ro3006_s11_mean.npy",
     "ch57_ro3006_s11_std.npy",
@@ -4605,8 +4615,8 @@
     "ch57_test_predictions.npz",
     "ch57_{}_p1.pt"
    ],
-   "summary": "Repeats Chunk 56's two-phase air/RO3006 fine-tuning with RO3006 12x12 replayed in Phase 2 (16 RO3006 12x12 + 16 RO3006 35x35 + 32 air 25x25), because Chunk 56 forgot 12x12. Saves the Phase 1 and Phase 2 models separately, restarts the optimiser per phase, and scores both models on the Chunk 55 and air 25x25 test sets, with a forgetting check (S5) and a comparison with Chunk 56 (S6). Controls: no substrate input, and random start. Not run yet.",
-   "summary_sha": "dcac463c530c065433c1db210156949ef69e5501"
+   "summary": "Repeats Chunk 56's two-phase air/RO3006 fine-tuning with RO3006 12x12 replayed in Phase 2 (16 RO3006 12x12 + 16 RO3006 35x35 + 32 air 25x25), because Chunk 56 forgot 12x12. Saves the Phase 1 and Phase 2 models separately, restarts the optimiser per phase, and scores both models on the Chunk 55 and air 25x25 test sets, with a forgetting check (S5) and a comparison with Chunk 56 (S6). Controls: no substrate input, and random start. By default only Phase 1 of the main model is trained (about 35 min) and section 8b reports its test MSE and MAE; the full study is optional. Not run yet.",
+   "summary_sha": "10644d5873dbfd8043befbeb7ca09aa658dcfa8e"
   },
   {
    "path": "notebooks/chunk_prereq_multigrid_cache.ipynb",
@@ -8873,6 +8883,11 @@
   {
    "source": "notebooks/chunk57_two_phase_replay_12x12.ipynb",
    "target": "artifact:ch57_per_sample.parquet",
+   "kind": "writes"
+  },
+  {
+   "source": "notebooks/chunk57_two_phase_replay_12x12.ipynb",
+   "target": "artifact:ch57_phase1_test.csv",
    "kind": "writes"
   },
   {
