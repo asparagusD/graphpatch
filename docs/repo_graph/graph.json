@@ -4678,9 +4678,9 @@
   {
    "path": "scripts/radiation_patterns/run_patterns_25x25.py",
    "type": "python",
-   "size": 8648,
+   "size": 8802,
    "chunk": null,
-   "sha": "a0b384a3b1ae014314c2a8529cefdb5255726597",
+   "sha": "bf4424bc65ed4203964e7827348962b1ba79c826",
    "imports": [
     "argparse",
     "ctypes",
@@ -4698,6 +4698,7 @@
     "list_files",
     "make_blocks",
     "pending_blocks",
+    "job_size",
     "write_job",
     "check_plan",
     "powershell",
@@ -4712,14 +4713,14 @@
    "reads": [],
    "writes": [],
    "summary": "Launcher for generate_patterns_25x25.m: runs six MATLAB processes over blocks of 50 antennas, resumes after interruption, retries crashed blocks, reports progress (--pilot, --status, --antennas), keeps the PC awake and stops hidden MATLABWindow helpers left by its own processes. Standard library only.",
-   "summary_sha": "a0b384a3b1ae014314c2a8529cefdb5255726597"
+   "summary_sha": "bf4424bc65ed4203964e7827348962b1ba79c826"
   },
   {
    "path": "scripts/radiation_patterns/test_run_patterns.py",
    "type": "python",
-   "size": 2337,
+   "size": 2583,
    "chunk": null,
-   "sha": "c663cef1594a40396b96802ab3ce3f56b000c89b",
+   "sha": "49a216258b4d06534245dbfb4b5bd00559e4b141",
    "imports": [
     "run_patterns_25x25"
    ],
@@ -4730,14 +4731,15 @@
     "test_pending_skips_finished_blocks_and_ignores_partial_files",
     "test_job_file_lines",
     "test_plan_change_is_refused",
-    "test_family_follows_grandchildren_only_of_our_processes"
+    "test_family_follows_grandchildren_only_of_our_processes",
+    "test_small_runs_still_use_every_process"
    ],
    "classes": [],
    "src_imports": [],
    "reads": [],
    "writes": [],
    "summary": "Pytest tests of the pattern launcher's planning logic: file order equals the graph numbering, blocks cover every antenna once, finished blocks are skipped, a changed file list is refused, and only descendants of its own processes are tracked.",
-   "summary_sha": "c663cef1594a40396b96802ab3ce3f56b000c89b"
+   "summary_sha": "49a216258b4d06534245dbfb4b5bd00559e4b141"
   },
   {
    "path": "scripts/repo_graph/build_graph.py",
