@@ -4678,11 +4678,12 @@
   {
    "path": "scripts/radiation_patterns/run_patterns_25x25.py",
    "type": "python",
-   "size": 8802,
+   "size": 9613,
    "chunk": null,
-   "sha": "bf4424bc65ed4203964e7827348962b1ba79c826",
+   "sha": "5c9360ea1f878e48a31925ffe029833108646cc1",
    "imports": [
     "argparse",
+    "csv",
     "ctypes",
     "datetime",
     "hashlib",
@@ -4696,6 +4697,7 @@
    ],
    "functions": [
     "list_files",
+    "read_selection",
     "make_blocks",
     "pending_blocks",
     "job_size",
@@ -4712,15 +4714,45 @@
    "src_imports": [],
    "reads": [],
    "writes": [],
-   "summary": "Launcher for generate_patterns_25x25.m: runs six MATLAB processes over blocks of 50 antennas, resumes after interruption, retries crashed blocks, reports progress (--pilot, --status, --antennas), keeps the PC awake and stops hidden MATLABWindow helpers left by its own processes. Standard library only.",
-   "summary_sha": "bf4424bc65ed4203964e7827348962b1ba79c826"
+   "summary": "Launcher for generate_patterns_25x25.m: runs six MATLAB processes over blocks of 50 antennas, resumes after interruption, retries crashed blocks, reports progress (--pilot, --status, --antennas, --select), keeps the PC awake and stops hidden MATLABWindow helpers left by its own processes. Standard library only.",
+   "summary_sha": "5c9360ea1f878e48a31925ffe029833108646cc1"
+  },
+  {
+   "path": "scripts/radiation_patterns/select_balanced_25x25.py",
+   "type": "python",
+   "size": 3103,
+   "chunk": null,
+   "sha": "de32a73ea6bc188bf3eaf3fecb6929a40ae52ba6",
+   "imports": [
+    "argparse",
+    "concurrent.futures",
+    "csv",
+    "functools",
+    "numpy",
+    "pathlib",
+    "run_patterns_25x25",
+    "scipy.io",
+    "scipy.signal"
+   ],
+   "functions": [
+    "classify",
+    "select",
+    "read",
+    "main"
+   ],
+   "classes": [],
+   "src_imports": [],
+   "reads": [],
+   "writes": [],
+   "summary": "Selects a balanced 25x25 air subset for radiation patterns: equal numbers of single-band (Chunk 51 rule, one saved resonance) and non-functioning antennas (lowest S11 not at the sweep edge), seeded and shuffled, written as selection.csv (sample_idx, file, cls) for run_patterns_25x25.py --select.",
+   "summary_sha": "de32a73ea6bc188bf3eaf3fecb6929a40ae52ba6"
   },
   {
    "path": "scripts/radiation_patterns/test_run_patterns.py",
    "type": "python",
-   "size": 2583,
+   "size": 3275,
    "chunk": null,
-   "sha": "49a216258b4d06534245dbfb4b5bd00559e4b141",
+   "sha": "50e56792b144392ffdcc518cc127f06a0a637fe3",
    "imports": [
     "run_patterns_25x25"
    ],
@@ -4732,14 +4764,38 @@
     "test_job_file_lines",
     "test_plan_change_is_refused",
     "test_family_follows_grandchildren_only_of_our_processes",
-    "test_small_runs_still_use_every_process"
+    "test_small_runs_still_use_every_process",
+    "test_selection_keeps_graph_numbers_and_order",
+    "test_selection_from_another_file_list_is_refused"
    ],
    "classes": [],
    "src_imports": [],
    "reads": [],
    "writes": [],
    "summary": "Pytest tests of the pattern launcher's planning logic: file order equals the graph numbering, blocks cover every antenna once, finished blocks are skipped, a changed file list is refused, and only descendants of its own processes are tracked.",
-   "summary_sha": "49a216258b4d06534245dbfb4b5bd00559e4b141"
+   "summary_sha": "50e56792b144392ffdcc518cc127f06a0a637fe3"
+  },
+  {
+   "path": "scripts/radiation_patterns/test_select_balanced.py",
+   "type": "python",
+   "size": 1342,
+   "chunk": null,
+   "sha": "df7bc32bbffa1553ec83adf435c50a29ebb3087a",
+   "imports": [
+    "numpy",
+    "select_balanced_25x25"
+   ],
+   "functions": [
+    "curve",
+    "test_classes",
+    "test_selection_is_balanced_repeatable_and_mixed"
+   ],
+   "classes": [],
+   "src_imports": [],
+   "reads": [],
+   "writes": [],
+   "summary": "Pytest tests of the balanced selection: class rules on synthetic S11 curves, and balanced, repeatable, shuffled sampling.",
+   "summary_sha": "df7bc32bbffa1553ec83adf435c50a29ebb3087a"
   },
   {
    "path": "scripts/repo_graph/build_graph.py",
