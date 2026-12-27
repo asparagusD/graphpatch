@@ -2820,11 +2820,11 @@
   {
    "path": "docs/repo_graph/REPO_MAP.md",
    "type": "markdown",
-   "size": 23933,
+   "size": 23961,
    "chunk": null,
-   "sha": "b68698c2935ca939bf53f1b8e576edcf8730abb3",
+   "sha": "b17cc2855a1382b96392f3c43dfe62b8de35b6c7",
    "summary": "Human-readable repository map: Mermaid diagrams of the model lineage (deployed Chunk 52 chain best_model -> bal_ft12 -> bal_ft15 -> bal_ft35 -> bal_ft45, with Chunk 51 data and Chunk 53 CNN comparison, plus the earlier natural-distribution lineage), src/ module dependencies and the planned web-app data flow; a table of every notebook through Chunk 58; the browser model assets and golden fixtures; and the files and exact graph-builder specification the web app depends on.",
-   "summary_sha": "b68698c2935ca939bf53f1b8e576edcf8730abb3"
+   "summary_sha": "b17cc2855a1382b96392f3c43dfe62b8de35b6c7"
   },
   {
    "path": "docs/repo_graph/graph.json",
@@ -4729,9 +4729,9 @@
   {
    "path": "notebooks/chunk58_radiation_pattern_head.ipynb",
    "type": "notebook",
-   "size": 39556,
+   "size": 924816,
    "chunk": 58,
-   "sha": "a14933f03690593d3fef10dcde123d2a53914a6f",
+   "sha": "dc097162a86d30520686bb1e98d4b4a30365e679",
    "cells": 25,
    "code_cells": 12,
    "src_imports": [
@@ -4759,8 +4759,8 @@
     "ch58_{}_s{}.pt",
     "joint.pt"
    ],
-   "summary": "Adds a radiation-pattern head to the 25x25 GATv2: 256-number antenna summary + frequency -> 49 spherical-harmonic coefficients -> 37 x 72 directivity pattern. Trains the head on frozen theta_0 and a joint S11 + pattern fine-tune, against average, frequency, frequency + simulated S11 and simulated-S11-curve baselines, on 15,000 balanced antennas under the existing 25x25 split. Local preview: the frozen head (1.71 dB validation RMSE) does not beat the S11 baselines (1.64 and 1.53). Joint not run yet.",
-   "summary_sha": "a14933f03690593d3fef10dcde123d2a53914a6f"
+   "summary": "Adds a radiation-pattern head to the 25x25 GATv2: 256-number antenna summary + frequency -> 49 spherical-harmonic coefficients -> 37 x 72 directivity pattern. Trains the head on frozen theta_0 and a joint S11 + pattern fine-tune, against average, frequency, frequency + simulated S11 and simulated-S11-curve baselines, on 15,000 balanced antennas under the existing 25x25 split. Test pattern RMSE, single-band / non-resonant: frozen 1.188 / 2.323 dB, joint 1.158 / 2.301, simulated S11 curve 1.131 / 2.029, frequency only 1.466 / 2.660. Neither model beats the S11-curve baseline, and joint raises the 25x25 S11 MSE from 1.3175 to 1.3993.",
+   "summary_sha": "dc097162a86d30520686bb1e98d4b4a30365e679"
   },
   {
    "path": "notebooks/chunk_prereq_multigrid_cache.ipynb",
