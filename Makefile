@@ -61,7 +61,7 @@ py-setup:
 	uv pip install --python $(VENV_PY) -e "export[test]"
 
 ## Python reference-pipeline tests (needs the local webapp_private/ data), then the repository-graph
-## builder's tests (no private data needed).
+## builder's and the radiation-pattern launcher's tests (no private data needed).
 py-test:
 	cd export && $(abspath $(VENV_PY)) -m pytest
-	$(VENV_PY) -m pytest scripts/repo_graph -q -p no:cacheprovider
+	$(VENV_PY) -m pytest scripts -q -p no:cacheprovider
