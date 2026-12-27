@@ -4873,9 +4873,9 @@
   {
    "path": "scripts/radiation_patterns/select_balanced_25x25.py",
    "type": "python",
-   "size": 3103,
+   "size": 3540,
    "chunk": null,
-   "sha": "de32a73ea6bc188bf3eaf3fecb6929a40ae52ba6",
+   "sha": "6895b07e1d571d837b3a2ea290db9bfd9e9b262e",
    "imports": [
     "argparse",
     "concurrent.futures",
@@ -4890,6 +4890,7 @@
    "functions": [
     "classify",
     "select",
+    "exclude",
     "read",
     "main"
    ],
@@ -4897,8 +4898,8 @@
    "src_imports": [],
    "reads": [],
    "writes": [],
-   "summary": "Selects a balanced 25x25 air subset for radiation patterns: equal numbers of single-band (Chunk 51 rule, one saved resonance) and non-functioning antennas (lowest S11 not at the sweep edge), seeded and shuffled, written as selection.csv (sample_idx, file, cls) for run_patterns_25x25.py --select.",
-   "summary_sha": "de32a73ea6bc188bf3eaf3fecb6929a40ae52ba6"
+   "summary": "Selects a balanced 25x25 air subset for radiation patterns: equal numbers of single-band (Chunk 51 rule, one saved resonance) and non-functioning antennas (lowest S11 not at the sweep edge), seeded and shuffled, written as selection.csv (sample_idx, file, cls) for run_patterns_25x25.py --select; --exclude skips antennas of earlier selections.",
+   "summary_sha": "6895b07e1d571d837b3a2ea290db9bfd9e9b262e"
   },
   {
    "path": "scripts/radiation_patterns/test_run_patterns.py",
@@ -4931,9 +4932,9 @@
   {
    "path": "scripts/radiation_patterns/test_select_balanced.py",
    "type": "python",
-   "size": 1342,
+   "size": 1774,
    "chunk": null,
-   "sha": "df7bc32bbffa1553ec83adf435c50a29ebb3087a",
+   "sha": "e5a02986e3e7eef5675e0defd173b04bffabe3d7",
    "imports": [
     "numpy",
     "select_balanced_25x25"
@@ -4941,14 +4942,15 @@
    "functions": [
     "curve",
     "test_classes",
-    "test_selection_is_balanced_repeatable_and_mixed"
+    "test_selection_is_balanced_repeatable_and_mixed",
+    "test_excluded_antennas_are_never_selected_again"
    ],
    "classes": [],
    "src_imports": [],
    "reads": [],
    "writes": [],
    "summary": "Pytest tests of the balanced selection: class rules on synthetic S11 curves, and balanced, repeatable, shuffled sampling.",
-   "summary_sha": "df7bc32bbffa1553ec83adf435c50a29ebb3087a"
+   "summary_sha": "e5a02986e3e7eef5675e0defd173b04bffabe3d7"
   },
   {
    "path": "scripts/repo_graph/build_graph.py",
