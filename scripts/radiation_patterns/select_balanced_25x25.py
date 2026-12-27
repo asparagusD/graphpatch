@@ -43,6 +43,15 @@ def select(cls, per_class, seed):
     return rng.permutation(np.concatenate(picks))
 
 
+def exclude(cls, selections):
+    """cls without the antennas of earlier selection CSVs."""
+    cls = cls.copy()
+    for path in selections:
+        with open(path, newline="") as f:
+            cls[[int(r["sample_idx"]) for r in csv.DictReader(f)]] = None
+    return cls
+
+
 def read(root, names):
     out = []
     for n in names:
@@ -55,6 +64,7 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--per-class", type=int, default=7500)
     ap.add_argument("--data", default=DATA)
+    ap.add_argument("--exclude", nargs="*", default=[], help="earlier selection CSVs whose antennas must not be selected again")
     ap.add_argument("--out", required=True)
     a = ap.parse_args()
     out = Path(a.out)
@@ -64,6 +74,7 @@ def main():
     with ProcessPoolExecutor(8) as ex:
         parts = ex.map(partial(read, a.data), [files[i:i + 500] for i in range(0, len(files), 500)])
         cls = np.array([c for p in parts for c in p], dtype=object)
+    cls = exclude(cls, a.exclude)
     idx = select(cls, a.per_class, SEED)
     out.parent.mkdir(parents=True, exist_ok=True)
     with open(out, "w", newline="") as f:
