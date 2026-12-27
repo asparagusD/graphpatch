@@ -45,6 +45,11 @@ def pending_blocks(out, n_blocks):
     return [b for b in range(n_blocks) if b not in done]
 
 
+def job_size(n_blocks, processes):
+    """Blocks per MATLAB process: small enough that every process gets work."""
+    return max(1, min(BLOCKS_PER_JOB, n_blocks // processes))
+
+
 def write_job(path, blocks, ids):
     Path(path).write_text("".join(f"{b}\t{i}\t{f}\n" for b in ids for i, f in blocks[b]))
 
@@ -129,7 +134,7 @@ def main():
 
     ctypes.windll.kernel32.SetThreadExecutionState(0x80000001)     # keep Windows awake while running
     started, t0, total = datetime.now(), time.time(), len(todo)
-    per_job = max(1, min(BLOCKS_PER_JOB, -(-total // a.processes)))
+    per_job = job_size(total, a.processes)
     queue, tries, running, ours, job_no, last = list(todo), {}, {}, set(), 0, 0.0
     try:
         while queue or running:

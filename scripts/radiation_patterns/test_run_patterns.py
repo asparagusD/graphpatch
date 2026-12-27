@@ -56,3 +56,9 @@ def test_family_follows_grandchildren_only_of_our_processes():
     assert r.family({10}, rows) == {10, 11, 12, 13}
     # parents that have already exited are remembered between polls
     assert r.family({10, 11, 12}, [(13, 12), (21, 20)]) == {10, 11, 12, 13}
+
+
+def test_small_runs_still_use_every_process():
+    assert r.job_size(20, 6) == 3          # the pilot: 7 jobs for 6 processes (4 blocks each would give only 5)
+    assert r.job_size(1977, 6) == r.BLOCKS_PER_JOB
+    assert r.job_size(2, 6) == 1
