@@ -19,7 +19,7 @@ def test_files_follow_the_graph_numbering(tmp_path):
 
 
 def test_blocks_cover_every_antenna_once():
-    blocks = r.make_blocks([f"f{i}" for i in range(123)], 50)
+    blocks = r.make_blocks(list(enumerate(f"f{i}" for i in range(123))), 50)
     assert [len(b) for b in blocks] == [50, 50, 23]
     assert [i for b in blocks for i, _ in b] == list(range(123))
     assert blocks[2][0] == (100, "f100")
@@ -31,7 +31,7 @@ def test_pending_skips_finished_blocks_and_ignores_partial_files(tmp_path):
 
 
 def test_job_file_lines(tmp_path):
-    blocks = r.make_blocks(["a.mat", "b.mat", "c.mat"], 2)
+    blocks = r.make_blocks(list(enumerate(["a.mat", "b.mat", "c.mat"])), 2)
     p = tmp_path / "job.txt"
     r.write_job(p, blocks, [1, 0])
     assert p.read_text() == "1\t2\tc.mat\n0\t0\ta.mat\n0\t1\tb.mat\n"
@@ -62,3 +62,20 @@ def test_small_runs_still_use_every_process():
     assert r.job_size(20, 6) == 3          # the pilot: 7 jobs for 6 processes (4 blocks each would give only 5)
     assert r.job_size(1977, 6) == r.BLOCKS_PER_JOB
     assert r.job_size(2, 6) == 1
+
+
+def test_selection_keeps_graph_numbers_and_order(tmp_path):
+    p = tmp_path / "selection.csv"
+    p.write_text("sample_idx,file,cls\n2,c.mat,single_band\n0,a.mat,non_functioning\n")
+    assert r.read_selection(p, ["a.mat", "b.mat", "c.mat"]) == [(2, "c.mat"), (0, "a.mat")]
+
+
+def test_selection_from_another_file_list_is_refused(tmp_path):
+    p = tmp_path / "selection.csv"
+    p.write_text("sample_idx,file,cls\n1,c.mat,single_band\n")
+    try:
+        r.read_selection(p, ["a.mat", "b.mat", "c.mat"])
+    except SystemExit as e:
+        assert "does not match" in str(e)
+    else:
+        raise AssertionError("a mismatched selection must stop the run")

@@ -4,12 +4,14 @@
     python scripts/radiation_patterns/run_patterns_25x25.py --pilot      # first 1,000 antennas
     python scripts/radiation_patterns/run_patterns_25x25.py              # everything; continues from the pilot
     python scripts/radiation_patterns/run_patterns_25x25.py --status     # progress only
+    python scripts/radiation_patterns/run_patterns_25x25.py --select <csv> --out <folder>   # a chosen subset
 
 Stop with Ctrl+C at any time and run the same command to continue: finished blocks of 50 antennas are
 kept, unfinished ones are redone. The PC is kept awake while this runs. Needs only the Python standard
 library and MATLAB with the Antenna Toolbox. The output format is described in generate_patterns_25x25.m.
 """
 import argparse
+import csv
 import ctypes
 import hashlib
 import json
@@ -35,8 +37,16 @@ def list_files(root):
     return sorted(p.relative_to(root).as_posix() for p in Path(root).glob("*/Mat_Files/*.mat"))
 
 
-def make_blocks(files, size):
-    numbered = list(enumerate(files))
+def read_selection(path, files):
+    """(sample_idx, file) rows of a selection CSV (select_balanced_25x25.py), checked against the dataset."""
+    with open(path, newline="") as f:
+        rows = [(int(x["sample_idx"]), x["file"]) for x in csv.DictReader(f)]
+    if len({i for i, _ in rows}) != len(rows) or any(i >= len(files) or files[i] != name for i, name in rows):
+        sys.exit(f"STOP: {path} does not match the dataset")
+    return rows
+
+
+def make_blocks(numbered, size):
     return [numbered[i:i + size] for i in range(0, len(numbered), size)]
 
 
@@ -104,6 +114,7 @@ def main():
     ap.add_argument("--pilot", action="store_true", help="only the first 1,000 antennas (seeds are random, so this is a fair sample)")
     ap.add_argument("--status", action="store_true", help="show progress and exit")
     ap.add_argument("--antennas", type=int, help="only the first N antennas")
+    ap.add_argument("--select", help="CSV from select_balanced_25x25.py: only these antennas (use a separate --out)")
     ap.add_argument("--processes", type=int, default=6)
     ap.add_argument("--data", default=DATA)
     ap.add_argument("--out", default=OUT)
@@ -115,16 +126,18 @@ def main():
         sys.exit(f"STOP: no */Mat_Files/*.mat files under {a.data}")
     if not Path(a.matlab).exists():
         sys.exit(f"STOP: MATLAB not found at {a.matlab}; set --matlab")
-    blocks = make_blocks(files, BLOCK)
-    limit = 1000 if a.pilot else a.antennas or len(files)
+    numbered = read_selection(a.select, files) if a.select else list(enumerate(files))
+    plan = [f"{i}\t{f}" for i, f in numbered] if a.select else files
+    blocks = make_blocks(numbered, BLOCK)
+    limit = 1000 if a.pilot else a.antennas or len(numbered)
     n_blocks = min(len(blocks), -(-limit // BLOCK))
     out = Path(a.out)
     if a.status and not out.exists():
         sys.exit("nothing generated yet")
     out.mkdir(parents=True, exist_ok=True)
-    check_plan(out, files, BLOCK)
+    check_plan(out, plan, BLOCK)
     todo = pending_blocks(out, n_blocks)
-    print(f"{len(files):,} antennas found | {n_blocks - len(todo):,} of {n_blocks:,} blocks of {BLOCK} already done | output: {out}")
+    print(f"{len(numbered):,} antennas | {n_blocks - len(todo):,} of {n_blocks:,} blocks of {BLOCK} already done | output: {out}")
     if a.status or not todo:
         return
     logs = out / "logs"
