@@ -732,11 +732,11 @@
   {
    "path": "DEBUG_LOG.md",
    "type": "markdown",
-   "size": 15012,
+   "size": 16438,
    "chunk": null,
-   "sha": "5d3ef33b573077128391a6d16877315cd013cc23",
-   "summary": "Debugging log for the web app: entry format (date, subchunk, symptom, reproducer, localisation, hypotheses with status, root cause, fix commit, verification) and the entries themselves, newest first (latest: the rename's local /graphpatch/ live-suite run failing because the preview ran without BASE_PATH, closed; C7.1 one unreproduced e2e failure under the old /antenna_gnn/ base path, open).",
-   "summary_sha": "5d3ef33b573077128391a6d16877315cd013cc23"
+   "sha": "33d61f48ceddeae4c40baade767b1829621945f8",
+   "summary": "Debugging log for the web app: entry format (date, subchunk, symptom, reproducer, localisation, hypotheses with status, root cause, fix commit, verification) and the entries themselves, newest first (latest: C62.5, a damaged raw 25x25 file stopping the antenna selection, closed; the rename's local /graphpatch/ live-suite run failing because the preview ran without BASE_PATH, closed; C7.1 one unreproduced e2e failure under the old /antenna_gnn/ base path, open).",
+   "summary_sha": "33d61f48ceddeae4c40baade767b1829621945f8"
   },
   {
    "path": "DESIGN.md",
@@ -5372,14 +5372,15 @@
   {
    "path": "scripts/radiation_patterns/select_balanced_25x25.py",
    "type": "python",
-   "size": 3540,
+   "size": 4603,
    "chunk": null,
-   "sha": "6895b07e1d571d837b3a2ea290db9bfd9e9b262e",
+   "sha": "3076d816d6ed5112d22e9c3917bd60cce0299cf5",
    "imports": [
     "argparse",
     "concurrent.futures",
     "csv",
     "functools",
+    "json",
     "numpy",
     "pathlib",
     "run_patterns_25x25",
@@ -5389,16 +5390,19 @@
    "functions": [
     "classify",
     "select",
-    "exclude",
+    "split_ids",
+    "all_single_band",
+    "selected_ids",
     "read",
+    "classes",
     "main"
    ],
    "classes": [],
    "src_imports": [],
    "reads": [],
    "writes": [],
-   "summary": "Selects a balanced 25x25 air subset for radiation patterns: equal numbers of single-band (Chunk 51 rule, one saved resonance) and non-functioning antennas (lowest S11 not at the sweep edge), seeded and shuffled, written as selection.csv (sample_idx, file, cls) for run_patterns_25x25.py --select; --exclude skips antennas of earlier selections.",
-   "summary_sha": "6895b07e1d571d837b3a2ea290db9bfd9e9b262e"
+   "summary": "Selects a balanced 25x25 air subset for radiation patterns: equal numbers of single-band (Chunk 51 rule, one saved resonance) and non-functioning antennas (lowest S11 not at the sweep edge), seeded and shuffled, written as selection.csv (sample_idx, file, cls) for run_patterns_25x25.py --select; --exclude skips antennas of earlier selections. With --all-single-band it instead selects every unused single-band antenna of the training split.",
+   "summary_sha": "3076d816d6ed5112d22e9c3917bd60cce0299cf5"
   },
   {
    "path": "scripts/radiation_patterns/test_run_patterns.py",
@@ -5431,25 +5435,29 @@
   {
    "path": "scripts/radiation_patterns/test_select_balanced.py",
    "type": "python",
-   "size": 1774,
+   "size": 2875,
    "chunk": null,
-   "sha": "e5a02986e3e7eef5675e0defd173b04bffabe3d7",
+   "sha": "ddf83c23e60d5aee6821b4049e3b00d4ef487cb3",
    "imports": [
     "numpy",
+    "pytest",
+    "scipy.io",
     "select_balanced_25x25"
    ],
    "functions": [
     "curve",
     "test_classes",
     "test_selection_is_balanced_repeatable_and_mixed",
-    "test_excluded_antennas_are_never_selected_again"
+    "test_excluded_antennas_are_never_selected_again",
+    "test_all_single_band_of_one_split",
+    "test_a_damaged_file_stops_the_selection_unless_it_is_excluded"
    ],
    "classes": [],
    "src_imports": [],
    "reads": [],
    "writes": [],
-   "summary": "Pytest tests of the balanced selection: class rules on synthetic S11 curves, and balanced, repeatable, shuffled sampling.",
-   "summary_sha": "e5a02986e3e7eef5675e0defd173b04bffabe3d7"
+   "summary": "Pytest tests of the balanced selection: class rules on synthetic S11 curves, and balanced, repeatable, shuffled sampling. Also covers the all-single-band option and damaged raw files.",
+   "summary_sha": "ddf83c23e60d5aee6821b4049e3b00d4ef487cb3"
   },
   {
    "path": "scripts/repo_graph/build_graph.py",
