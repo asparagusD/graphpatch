@@ -2910,11 +2910,11 @@
   {
    "path": "docs/repo_graph/REPO_MAP.md",
    "type": "markdown",
-   "size": 24217,
+   "size": 24271,
    "chunk": null,
-   "sha": "3ad9ae629ac3826734aa2ec45c4d28d01ee7f02e",
+   "sha": "8056eaedfe2468b9bcd7ad7a32235787e0b90a80",
    "summary": "Human-readable repository map: Mermaid diagrams of the model lineage (deployed Chunk 52 chain best_model -> bal_ft12 -> bal_ft15 -> bal_ft35 -> bal_ft45, with Chunk 51 data and Chunk 53 CNN comparison, plus the earlier natural-distribution lineage), src/ module dependencies and the planned web-app data flow; a table of every notebook through Chunk 59; the browser model assets and golden fixtures; and the files and exact graph-builder specification the web app depends on.",
-   "summary_sha": "3ad9ae629ac3826734aa2ec45c4d28d01ee7f02e"
+   "summary_sha": "8056eaedfe2468b9bcd7ad7a32235787e0b90a80"
   },
   {
    "path": "docs/repo_graph/graph.json",
@@ -4855,9 +4855,9 @@
   {
    "path": "notebooks/chunk59_radiation_gnn.ipynb",
    "type": "notebook",
-   "size": 46421,
+   "size": 696591,
    "chunk": 59,
-   "sha": "1cf6ef24d67828eb006d7466402c3061b62d8c14",
+   "sha": "ec820c3d58afc62c7eed6744756e380772945a1f",
    "cells": 25,
    "code_cells": 12,
    "src_imports": [
@@ -4883,8 +4883,8 @@
     "ch59_report.md",
     "ch59_{}.pt"
    ],
-   "summary": "Trains a radiation graph network on 40,000 25x25 patterns, separate from the S11 GATv2: pixels as nodes, neighbour and ~5 mm links, six GatedGCN or GATv2 layers (chosen on validation), a readout with position-weighted averages, and built-in mirror symmetry; output 49 spherical-harmonic coefficients. Weights do not depend on the grid size. Yardsticks: CNN, the Chunk 58 head, the simulated S11 curve. Not run in Colab yet.",
-   "summary_sha": "1cf6ef24d67828eb006d7466402c3061b62d8c14"
+   "summary": "Chunk 59 (run in Colab): radiation graph networks (GatedGCN, GATv2) with a position-keeping readout and mirror symmetry on 40,000 25x25 air patterns, against a CNN, S11-based and Chunk 58 baselines. The CNN is best: single-band test MSE 1.435 dB2 against 1.793 for GATv2; the two graph networks tie.",
+   "summary_sha": "ec820c3d58afc62c7eed6744756e380772945a1f"
   },
   {
    "path": "notebooks/chunk_prereq_multigrid_cache.ipynb",
