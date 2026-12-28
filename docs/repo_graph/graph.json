@@ -3180,11 +3180,11 @@
   {
    "path": "docs/repo_graph/REPO_MAP.md",
    "type": "markdown",
-   "size": 25249,
+   "size": 25268,
    "chunk": null,
-   "sha": "6f7ddcf78f9277657a4e3c36d9fd6c1226496909",
+   "sha": "4c60489debc8f018a5325ca802f09960e94916c5",
    "summary": "Human-readable repository map: Mermaid diagrams of the model lineage (deployed Chunk 52 chain best_model -> bal_ft12 -> bal_ft15 -> bal_ft35 -> bal_ft45, with Chunk 51 data and Chunk 53 CNN comparison, plus the earlier natural-distribution lineage), src/ module dependencies and the planned web-app data flow; a table of every notebook through Chunk 62; the browser model assets and golden fixtures; and the files and exact graph-builder specification the web app depends on.",
-   "summary_sha": "6f7ddcf78f9277657a4e3c36d9fd6c1226496909"
+   "summary_sha": "4c60489debc8f018a5325ca802f09960e94916c5"
   },
   {
    "path": "docs/repo_graph/graph.json",
@@ -5231,9 +5231,9 @@
   {
    "path": "notebooks/chunk62_radiation_gnn_directional.ipynb",
    "type": "notebook",
-   "size": 43075,
+   "size": 973505,
    "chunk": 62,
-   "sha": "5bd2a8d55423107a45b5327f4fcb10a4ffd65718",
+   "sha": "37a83e8f481c6357a086685f4f725c12c8261f3b",
    "cells": 25,
    "code_cells": 12,
    "src_imports": [
@@ -5258,8 +5258,8 @@
     "ch62_{}.csv",
     "ch62_{}.pt"
    ],
-   "summary": "Chunk 62 (not run in Colab yet): a 311,105-parameter radiation GNN for every grid, trained on single-band 25x25 air antennas. GATv2 attention with separate message weights per link direction on a fixed 25x25 mesh in millimetres, coarsened to a 7x7 map; 81 spherical harmonics. Tests the full pipeline with best_model.pt and the all-grid Chunk 52 S11 model against a 0.20 dB2 target, and compares with Chunks 59 to 61.",
-   "summary_sha": "5bd2a8d55423107a45b5327f4fcb10a4ffd65718"
+   "summary": "Chunk 62 (run in Colab): a 311,105-parameter radiation GNN for every grid, trained on single-band 25x25 air antennas. GATv2 attention with separate message weights per link direction on a fixed 25x25 mesh in millimetres, coarsened to a 7x7 map; 81 spherical harmonics. Tests the full pipeline with best_model.pt and the all-grid Chunk 52 S11 model against a 0.20 dB2 target, and compares with Chunks 59 to 61. Pipeline MSE 0.355 dB2 against 0.294 for the Chunk 61 CNN; the target is not reached.",
+   "summary_sha": "37a83e8f481c6357a086685f4f725c12c8261f3b"
   },
   {
    "path": "notebooks/chunk_prereq_multigrid_cache.ipynb",
