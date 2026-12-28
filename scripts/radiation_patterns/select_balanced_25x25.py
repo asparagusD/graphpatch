@@ -3,6 +3,9 @@
 
     export/.venv/Scripts/python.exe scripts/radiation_patterns/select_balanced_25x25.py --per-class 7500 --out <selection.csv>
 
+With --all-single-band <indices.json> it selects every single-band antenna of the training split instead (used with
+--exclude for the antennas that have no pattern yet).
+
 Classes from the saved S11 curve, as in Chunk 51:
   single_band       min S11 < -10 dB, exactly one band (prominence >= 3 dB, >= 150 MHz apart), and one saved resonance
   non_functioning   min S11 >= -10 dB; antennas whose lowest S11 is at 1 or 4 GHz are left out, because they may
@@ -11,6 +14,7 @@ sample_idx is the 25x25 graph number (sample_<i>.pt). The rows are in random ord
 """
 import argparse
 import csv
+import json
 from concurrent.futures import ProcessPoolExecutor
 from functools import partial
 from pathlib import Path
@@ -43,13 +47,23 @@ def select(cls, per_class, seed):
     return rng.permutation(np.concatenate(picks))
 
 
-def exclude(cls, selections):
-    """cls without the antennas of earlier selection CSVs."""
-    cls = cls.copy()
+def split_ids(split, part):
+    """25x25 antenna numbers of one part of indices.json, which holds [grid, number] pairs."""
+    return [int(i) for g, i in split[part] if int(g) == 25]
+
+
+def all_single_band(cls, ids, seed):
+    ids = np.array(ids)
+    return np.random.default_rng(seed).permutation(np.sort(ids[cls[ids] == "single_band"]))
+
+
+def selected_ids(selections):
+    """Antennas of earlier selection CSVs."""
+    ids = set()
     for path in selections:
         with open(path, newline="") as f:
-            cls[[int(r["sample_idx"]) for r in csv.DictReader(f)]] = None
-    return cls
+            ids |= {int(r["sample_idx"]) for r in csv.DictReader(f)}
+    return ids
 
 
 def read(root, names):
@@ -60,22 +74,33 @@ def read(root, names):
     return out
 
 
+def classes(root, files, skip, workers=8):
+    """Class of every antenna; those in skip get None and their files are not opened."""
+    ids = [i for i in range(len(files)) if i not in skip]
+    out = np.full(len(files), None, dtype=object)
+    with ProcessPoolExecutor(workers) as ex:
+        parts = ex.map(partial(read, root), [[files[i] for i in ids[k:k + 500]] for k in range(0, len(ids), 500)])
+        out[ids] = [c for p in parts for c in p]
+    return out
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--per-class", type=int, default=7500)
     ap.add_argument("--data", default=DATA)
     ap.add_argument("--exclude", nargs="*", default=[], help="earlier selection CSVs whose antennas must not be selected again")
+    ap.add_argument("--all-single-band", metavar="INDICES_JSON", help="every single-band antenna of the training split in this file")
     ap.add_argument("--out", required=True)
     a = ap.parse_args()
     out = Path(a.out)
     if out.exists():
         raise SystemExit(f"STOP: {out} already exists")
     files = list_files(a.data)
-    with ProcessPoolExecutor(8) as ex:
-        parts = ex.map(partial(read, a.data), [files[i:i + 500] for i in range(0, len(files), 500)])
-        cls = np.array([c for p in parts for c in p], dtype=object)
-    cls = exclude(cls, a.exclude)
-    idx = select(cls, a.per_class, SEED)
+    cls = classes(a.data, files, selected_ids(a.exclude))
+    if a.all_single_band:
+        idx = all_single_band(cls, split_ids(json.loads(Path(a.all_single_band).read_text()), "train"), SEED)
+    else:
+        idx = select(cls, a.per_class, SEED)
     out.parent.mkdir(parents=True, exist_ok=True)
     with open(out, "w", newline="") as f:
         w = csv.writer(f)

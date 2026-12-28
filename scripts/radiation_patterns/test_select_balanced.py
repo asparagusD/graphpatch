@@ -1,5 +1,7 @@
 """Tests of the balanced selection (synthetic curves, no dataset needed)."""
 import numpy as np
+import pytest
+import scipy.io as sio
 import select_balanced_25x25 as s
 
 
@@ -33,6 +35,25 @@ def test_excluded_antennas_are_never_selected_again(tmp_path):
     p = tmp_path / "selection.csv"
     p.write_text("sample_idx,file,cls\n0,a.mat,single_band\n1,b.mat,non_functioning\n")
     cls = np.array(["single_band", "non_functioning"], dtype=object)[np.arange(20) % 2]
-    left = s.exclude(cls, [p])
-    assert left[0] is None and left[1] is None and cls[0] == "single_band"
+    assert s.selected_ids([p]) == {0, 1}
+    left = cls.copy()
+    left[list(s.selected_ids([p]))] = None
     assert not {0, 1} & set(s.select(left, 9, 1))
+
+
+def test_all_single_band_of_one_split():
+    cls = np.array(["single_band", "non_functioning", None], dtype=object)[np.arange(30) % 3]
+    split = {"train": [[25, i] for i in range(20)] + [[12, 21]], "val": [[25, i] for i in range(20, 30)]}
+    got = s.all_single_band(cls, s.split_ids(split, "train"), 1)
+    assert sorted(got) == [0, 3, 6, 9, 12, 15, 18]                    # 21 is a 12x12 number, 24 and 27 are validation antennas
+    assert (got == s.all_single_band(cls, s.split_ids(split, "train"), 1)).all() and list(got) != sorted(got)
+
+
+def test_a_damaged_file_stops_the_selection_unless_it_is_excluded(tmp_path):
+    for n in ("a.mat", "c.mat"):
+        sio.savemat(tmp_path / n, {"S11_dB": curve((100, -20)), "resonant_freqs": [2.5]})
+    (tmp_path / "b.mat").write_bytes((tmp_path / "a.mat").read_bytes()[:150])
+    files = ["a.mat", "b.mat", "c.mat"]
+    assert list(s.classes(tmp_path, files, skip={1}, workers=1)) == ["single_band", None, "single_band"]
+    with pytest.raises(Exception):
+        s.classes(tmp_path, files, skip=set(), workers=1)

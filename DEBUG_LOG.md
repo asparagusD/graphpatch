@@ -24,6 +24,23 @@ hypotheses** on the same failure, stop and report this log to the user.
 
 ## Entries
 
+### 2026-12-29: C62.5: the antenna selection stops on a damaged raw file
+
+- **Status:** closed (the damaged raw file itself is not repaired)
+- **Symptom:** `select_balanced_25x25.py` stopped with `zlib.error: Error -3 while decompressing data: incorrect data check`.
+- **Reproducer:** the selection command with `--all-single-band` and `--exclude` for the two earlier sets.
+- **Localised to:** one of the 99,833 raw 25x25 files: `Batch-1/Mat_Files/Antenna_Seed_12080.mat` (`sample_12065`).
+- **Hypotheses:**
+  1. The read failed temporarily. Check: read every file once and each failure three more times. **refuted**:
+     only this file fails, every time, with the same bytes.
+  2. The file is damaged on the disk but not needed. Check: look the antenna up in the earlier selections.
+     **confirmed**: it is in `25x25_balanced_extra_25k`, so it already has its pattern. It was readable on 2026-12-27;
+     its size and date look normal, Windows reports the disk as healthy, and no second copy was found.
+- **Root cause:** a damaged raw file, and a selector that opened files it was going to exclude anyway.
+- **Fix:** excluded antennas are no longer opened; damage in any other file still stops the selection. Regression test:
+  `test_select_balanced.py::test_a_damaged_file_stops_the_selection_unless_it_is_excluded`.
+- **Verification:** the selection gives 24,703 antennas, none in validation, test or the earlier sets.
+
 ### 2026-11-06: rename: live suite fails 50/50 against a local /graphpatch/ preview
 
 - **Status:** closed (test set-up; no product or test change)
