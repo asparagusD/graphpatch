@@ -282,6 +282,7 @@ flowchart LR
 | 56 | `chunk56_two_substrate_gatv2` | One GATv2 for air and RO3006: θ₀ + substrate input, RO3006-specific normalisation, 25×25 air replay; two phases (12×12, then 35×35); controls without the input and from scratch. 12×12 is forgotten in Phase 2 | `ch56_{both,nosub,scratch}_s*.pt` (best_model →), `ch56_*` |
 | 57 | `chunk57_two_phase_replay_12x12` | Chunk 56 with RO3006 12×12 replayed in Phase 2 to stop the forgetting; Phase 1 and Phase 2 models saved and scored separately. Only Phase 1 of `both` has been run: 12×12 test MSE 0.981 | `ch57_{both,nosub,scratch}_s*{_p1,}.pt` (best_model →), `ch57_*` |
 | 58 | `chunk58_radiation_pattern_head` | 3D radiation pattern as a second output (25×25 air, 15,000 patterns): head on frozen θ₀, joint fine-tune, S11-based baselines. Neither beats the simulated-S11-curve baseline | `ch58_{frozen,joint}_s0.pt` (best_model →), `ch58_*` |
+| 59 | `chunk59_two_part_radiation_head` | Position-aware radiation head with built-in mirror symmetry on 40,000 patterns; GATv2 and S11 head frozen (not run in Colab yet) | `ch59_*.pt`, `ch59_*` |
 | — | `chunk_prereq_multigrid_cache` | Raw `.mat` → per-grid tensor caches (before Chunk 5) | `raw_cache_{N}x{N}.pt` |
 | — | `chunk_seed_stability` | 5-seed stability of Chunk 22/23 findings | `stability/*.pt`, `seed_stability_ch2{2,3}.csv` |
 | — | `cleanup_v1_artifacts` | Quarantine invalid v1.0 fine-tune artifacts (before Chunk 12) | `v1_cleanup_report.json` |
