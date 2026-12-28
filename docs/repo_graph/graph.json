@@ -3108,11 +3108,11 @@
   {
    "path": "docs/repo_graph/REPO_MAP.md",
    "type": "markdown",
-   "size": 24857,
+   "size": 24909,
    "chunk": null,
-   "sha": "3a23587cf3154fb5dc7eed15d221cf35dcc3096a",
+   "sha": "0d1ef9336e235ddd5b016748cc626ad8e7f6f37c",
    "summary": "Human-readable repository map: Mermaid diagrams of the model lineage (deployed Chunk 52 chain best_model -> bal_ft12 -> bal_ft15 -> bal_ft35 -> bal_ft45, with Chunk 51 data and Chunk 53 CNN comparison, plus the earlier natural-distribution lineage), src/ module dependencies and the planned web-app data flow; a table of every notebook through Chunk 61; the browser model assets and golden fixtures; and the files and exact graph-builder specification the web app depends on.",
-   "summary_sha": "3a23587cf3154fb5dc7eed15d221cf35dcc3096a"
+   "summary_sha": "0d1ef9336e235ddd5b016748cc626ad8e7f6f37c"
   },
   {
    "path": "docs/repo_graph/graph.json",
@@ -5123,9 +5123,9 @@
   {
    "path": "notebooks/chunk61_radiation_cnn_any_grid.ipynb",
    "type": "notebook",
-   "size": 39703,
+   "size": 772443,
    "chunk": 61,
-   "sha": "e989db9594d3dc7d9aa9c6d2d8303b7f361c0f93",
+   "sha": "a4ec1561c50cd4109af694dad20c03e478dceb4c",
    "cells": 25,
    "code_cells": 12,
    "src_imports": [
@@ -5153,8 +5153,8 @@
     "ch61_report.md",
     "ch61_{}.pt"
    ],
-   "summary": "Chunk 61 (not run in Colab yet): Chunk 60 with a resolution-agnostic CNN instead of the GATv2 as radiation network. Every antenna is redrawn on a common 50x50 grid of the same 32.375 mm patch; same single-band 25x25 air data, recipe and pipeline tests, compared with the Chunk 60 GATv2 and the Chunk 59 models.",
-   "summary_sha": "e989db9594d3dc7d9aa9c6d2d8303b7f361c0f93"
+   "summary": "Chunk 61 (run in Colab): Chunk 60 with a resolution-agnostic CNN instead of the GATv2 as radiation network. Every antenna is redrawn on a common 50x50 grid of the same 32.375 mm patch; same single-band 25x25 air data, recipe and pipeline tests, compared with the Chunk 60 GATv2 and the Chunk 59 models. Single-band test MSE 1.325 dB2, MAE 0.621 dB; in the pipeline 0.294 / 0.320 for the 1,393 of 1,997 antennas that pass the S11 step.",
+   "summary_sha": "a4ec1561c50cd4109af694dad20c03e478dceb4c"
   },
   {
    "path": "notebooks/chunk_prereq_multigrid_cache.ipynb",
