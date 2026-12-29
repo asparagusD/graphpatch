@@ -5507,18 +5507,18 @@
   {
    "path": "scripts/radiation_patterns/generate_patterns_25x25.m",
    "type": "other",
-   "size": 5280,
+   "size": 5401,
    "chunk": null,
-   "sha": "bb8cf645187d8c24cb0bf485351a0a3e7380a3c0",
-   "summary": "MATLAB worker that rebuilds 25x25 air antennas from their saved patch_pattern (alternate.m geometry) and writes full-sphere directivity patterns (37 x 72, 5 degree steps) at each saved resonance, or at the lowest S11 if there is none; one patterns_<block>.mat per 50 antennas with sample_idx equal to the 25x25 graph number. No S11 sweep. Peak gain matches the saved res_gains to 0.014 dB on 60 test antennas.",
-   "summary_sha": "bb8cf645187d8c24cb0bf485351a0a3e7380a3c0"
+   "sha": "97ec77eb1d0bf198fe52f0423b2fb46d61f57fe6",
+   "summary": "MATLAB worker that rebuilds 25x25 air antennas from their saved patch_pattern (alternate.m geometry) and writes full-sphere directivity patterns (37 x 72, 5 degree steps) at each saved resonance, or at the lowest S11 if there is none; one patterns_<block>.mat per 50 antennas with sample_idx equal to the 25x25 graph number. No S11 sweep. Peak gain matches the saved res_gains to 0.014 dB on 60 test antennas. Takes the grid size N as an option (pixel = 32.375 mm / N, default 25).",
+   "summary_sha": "97ec77eb1d0bf198fe52f0423b2fb46d61f57fe6"
   },
   {
    "path": "scripts/radiation_patterns/run_patterns_25x25.py",
    "type": "python",
-   "size": 9613,
+   "size": 10418,
    "chunk": null,
-   "sha": "5c9360ea1f878e48a31925ffe029833108646cc1",
+   "sha": "5a84c756e462eb3b9ab0c65be95dda225a6e31e3",
    "imports": [
     "argparse",
     "csv",
@@ -5552,8 +5552,8 @@
    "src_imports": [],
    "reads": [],
    "writes": [],
-   "summary": "Launcher for generate_patterns_25x25.m: runs six MATLAB processes over blocks of 50 antennas, resumes after interruption, retries crashed blocks, reports progress (--pilot, --status, --antennas, --select), keeps the PC awake and stops hidden MATLABWindow helpers left by its own processes. Standard library only.",
-   "summary_sha": "5c9360ea1f878e48a31925ffe029833108646cc1"
+   "summary": "Launcher for generate_patterns_25x25.m: runs six MATLAB processes over blocks of 50 antennas, resumes after interruption, retries crashed blocks, reports progress (--pilot, --status, --antennas, --select), keeps the PC awake and stops hidden MATLABWindow helpers left by its own processes. Standard library only. With --grid it also runs 12x12, 15x15, 35x35 or 45x45 from their own raw folder and selection.",
+   "summary_sha": "5a84c756e462eb3b9ab0c65be95dda225a6e31e3"
   },
   {
    "path": "scripts/radiation_patterns/select_balanced_25x25.py",
@@ -5589,6 +5589,68 @@
    "writes": [],
    "summary": "Selects a balanced 25x25 air subset for radiation patterns: equal numbers of single-band (Chunk 51 rule, one saved resonance) and non-functioning antennas (lowest S11 not at the sweep edge), seeded and shuffled, written as selection.csv (sample_idx, file, cls) for run_patterns_25x25.py --select; --exclude skips antennas of earlier selections. With --all-single-band it instead selects every unused single-band antenna of the training split.",
    "summary_sha": "3076d816d6ed5112d22e9c3917bd60cce0299cf5"
+  },
+  {
+   "path": "scripts/radiation_patterns/select_single_band_other_grids.py",
+   "type": "python",
+   "size": 3791,
+   "chunk": null,
+   "sha": "00af99f29e3642f4ededb498686ba5aab4ea36b2",
+   "imports": [
+    "argparse",
+    "concurrent.futures",
+    "csv",
+    "functools",
+    "hashlib",
+    "numpy",
+    "pandas",
+    "pathlib",
+    "run_patterns_25x25",
+    "scipy.io"
+   ],
+   "functions": [
+    "fingerprint",
+    "read",
+    "match",
+    "main"
+   ],
+   "classes": [],
+   "src_imports": [],
+   "reads": [],
+   "writes": [],
+   "summary": "Selects all single-band air antennas of 12x12, 15x15, 35x35, 35x35_extra or 45x45 for radiation patterns, with the Chunk 51 split; finds each raw file by the SHA-1 of its pixels, checks its lowest S11, and writes selection.csv for run_patterns_25x25.py --grid.",
+   "summary_sha": "00af99f29e3642f4ededb498686ba5aab4ea36b2"
+  },
+  {
+   "path": "scripts/radiation_patterns/test_other_grids.py",
+   "type": "python",
+   "size": 3256,
+   "chunk": null,
+   "sha": "ecece4182a87dc14a8a3ee37920b351dfb1ef598",
+   "imports": [
+    "csv",
+    "numpy",
+    "pytest",
+    "run_patterns_25x25",
+    "scipy.io",
+    "select_single_band_other_grids"
+   ],
+   "functions": [
+    "antenna",
+    "row",
+    "test_antennas_are_found_by_their_pixels_not_by_their_number",
+    "test_only_single_band_antennas_without_duplicates_are_kept",
+    "test_an_antenna_with_two_saved_resonances_is_left_out",
+    "test_a_missing_antenna_or_a_wrong_curve_stops_the_selection",
+    "test_files_directly_under_mat_files_are_listed",
+    "test_other_grids_accept_processed_numbers_but_not_unknown_files"
+   ],
+   "classes": [],
+   "src_imports": [],
+   "reads": [],
+   "writes": [],
+   "summary": "Pytest tests of the other-grid selection and launcher options: matching by pixels, class and duplicate filters, missing or mismatched antennas, file listing, and selections with processed graph numbers.",
+   "summary_sha": "ecece4182a87dc14a8a3ee37920b351dfb1ef598"
   },
   {
    "path": "scripts/radiation_patterns/test_run_patterns.py",
