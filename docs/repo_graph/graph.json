@@ -2836,6 +2836,78 @@
    "summary_sha": null
   },
   {
+   "path": "artifact:ch63_curves.csv",
+   "type": "artifact",
+   "size": null,
+   "chunk": 63,
+   "external": true,
+   "summary": "",
+   "summary_sha": null
+  },
+  {
+   "path": "artifact:ch63_cuts.png",
+   "type": "artifact",
+   "size": null,
+   "chunk": 63,
+   "external": true,
+   "summary": "",
+   "summary_sha": null
+  },
+  {
+   "path": "artifact:ch63_learning.png",
+   "type": "artifact",
+   "size": null,
+   "chunk": 63,
+   "external": true,
+   "summary": "",
+   "summary_sha": null
+  },
+  {
+   "path": "artifact:ch63_metrics.csv",
+   "type": "artifact",
+   "size": null,
+   "chunk": 63,
+   "external": true,
+   "summary": "",
+   "summary_sha": null
+  },
+  {
+   "path": "artifact:ch63_per_sample.parquet",
+   "type": "artifact",
+   "size": null,
+   "chunk": 63,
+   "external": true,
+   "summary": "",
+   "summary_sha": null
+  },
+  {
+   "path": "artifact:ch63_report.md",
+   "type": "artifact",
+   "size": null,
+   "chunk": 63,
+   "external": true,
+   "summary": "",
+   "summary_sha": null
+  },
+  {
+   "path": "artifact:ch63_{}.csv",
+   "type": "artifact",
+   "size": null,
+   "chunk": 63,
+   "external": true,
+   "summary": "",
+   "summary_sha": null
+  },
+  {
+   "path": "artifact:ch63_{}.pt",
+   "type": "artifact",
+   "size": null,
+   "chunk": 63,
+   "external": true,
+   "summary": "",
+   "summary_sha": null
+  },
+  {
    "path": "artifact:cnn_split_indices.json",
    "type": "artifact",
    "size": null,
@@ -3180,11 +3252,11 @@
   {
    "path": "docs/repo_graph/REPO_MAP.md",
    "type": "markdown",
-   "size": 25268,
+   "size": 25519,
    "chunk": null,
-   "sha": "4c60489debc8f018a5325ca802f09960e94916c5",
-   "summary": "Human-readable repository map: Mermaid diagrams of the model lineage (deployed Chunk 52 chain best_model -> bal_ft12 -> bal_ft15 -> bal_ft35 -> bal_ft45, with Chunk 51 data and Chunk 53 CNN comparison, plus the earlier natural-distribution lineage), src/ module dependencies and the planned web-app data flow; a table of every notebook through Chunk 62; the browser model assets and golden fixtures; and the files and exact graph-builder specification the web app depends on.",
-   "summary_sha": "4c60489debc8f018a5325ca802f09960e94916c5"
+   "sha": "9a20eaab23acba1fb39ee2d392f190ef69a16443",
+   "summary": "Human-readable repository map: Mermaid diagrams of the model lineage (deployed Chunk 52 chain best_model -> bal_ft12 -> bal_ft15 -> bal_ft35 -> bal_ft45, with Chunk 51 data and Chunk 53 CNN comparison, plus the earlier natural-distribution lineage), src/ module dependencies and the planned web-app data flow; a table of every notebook through Chunk 63; the browser model assets and golden fixtures; and the files and exact graph-builder specification the web app depends on.",
+   "summary_sha": "9a20eaab23acba1fb39ee2d392f190ef69a16443"
   },
   {
    "path": "docs/repo_graph/graph.json",
@@ -5260,6 +5332,39 @@
    ],
    "summary": "Chunk 62 (run in Colab): a 311,105-parameter radiation GNN for every grid, trained on single-band 25x25 air antennas. GATv2 attention with separate message weights per link direction on a fixed 25x25 mesh in millimetres, coarsened to a 7x7 map; 81 spherical harmonics. Tests the full pipeline with best_model.pt and the all-grid Chunk 52 S11 model against a 0.20 dB2 target, and compares with Chunks 59 to 61. Pipeline MSE 0.355 dB2 against 0.294 for the Chunk 61 CNN; the target is not reached.",
    "summary_sha": "37a83e8f481c6357a086685f4f725c12c8261f3b"
+  },
+  {
+   "path": "notebooks/chunk63_radiation_gnn_40k.ipynb",
+   "type": "notebook",
+   "size": 44817,
+   "chunk": 63,
+   "sha": "aa8d6f1dc708232f46263ce6173985832e1147e9",
+   "cells": 25,
+   "code_cells": 12,
+   "src_imports": [
+    "src/feed_component.py",
+    "src/model.py"
+   ],
+   "reads": [
+    "ch59_per_sample.parquet",
+    "ch61_metrics.csv",
+    "indices.json",
+    "processed_25x25.zip",
+    "s11_{}.npy",
+    "sample_{}.pt"
+   ],
+   "writes": [
+    "ch63_curves.csv",
+    "ch63_cuts.png",
+    "ch63_learning.png",
+    "ch63_metrics.csv",
+    "ch63_per_sample.parquet",
+    "ch63_report.md",
+    "ch63_{}.csv",
+    "ch63_{}.pt"
+   ],
+   "summary": "Chunk 63 (not run in Colab yet): the Chunk 62 direction-aware radiation GNN in two sizes (311,105 and 586,786 parameters), trained on 40,714 single-band 25x25 air antennas, 24,703 of them newly simulated. Validation picks the size; the full pipeline is tested against a 0.20 dB2 target and compared with Chunks 59 to 62.",
+   "summary_sha": "aa8d6f1dc708232f46263ce6173985832e1147e9"
   },
   {
    "path": "notebooks/chunk_prereq_multigrid_cache.ipynb",
@@ -10206,11 +10311,96 @@
   },
   {
    "source": "notebooks/chunk62_radiation_gnn_directional.ipynb",
+   "target": "notebooks/chunk63_radiation_gnn_40k.ipynb",
+   "kind": "precedes"
+  },
+  {
+   "source": "notebooks/chunk62_radiation_gnn_directional.ipynb",
    "target": "src/feed_component.py",
    "kind": "imports"
   },
   {
    "source": "notebooks/chunk62_radiation_gnn_directional.ipynb",
+   "target": "src/model.py",
+   "kind": "imports"
+  },
+  {
+   "source": "notebooks/chunk63_radiation_gnn_40k.ipynb",
+   "target": "artifact:ch59_per_sample.parquet",
+   "kind": "reads"
+  },
+  {
+   "source": "notebooks/chunk63_radiation_gnn_40k.ipynb",
+   "target": "artifact:ch61_metrics.csv",
+   "kind": "reads"
+  },
+  {
+   "source": "notebooks/chunk63_radiation_gnn_40k.ipynb",
+   "target": "artifact:ch63_curves.csv",
+   "kind": "writes"
+  },
+  {
+   "source": "notebooks/chunk63_radiation_gnn_40k.ipynb",
+   "target": "artifact:ch63_cuts.png",
+   "kind": "writes"
+  },
+  {
+   "source": "notebooks/chunk63_radiation_gnn_40k.ipynb",
+   "target": "artifact:ch63_learning.png",
+   "kind": "writes"
+  },
+  {
+   "source": "notebooks/chunk63_radiation_gnn_40k.ipynb",
+   "target": "artifact:ch63_metrics.csv",
+   "kind": "writes"
+  },
+  {
+   "source": "notebooks/chunk63_radiation_gnn_40k.ipynb",
+   "target": "artifact:ch63_per_sample.parquet",
+   "kind": "writes"
+  },
+  {
+   "source": "notebooks/chunk63_radiation_gnn_40k.ipynb",
+   "target": "artifact:ch63_report.md",
+   "kind": "writes"
+  },
+  {
+   "source": "notebooks/chunk63_radiation_gnn_40k.ipynb",
+   "target": "artifact:ch63_{}.csv",
+   "kind": "writes"
+  },
+  {
+   "source": "notebooks/chunk63_radiation_gnn_40k.ipynb",
+   "target": "artifact:ch63_{}.pt",
+   "kind": "produces"
+  },
+  {
+   "source": "notebooks/chunk63_radiation_gnn_40k.ipynb",
+   "target": "artifact:indices.json",
+   "kind": "reads"
+  },
+  {
+   "source": "notebooks/chunk63_radiation_gnn_40k.ipynb",
+   "target": "artifact:processed_25x25.zip",
+   "kind": "reads"
+  },
+  {
+   "source": "notebooks/chunk63_radiation_gnn_40k.ipynb",
+   "target": "artifact:s11_{}.npy",
+   "kind": "reads"
+  },
+  {
+   "source": "notebooks/chunk63_radiation_gnn_40k.ipynb",
+   "target": "artifact:sample_{}.pt",
+   "kind": "reads"
+  },
+  {
+   "source": "notebooks/chunk63_radiation_gnn_40k.ipynb",
+   "target": "src/feed_component.py",
+   "kind": "imports"
+  },
+  {
+   "source": "notebooks/chunk63_radiation_gnn_40k.ipynb",
    "target": "src/model.py",
    "kind": "imports"
   },
