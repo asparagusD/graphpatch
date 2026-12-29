@@ -732,11 +732,11 @@
   {
    "path": "DEBUG_LOG.md",
    "type": "markdown",
-   "size": 16438,
+   "size": 17901,
    "chunk": null,
-   "sha": "33d61f48ceddeae4c40baade767b1829621945f8",
-   "summary": "Debugging log for the web app: entry format (date, subchunk, symptom, reproducer, localisation, hypotheses with status, root cause, fix commit, verification) and the entries themselves, newest first (latest: C62.5, a damaged raw 25x25 file stopping the antenna selection, closed; the rename's local /graphpatch/ live-suite run failing because the preview ran without BASE_PATH, closed; C7.1 one unreproduced e2e failure under the old /antenna_gnn/ base path, open).",
-   "summary_sha": "33d61f48ceddeae4c40baade767b1829621945f8"
+   "sha": "0acf331453258e0ead62d89b8a8d2c24c2f939e6",
+   "summary": "Debugging log for the web app: entry format (date, subchunk, symptom, reproducer, localisation, hypotheses with status, root cause, fix commit, verification) and the entries themselves, newest first (latest: C63.3, wrong batch-norm gradients on the RX 6600 XT, worked around; C62.5, a damaged raw 25x25 file stopping the antenna selection, closed; the rename's local /graphpatch/ live-suite run failing because the preview ran without BASE_PATH, closed; C7.1 one unreproduced e2e failure under the old /antenna_gnn/ base path, open).",
+   "summary_sha": "0acf331453258e0ead62d89b8a8d2c24c2f939e6"
   },
   {
    "path": "DESIGN.md",

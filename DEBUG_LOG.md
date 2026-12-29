@@ -24,6 +24,25 @@ hypotheses** on the same failure, stop and report this log to the user.
 
 ## Entries
 
+### 2026-12-29: C63.3: wrong gradients on the RX 6600 XT
+
+- **Status:** closed (worked around; the library fault itself is AMD's)
+- **Symptom:** with torch 2.11.0+rocm7.13.0 on Windows, the radiation GNN gives the same outputs and loss as the
+  processor (within 5e-7) but wrong gradients: the error of the whole gradient is 380 times its size. No warning.
+- **Reproducer:** `local_tools/gpu_grad.py` (local only): the same weights and 32 real antennas on both devices,
+  against a double-precision processor run.
+- **Localised to:** the first two graph layers and the input layer, all on the 25x25 mesh; the coarser layers are right.
+- **Hypotheses:**
+  1. The strided slices of the coarsening step have a wrong backward pass. Check: every operation alone. **refuted**:
+     slices, padding, stacking, convolutions, einsum and softmax are all right.
+  2. MIOpen's batch norm is wrong at this size. Check: batch norm alone, with and without MIOpen. **confirmed**:
+     5 to 8% gradient error at 25x25 with MIOpen, about 1e-7 at 13x13 and 7x7 and with PyTorch's own version.
+- **Root cause:** the backward pass of MIOpen's batch norm on this card (gfx1032) for 25x25 inputs.
+- **Fix:** local GPU runs import `local_tools/safe_bn.py`, which runs batch norm with MIOpen switched off. Colab is not
+  affected.
+- **Verification:** whole-gradient error 2e-5 (311k) and 9e-6 (587k); 14 passes on 512 antennas give validation MSE 1.964
+  against 1.950 on the processor.
+
 ### 2026-12-29: C62.5: the antenna selection stops on a damaged raw file
 
 - **Status:** closed (the damaged raw file itself is not repaired)
