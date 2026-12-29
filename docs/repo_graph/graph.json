@@ -3252,11 +3252,11 @@
   {
    "path": "docs/repo_graph/REPO_MAP.md",
    "type": "markdown",
-   "size": 25519,
+   "size": 25581,
    "chunk": null,
-   "sha": "9a20eaab23acba1fb39ee2d392f190ef69a16443",
+   "sha": "e5b81aca7c1e2f106263cc673c9c7813ea5fcf65",
    "summary": "Human-readable repository map: Mermaid diagrams of the model lineage (deployed Chunk 52 chain best_model -> bal_ft12 -> bal_ft15 -> bal_ft35 -> bal_ft45, with Chunk 51 data and Chunk 53 CNN comparison, plus the earlier natural-distribution lineage), src/ module dependencies and the planned web-app data flow; a table of every notebook through Chunk 63; the browser model assets and golden fixtures; and the files and exact graph-builder specification the web app depends on.",
-   "summary_sha": "9a20eaab23acba1fb39ee2d392f190ef69a16443"
+   "summary_sha": "e5b81aca7c1e2f106263cc673c9c7813ea5fcf65"
   },
   {
    "path": "docs/repo_graph/graph.json",
@@ -5336,9 +5336,9 @@
   {
    "path": "notebooks/chunk63_radiation_gnn_40k.ipynb",
    "type": "notebook",
-   "size": 44817,
+   "size": 323945,
    "chunk": 63,
-   "sha": "aa8d6f1dc708232f46263ce6173985832e1147e9",
+   "sha": "1d1218322b1af8a1976fed14551a3c7af853b558",
    "cells": 25,
    "code_cells": 12,
    "src_imports": [
@@ -5346,12 +5346,10 @@
     "src/model.py"
    ],
    "reads": [
-    "ch59_per_sample.parquet",
-    "ch61_metrics.csv",
+    "ch52_runs.csv",
     "indices.json",
-    "processed_25x25.zip",
     "s11_{}.npy",
-    "sample_{}.pt"
+    "seed_mask_25.npy"
    ],
    "writes": [
     "ch63_curves.csv",
@@ -5363,8 +5361,8 @@
     "ch63_{}.csv",
     "ch63_{}.pt"
    ],
-   "summary": "Chunk 63 (not run in Colab yet): the Chunk 62 direction-aware radiation GNN in two sizes (311,105 and 586,786 parameters), trained on 40,714 single-band 25x25 air antennas, 24,703 of them newly simulated. Validation picks the size; the full pipeline is tested against a 0.20 dB2 target and compared with Chunks 59 to 62.",
-   "summary_sha": "aa8d6f1dc708232f46263ce6173985832e1147e9"
+   "summary": "Chunk 63 (trained and tested on the local RX 6600 XT): the Chunk 62 direction-aware radiation GNN in two sizes (311,105 and 586,786 parameters), trained on 40,714 single-band 25x25 air antennas, 24,703 of them newly simulated. Validation picks the size; the full pipeline is tested against a 0.20 dB2 target and compared with Chunks 59 to 62. Pipeline test MSE with the all-grid Chunk 52 S11 model: 0.216 dB2 (587k, chosen on validation) and 0.250 (311k); the target is not reached.",
+   "summary_sha": "1d1218322b1af8a1976fed14551a3c7af853b558"
   },
   {
    "path": "notebooks/chunk_prereq_multigrid_cache.ipynb",
@@ -10326,12 +10324,7 @@
   },
   {
    "source": "notebooks/chunk63_radiation_gnn_40k.ipynb",
-   "target": "artifact:ch59_per_sample.parquet",
-   "kind": "reads"
-  },
-  {
-   "source": "notebooks/chunk63_radiation_gnn_40k.ipynb",
-   "target": "artifact:ch61_metrics.csv",
+   "target": "artifact:ch52_runs.csv",
    "kind": "reads"
   },
   {
@@ -10381,17 +10374,12 @@
   },
   {
    "source": "notebooks/chunk63_radiation_gnn_40k.ipynb",
-   "target": "artifact:processed_25x25.zip",
-   "kind": "reads"
-  },
-  {
-   "source": "notebooks/chunk63_radiation_gnn_40k.ipynb",
    "target": "artifact:s11_{}.npy",
    "kind": "reads"
   },
   {
    "source": "notebooks/chunk63_radiation_gnn_40k.ipynb",
-   "target": "artifact:sample_{}.pt",
+   "target": "artifact:seed_mask_25.npy",
    "kind": "reads"
   },
   {
