@@ -2908,6 +2908,60 @@
    "summary_sha": null
   },
   {
+   "path": "artifact:ch64_curves.csv",
+   "type": "artifact",
+   "size": null,
+   "chunk": 64,
+   "external": true,
+   "summary": "",
+   "summary_sha": null
+  },
+  {
+   "path": "artifact:ch64_per_sample.parquet",
+   "type": "artifact",
+   "size": null,
+   "chunk": 64,
+   "external": true,
+   "summary": "",
+   "summary_sha": null
+  },
+  {
+   "path": "artifact:ch64_report.md",
+   "type": "artifact",
+   "size": null,
+   "chunk": 64,
+   "external": true,
+   "summary": "",
+   "summary_sha": null
+  },
+  {
+   "path": "artifact:ch64_validation.png",
+   "type": "artifact",
+   "size": null,
+   "chunk": 64,
+   "external": true,
+   "summary": "",
+   "summary_sha": null
+  },
+  {
+   "path": "artifact:ch64_{}.csv",
+   "type": "artifact",
+   "size": null,
+   "chunk": 64,
+   "external": true,
+   "summary": "",
+   "summary_sha": null
+  },
+  {
+   "path": "artifact:ch64_{}.pt",
+   "type": "artifact",
+   "size": null,
+   "chunk": 64,
+   "external": true,
+   "summary": "",
+   "summary_sha": null
+  },
+  {
    "path": "artifact:cnn_split_indices.json",
    "type": "artifact",
    "size": null,
@@ -3252,11 +3306,11 @@
   {
    "path": "docs/repo_graph/REPO_MAP.md",
    "type": "markdown",
-   "size": 25581,
+   "size": 25844,
    "chunk": null,
-   "sha": "e5b81aca7c1e2f106263cc673c9c7813ea5fcf65",
-   "summary": "Human-readable repository map: Mermaid diagrams of the model lineage (deployed Chunk 52 chain best_model -> bal_ft12 -> bal_ft15 -> bal_ft35 -> bal_ft45, with Chunk 51 data and Chunk 53 CNN comparison, plus the earlier natural-distribution lineage), src/ module dependencies and the planned web-app data flow; a table of every notebook through Chunk 63; the browser model assets and golden fixtures; and the files and exact graph-builder specification the web app depends on.",
-   "summary_sha": "e5b81aca7c1e2f106263cc673c9c7813ea5fcf65"
+   "sha": "97e2c17942a63306ca7bfc87086d5563a6cde70b",
+   "summary": "Human-readable repository map: Mermaid diagrams of the model lineage (deployed Chunk 52 chain best_model -> bal_ft12 -> bal_ft15 -> bal_ft35 -> bal_ft45, with Chunk 51 data and Chunk 53 CNN comparison, plus the earlier natural-distribution lineage), src/ module dependencies and the planned web-app data flow; a table of every notebook through Chunk 64; the browser model assets and golden fixtures; and the files and exact graph-builder specification the web app depends on.",
+   "summary_sha": "97e2c17942a63306ca7bfc87086d5563a6cde70b"
   },
   {
    "path": "docs/repo_graph/graph.json",
@@ -5363,6 +5417,35 @@
    ],
    "summary": "Chunk 63 (trained and tested on the local RX 6600 XT): the Chunk 62 direction-aware radiation GNN in two sizes (311,105 and 586,786 parameters), trained on 40,714 single-band 25x25 air antennas, 24,703 of them newly simulated. Validation picks the size; the full pipeline is tested against a 0.20 dB2 target and compared with Chunks 59 to 62. Pipeline test MSE with the all-grid Chunk 52 S11 model: 0.216 dB2 (587k, chosen on validation) and 0.250 (311k); the target is not reached.",
    "summary_sha": "1d1218322b1af8a1976fed14551a3c7af853b558"
+  },
+  {
+   "path": "notebooks/chunk64_radiation_gnn_frequency_finetune.ipynb",
+   "type": "notebook",
+   "size": 102835,
+   "chunk": 64,
+   "sha": "57d00eadc93c0887aaf8331b33eae0a909656b6e",
+   "cells": 25,
+   "code_cells": 12,
+   "src_imports": [
+    "src/feed_component.py",
+    "src/model.py"
+   ],
+   "reads": [
+    "ch52_runs.csv",
+    "indices.json",
+    "s11_{}.npy",
+    "seed_mask_25.npy"
+   ],
+   "writes": [
+    "ch64_curves.csv",
+    "ch64_per_sample.parquet",
+    "ch64_report.md",
+    "ch64_validation.png",
+    "ch64_{}.csv",
+    "ch64_{}.pt"
+   ],
+   "summary": "Chunk 64 (run on the local RX 6600 XT): fine-tunes the Chunk 63 587k radiation GNN so that it copes with the frequency errors of the S11 head. Three recipes (true, S11-head and randomly shifted frequencies) are compared on validation; the S11-head recipe wins and lowers the full-pipeline test MSE from 0.216 to 0.210 dB2, above the 0.20 target.",
+   "summary_sha": "57d00eadc93c0887aaf8331b33eae0a909656b6e"
   },
   {
    "path": "notebooks/chunk_prereq_multigrid_cache.ipynb",
@@ -10384,11 +10467,76 @@
   },
   {
    "source": "notebooks/chunk63_radiation_gnn_40k.ipynb",
+   "target": "notebooks/chunk64_radiation_gnn_frequency_finetune.ipynb",
+   "kind": "precedes"
+  },
+  {
+   "source": "notebooks/chunk63_radiation_gnn_40k.ipynb",
    "target": "src/feed_component.py",
    "kind": "imports"
   },
   {
    "source": "notebooks/chunk63_radiation_gnn_40k.ipynb",
+   "target": "src/model.py",
+   "kind": "imports"
+  },
+  {
+   "source": "notebooks/chunk64_radiation_gnn_frequency_finetune.ipynb",
+   "target": "artifact:ch52_runs.csv",
+   "kind": "reads"
+  },
+  {
+   "source": "notebooks/chunk64_radiation_gnn_frequency_finetune.ipynb",
+   "target": "artifact:ch64_curves.csv",
+   "kind": "writes"
+  },
+  {
+   "source": "notebooks/chunk64_radiation_gnn_frequency_finetune.ipynb",
+   "target": "artifact:ch64_per_sample.parquet",
+   "kind": "writes"
+  },
+  {
+   "source": "notebooks/chunk64_radiation_gnn_frequency_finetune.ipynb",
+   "target": "artifact:ch64_report.md",
+   "kind": "writes"
+  },
+  {
+   "source": "notebooks/chunk64_radiation_gnn_frequency_finetune.ipynb",
+   "target": "artifact:ch64_validation.png",
+   "kind": "writes"
+  },
+  {
+   "source": "notebooks/chunk64_radiation_gnn_frequency_finetune.ipynb",
+   "target": "artifact:ch64_{}.csv",
+   "kind": "writes"
+  },
+  {
+   "source": "notebooks/chunk64_radiation_gnn_frequency_finetune.ipynb",
+   "target": "artifact:ch64_{}.pt",
+   "kind": "produces"
+  },
+  {
+   "source": "notebooks/chunk64_radiation_gnn_frequency_finetune.ipynb",
+   "target": "artifact:indices.json",
+   "kind": "reads"
+  },
+  {
+   "source": "notebooks/chunk64_radiation_gnn_frequency_finetune.ipynb",
+   "target": "artifact:s11_{}.npy",
+   "kind": "reads"
+  },
+  {
+   "source": "notebooks/chunk64_radiation_gnn_frequency_finetune.ipynb",
+   "target": "artifact:seed_mask_25.npy",
+   "kind": "reads"
+  },
+  {
+   "source": "notebooks/chunk64_radiation_gnn_frequency_finetune.ipynb",
+   "target": "src/feed_component.py",
+   "kind": "imports"
+  },
+  {
+   "source": "notebooks/chunk64_radiation_gnn_frequency_finetune.ipynb",
    "target": "src/model.py",
    "kind": "imports"
   },
