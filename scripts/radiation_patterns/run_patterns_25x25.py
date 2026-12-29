@@ -1,10 +1,11 @@
 #!/usr/bin/env python3
-"""Generate 3D radiation patterns for the 25x25 air dataset with several MATLAB processes.
+"""Generate 3D radiation patterns for the air datasets (25x25, or another grid with --grid) with several MATLAB processes.
 
     python scripts/radiation_patterns/run_patterns_25x25.py --pilot      # first 1,000 antennas
     python scripts/radiation_patterns/run_patterns_25x25.py              # everything; continues from the pilot
     python scripts/radiation_patterns/run_patterns_25x25.py --status     # progress only
     python scripts/radiation_patterns/run_patterns_25x25.py --select <csv> --out <folder>   # a chosen subset
+    python scripts/radiation_patterns/run_patterns_25x25.py --grid 35 --data <raw folder> --select <csv> --out <folder>
 
 Stop with Ctrl+C at any time and run the same command to continue: finished blocks of 50 antennas are
 kept, unfinished ones are redone. The PC is kept awake while this runs. Needs only the Python standard
@@ -34,14 +35,19 @@ MAX_TRIES = 3          # per block, if MATLAB crashes
 
 def list_files(root):
     """Relative paths in the order that numbers the 25x25 graphs (sample_<i>.pt)."""
-    return sorted(p.relative_to(root).as_posix() for p in Path(root).glob("*/Mat_Files/*.mat"))
+    return sorted(p.relative_to(root).as_posix() for p in Path(root).rglob("Mat_Files/*.mat"))
 
 
-def read_selection(path, files):
-    """(sample_idx, file) rows of a selection CSV (select_balanced_25x25.py), checked against the dataset."""
+def read_selection(path, files, numbered_by_position=True):
+    """(sample_idx, file) rows of a selection CSV, checked against the dataset. 25x25 numbers are positions in the
+    file list; the other grids use the processed graph numbers, which select_single_band_other_grids.py has verified."""
     with open(path, newline="") as f:
         rows = [(int(x["sample_idx"]), x["file"]) for x in csv.DictReader(f)]
-    if len({i for i, _ in rows}) != len(rows) or any(i >= len(files) or files[i] != name for i, name in rows):
+    if numbered_by_position:
+        wrong = any(i >= len(files) or files[i] != name for i, name in rows)
+    else:
+        wrong = len({name for _, name in rows}) != len(rows) or not {name for _, name in rows} <= set(files)
+    if len({i for i, _ in rows}) != len(rows) or wrong:
         sys.exit(f"STOP: {path} does not match the dataset")
     return rows
 
@@ -116,17 +122,20 @@ def main():
     ap.add_argument("--antennas", type=int, help="only the first N antennas")
     ap.add_argument("--select", help="CSV from select_balanced_25x25.py: only these antennas (use a separate --out)")
     ap.add_argument("--processes", type=int, default=6)
+    ap.add_argument("--grid", type=int, default=25, choices=(12, 15, 25, 35, 45), help="pixels per side; other than 25 needs --data, --select and --out")
     ap.add_argument("--data", default=DATA)
     ap.add_argument("--out", default=OUT)
     ap.add_argument("--matlab", default=MATLAB)
     a = ap.parse_args()
 
+    if a.grid != 25 and (a.data == DATA or a.out == OUT or not a.select):
+        sys.exit("STOP: another grid needs its own --data, --select and --out")
     files = list_files(a.data)
     if not files:
         sys.exit(f"STOP: no */Mat_Files/*.mat files under {a.data}")
     if not Path(a.matlab).exists():
         sys.exit(f"STOP: MATLAB not found at {a.matlab}; set --matlab")
-    numbered = read_selection(a.select, files) if a.select else list(enumerate(files))
+    numbered = read_selection(a.select, files, a.grid == 25) if a.select else list(enumerate(files))
     plan = [f"{i}\t{f}" for i, f in numbered] if a.select else files
     blocks = make_blocks(numbered, BLOCK)
     limit = 1000 if a.pilot else a.antennas or len(numbered)
@@ -157,7 +166,7 @@ def main():
                 job = logs / f"job_{started:%Y%m%d_%H%M%S}_{job_no:04d}.txt"
                 write_job(job, blocks, ids)
                 q = lambda p: str(p).replace("\\", "/").replace("'", "''")
-                cmd = f"cd('{q(HERE)}'); generate_patterns_25x25('{q(job)}','{q(a.data)}','{q(out)}')"
+                cmd = f"cd('{q(HERE)}'); generate_patterns_25x25('{q(job)}','{q(a.data)}','{q(out)}',{a.grid})"
                 log = open(job.with_suffix(".log"), "w")
                 proc = subprocess.Popen([a.matlab, "-batch", cmd], stdout=log, stderr=subprocess.STDOUT)
                 running[proc] = (ids, log)

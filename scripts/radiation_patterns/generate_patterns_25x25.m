@@ -1,5 +1,5 @@
-function generate_patterns_25x25(job_file, data_dir, out_dir)
-%GENERATE_PATTERNS_25X25  Full-sphere radiation patterns for the 25x25 air antennas.
+function generate_patterns_25x25(job_file, data_dir, out_dir, N)
+%GENERATE_PATTERNS_25X25  Full-sphere radiation patterns for the 25x25 air antennas, or another N x N grid.
 %
 %  Do not run this directly: start run_patterns_25x25.py, which splits the dataset
 %  into blocks, runs several MATLAB processes and resumes after an interruption.
@@ -23,7 +23,9 @@ function generate_patterns_25x25(job_file, data_dir, out_dir)
 
 warning('off', 'all');
 set(groot, 'DefaultFigureVisible', 'off');
-N = 25;  px = 1.295e-3;  half = px * 1.011 / 2;
+if nargin < 4, N = 25; end
+px = 25 * 1.295e-3 / N;                    % every grid has the same 32.375 mm patch
+half = px * 1.011 / 2;
 sub    = dielectric('Name', 'Air', 'EpsilonR', 1, 'Thickness', 4.3e-3);
 ground = antenna.Rectangle('Length', 60e-3, 'Width', 60e-3);
 feed   = [(round(N/2) - N/2 - 0.5) * px, (round(0.25*N) - N/2 - 0.5) * px, 1, 3];
@@ -50,7 +52,7 @@ for b = unique(J{1}, 'stable').'
     for q = rows
         try
             D = load(fullfile(data_dir, J{3}{q}), 'patch_pattern', 'S11_dB', 'resonant_freqs', 'res_gains');
-            assert(isequal(size(D.patch_pattern), [N N]) && numel(D.S11_dB) == 201, 'not a 25x25 antenna file');
+            assert(isequal(size(D.patch_pattern), [N N]) && numel(D.S11_dB) == 201, 'not an antenna file of this grid');
             f = D.resonant_freqs(:).';  g = D.res_gains(:).';  kind = 1;
             if isempty(f)
                 [~, k] = min(D.S11_dB);  f = grid_GHz(k);  g = NaN;  kind = 2;
