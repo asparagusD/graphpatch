@@ -26,6 +26,8 @@ set(groot, 'DefaultFigureVisible', 'off');
 if nargin < 4, N = 25; end
 px = 25 * 1.295e-3 / N;                    % every grid has the same 32.375 mm patch
 half = px * 1.011 / 2;
+feed_width = 1e-3;                         % 25x25: the toolbox default
+if N ~= 25, feed_width = px / 2; end       % the other grids were generated with a feed half a pixel wide
 sub    = dielectric('Name', 'Air', 'EpsilonR', 1, 'Thickness', 4.3e-3);
 ground = antenna.Rectangle('Length', 60e-3, 'Width', 60e-3);
 feed   = [(round(N/2) - N/2 - 0.5) * px, (round(0.25*N) - N/2 - 0.5) * px, 1, 3];
@@ -60,7 +62,7 @@ for b = unique(J{1}, 'stable').'
             shape = union([pool{D.patch_pattern == 1}]);
             ant = pcbStack('Name', 'PixelPatch', 'BoardShape', ground, 'BoardThickness', 4.3e-3, ...
                            'Layers', {antenna.Polygon('Vertices', shape.Vertices), sub, ground}, ...
-                           'FeedLocations', feed, 'FeedViaModel', 'square');
+                           'FeedLocations', feed, 'FeedViaModel', 'square', 'FeedDiameter', feed_width);
             mesh(ant, 'MaxEdgeLength', (3e8/4e9) / 10);
             page = zeros(numel(el), numel(az), numel(f), 'single');
             for i = 1:numel(f)

@@ -24,6 +24,24 @@ hypotheses** on the same failure, stop and report this log to the user.
 
 ## Entries
 
+### 2026-12-30: C65.3: new patterns of the other grids differ from the saved gains
+
+- **Status:** closed for 35x35; 12x12 and 15x15 need a second pass for narrow-band antennas
+- **Symptom:** peak gains of the new 12x12 / 15x15 patterns differ from `res_gains` by up to 5.3 dB (25x25: 0.04 dB); a few
+  35x35 and 45x45 antennas differ by up to 3 dB.
+- **Reproducer:** S11 solved at the generator's own sweep points (every 0.1 GHz) against the saved curve: 25x25 agrees to
+  1e-4 dB, 12x12 is 0.018 dB too high and 35x35 0.040 dB too low at 2 GHz.
+- **Hypotheses:**
+  1. Another simulator version was used in October. **refuted**: the April 35x35 files show the same difference.
+  2. The pixel size or overlap differs (tested: many sizes, 1.01 and 1.02 overlap, finer mesh). **refuted**: none matches.
+  3. The feed scales with the pixel. **confirmed**: with a feed of half a pixel both 35x35 sets agree within 7e-4 dB.
+- **Root cause:** `generate_patterns_25x25.m` used the 25x25 feed (1 mm, the toolbox default) for every grid. The other
+  grids were generated with a feed of half a pixel.
+- **Fix:** `FeedDiameter` = half a pixel for every grid except 25x25.
+- **Verification:** 300 antennas of 35x35: largest gain difference 0.016 dB, none above 0.05 dB (22 of 300 before).
+  12x12 and 15x15 still react to rounding, because their mesh is coarse; `realign_patterns.m` repeats their outliers at the
+  resonance the solver finds (40 tried: 37 closer to the saved gain).
+
 ### 2026-12-29: C63.3: wrong gradients on the RX 6600 XT
 
 - **Status:** closed (worked around; the library fault itself is AMD's)
