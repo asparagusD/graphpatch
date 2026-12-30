@@ -3025,7 +3025,25 @@
    "summary_sha": null
   },
   {
+   "path": "artifact:ch66_{}.pt",
+   "type": "artifact",
+   "size": null,
+   "chunk": 66,
+   "external": true,
+   "summary": "",
+   "summary_sha": null
+  },
+  {
    "path": "artifact:cnn_split_indices.json",
+   "type": "artifact",
+   "size": null,
+   "chunk": null,
+   "external": true,
+   "summary": "",
+   "summary_sha": null
+  },
+  {
+   "path": "artifact:extra{}.npz",
    "type": "artifact",
    "size": null,
    "chunk": null,
@@ -3353,6 +3371,15 @@
    "type": "artifact",
    "size": null,
    "chunk": 11,
+   "external": true,
+   "summary": "",
+   "summary_sha": null
+  },
+  {
+   "path": "artifact:{}.npz",
+   "type": "artifact",
+   "size": null,
+   "chunk": null,
    "external": true,
    "summary": "",
    "summary_sha": null
@@ -5560,6 +5587,30 @@
    ],
    "summary": "Chunk 65 (run on the local RX 6600 XT): tests the final 25x25 radiation GNN zero-shot on 12x12, 15x15, 35x35 and 45x45 single-band air antennas and fine-tunes one model per grid with 25x25 replay. Full-pipeline test MSE falls from 1.193 / 0.977 / 1.286 / 1.610 to 0.679 / 0.470 / 0.391 / 0.404 dB2.",
    "summary_sha": "8d8bc69668079d2a885df7f532ed46ee1f0aa097"
+  },
+  {
+   "path": "notebooks/chunk66_ro3006_s11_dip_weight.ipynb",
+   "type": "notebook",
+   "size": 187125,
+   "chunk": 66,
+   "sha": "c35de11fac5e824c95c949e0001b43348ffe57e6",
+   "cells": 15,
+   "code_cells": 8,
+   "src_imports": [],
+   "reads": [
+    "ch55_{}_{}.json",
+    "ch56_ro3006_s11_mean.npy",
+    "ch56_ro3006_s11_std.npy",
+    "ch66_{}.pt",
+    "extra{}.npz",
+    "indices.json",
+    "s11_mean.npy",
+    "s11_std.npy",
+    "{}.npz"
+   ],
+   "writes": [],
+   "summary": "Chunk 66 (run on the local RX 6600 XT): fine-tunes the RO3006 S11 heads for 12x12 and 35x35 with an extra loss term on the curve minimum and 25x25 air replay. The new dips are one-point needles at fixed frequencies; the unchanged Chunk 56/57 heads with lower limits chosen on validation (-1.08 and -4.72 dB) recognise 62% and 97% of the working antennas and are the better choice.",
+   "summary_sha": "c35de11fac5e824c95c949e0001b43348ffe57e6"
   },
   {
    "path": "notebooks/chunk_prereq_multigrid_cache.ipynb",
@@ -10802,6 +10853,11 @@
   },
   {
    "source": "notebooks/chunk65_radiation_replay_finetune.ipynb",
+   "target": "notebooks/chunk66_ro3006_s11_dip_weight.ipynb",
+   "kind": "precedes"
+  },
+  {
+   "source": "notebooks/chunk65_radiation_replay_finetune.ipynb",
    "target": "src/feed_component.py",
    "kind": "imports"
   },
@@ -10809,6 +10865,51 @@
    "source": "notebooks/chunk65_radiation_replay_finetune.ipynb",
    "target": "src/model.py",
    "kind": "imports"
+  },
+  {
+   "source": "notebooks/chunk66_ro3006_s11_dip_weight.ipynb",
+   "target": "artifact:ch55_{}_{}.json",
+   "kind": "reads"
+  },
+  {
+   "source": "notebooks/chunk66_ro3006_s11_dip_weight.ipynb",
+   "target": "artifact:ch56_ro3006_s11_mean.npy",
+   "kind": "reads"
+  },
+  {
+   "source": "notebooks/chunk66_ro3006_s11_dip_weight.ipynb",
+   "target": "artifact:ch56_ro3006_s11_std.npy",
+   "kind": "reads"
+  },
+  {
+   "source": "notebooks/chunk66_ro3006_s11_dip_weight.ipynb",
+   "target": "artifact:ch66_{}.pt",
+   "kind": "reads"
+  },
+  {
+   "source": "notebooks/chunk66_ro3006_s11_dip_weight.ipynb",
+   "target": "artifact:extra{}.npz",
+   "kind": "reads"
+  },
+  {
+   "source": "notebooks/chunk66_ro3006_s11_dip_weight.ipynb",
+   "target": "artifact:indices.json",
+   "kind": "reads"
+  },
+  {
+   "source": "notebooks/chunk66_ro3006_s11_dip_weight.ipynb",
+   "target": "artifact:s11_mean.npy",
+   "kind": "reads"
+  },
+  {
+   "source": "notebooks/chunk66_ro3006_s11_dip_weight.ipynb",
+   "target": "artifact:s11_std.npy",
+   "kind": "reads"
+  },
+  {
+   "source": "notebooks/chunk66_ro3006_s11_dip_weight.ipynb",
+   "target": "artifact:{}.npz",
+   "kind": "reads"
   },
   {
    "source": "notebooks/chunk_seed_stability.ipynb",
