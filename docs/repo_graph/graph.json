@@ -2962,6 +2962,69 @@
    "summary_sha": null
   },
   {
+   "path": "artifact:ch65_curves.csv",
+   "type": "artifact",
+   "size": null,
+   "chunk": 65,
+   "external": true,
+   "summary": "",
+   "summary_sha": null
+  },
+  {
+   "path": "artifact:ch65_ft{}.pt",
+   "type": "artifact",
+   "size": null,
+   "chunk": 65,
+   "external": true,
+   "summary": "",
+   "summary_sha": null
+  },
+  {
+   "path": "artifact:ch65_per_sample.parquet",
+   "type": "artifact",
+   "size": null,
+   "chunk": 65,
+   "external": true,
+   "summary": "",
+   "summary_sha": null
+  },
+  {
+   "path": "artifact:ch65_report.md",
+   "type": "artifact",
+   "size": null,
+   "chunk": 65,
+   "external": true,
+   "summary": "",
+   "summary_sha": null
+  },
+  {
+   "path": "artifact:ch65_s11_step.csv",
+   "type": "artifact",
+   "size": null,
+   "chunk": 65,
+   "external": true,
+   "summary": "",
+   "summary_sha": null
+  },
+  {
+   "path": "artifact:ch65_validation.png",
+   "type": "artifact",
+   "size": null,
+   "chunk": 65,
+   "external": true,
+   "summary": "",
+   "summary_sha": null
+  },
+  {
+   "path": "artifact:ch65_{}.csv",
+   "type": "artifact",
+   "size": null,
+   "chunk": 65,
+   "external": true,
+   "summary": "",
+   "summary_sha": null
+  },
+  {
    "path": "artifact:cnn_split_indices.json",
    "type": "artifact",
    "size": null,
@@ -3115,6 +3178,15 @@
    "summary_sha": null
   },
   {
+   "path": "artifact:s11_ch52.npz",
+   "type": "artifact",
+   "size": null,
+   "chunk": null,
+   "external": true,
+   "summary": "",
+   "summary_sha": null
+  },
+  {
    "path": "artifact:s11_mean.npy",
    "type": "artifact",
    "size": null,
@@ -3232,6 +3304,15 @@
    "summary_sha": null
   },
   {
+   "path": "artifact:selection.csv",
+   "type": "artifact",
+   "size": null,
+   "chunk": null,
+   "external": true,
+   "summary": "",
+   "summary_sha": null
+  },
+  {
    "path": "artifact:strategy_A.pt",
    "type": "artifact",
    "size": null,
@@ -3306,11 +3387,11 @@
   {
    "path": "docs/repo_graph/REPO_MAP.md",
    "type": "markdown",
-   "size": 25844,
+   "size": 26139,
    "chunk": null,
-   "sha": "97e2c17942a63306ca7bfc87086d5563a6cde70b",
-   "summary": "Human-readable repository map: Mermaid diagrams of the model lineage (deployed Chunk 52 chain best_model -> bal_ft12 -> bal_ft15 -> bal_ft35 -> bal_ft45, with Chunk 51 data and Chunk 53 CNN comparison, plus the earlier natural-distribution lineage), src/ module dependencies and the planned web-app data flow; a table of every notebook through Chunk 64; the browser model assets and golden fixtures; and the files and exact graph-builder specification the web app depends on.",
-   "summary_sha": "97e2c17942a63306ca7bfc87086d5563a6cde70b"
+   "sha": "d8cab3e2150cebc8a4393eccd02ec6748c06da89",
+   "summary": "Human-readable repository map: Mermaid diagrams of the model lineage (deployed Chunk 52 chain best_model -> bal_ft12 -> bal_ft15 -> bal_ft35 -> bal_ft45, with Chunk 51 data and Chunk 53 CNN comparison, plus the earlier natural-distribution lineage), src/ module dependencies and the planned web-app data flow; a table of every notebook through Chunk 65; the browser model assets and golden fixtures; and the files and exact graph-builder specification the web app depends on.",
+   "summary_sha": "d8cab3e2150cebc8a4393eccd02ec6748c06da89"
   },
   {
    "path": "docs/repo_graph/graph.json",
@@ -5446,6 +5527,39 @@
    ],
    "summary": "Chunk 64 (run on the local RX 6600 XT): fine-tunes the Chunk 63 587k radiation GNN so that it copes with the frequency errors of the S11 head. Three recipes (true, S11-head and randomly shifted frequencies) are compared on validation; the S11-head recipe wins and lowers the full-pipeline test MSE from 0.216 to 0.210 dB2, above the 0.20 target.",
    "summary_sha": "57d00eadc93c0887aaf8331b33eae0a909656b6e"
+  },
+  {
+   "path": "notebooks/chunk65_radiation_replay_finetune.ipynb",
+   "type": "notebook",
+   "size": 118795,
+   "chunk": 65,
+   "sha": "50bd88c2abb0c0ba57aaa18f8867190a5a8e9cdc",
+   "cells": 27,
+   "code_cells": 13,
+   "src_imports": [
+    "src/feed_component.py",
+    "src/model.py"
+   ],
+   "reads": [
+    "ch51_manifest.parquet",
+    "ch52_runs.csv",
+    "indices.json",
+    "s11_ch52.npz",
+    "s11_{}.npy",
+    "seed_mask_{}.npy",
+    "selection.csv"
+   ],
+   "writes": [
+    "ch65_curves.csv",
+    "ch65_ft{}.pt",
+    "ch65_per_sample.parquet",
+    "ch65_report.md",
+    "ch65_s11_step.csv",
+    "ch65_validation.png",
+    "ch65_{}.csv"
+   ],
+   "summary": "Chunk 65 (run on the local RX 6600 XT): tests the final 25x25 radiation GNN zero-shot on 12x12, 15x15 and 35x35 single-band air antennas and fine-tunes one model per grid with 25x25 replay. Full-pipeline test MSE falls from 1.193 / 0.977 / 1.286 to 0.679 / 0.470 / 0.391 dB2; 45x45 is added when its simulation is finished.",
+   "summary_sha": "50bd88c2abb0c0ba57aaa18f8867190a5a8e9cdc"
   },
   {
    "path": "notebooks/chunk_prereq_multigrid_cache.ipynb",
@@ -10603,11 +10717,96 @@
   },
   {
    "source": "notebooks/chunk64_radiation_gnn_frequency_finetune.ipynb",
+   "target": "notebooks/chunk65_radiation_replay_finetune.ipynb",
+   "kind": "precedes"
+  },
+  {
+   "source": "notebooks/chunk64_radiation_gnn_frequency_finetune.ipynb",
    "target": "src/feed_component.py",
    "kind": "imports"
   },
   {
    "source": "notebooks/chunk64_radiation_gnn_frequency_finetune.ipynb",
+   "target": "src/model.py",
+   "kind": "imports"
+  },
+  {
+   "source": "notebooks/chunk65_radiation_replay_finetune.ipynb",
+   "target": "artifact:ch51_manifest.parquet",
+   "kind": "reads"
+  },
+  {
+   "source": "notebooks/chunk65_radiation_replay_finetune.ipynb",
+   "target": "artifact:ch52_runs.csv",
+   "kind": "reads"
+  },
+  {
+   "source": "notebooks/chunk65_radiation_replay_finetune.ipynb",
+   "target": "artifact:ch65_curves.csv",
+   "kind": "writes"
+  },
+  {
+   "source": "notebooks/chunk65_radiation_replay_finetune.ipynb",
+   "target": "artifact:ch65_ft{}.pt",
+   "kind": "produces"
+  },
+  {
+   "source": "notebooks/chunk65_radiation_replay_finetune.ipynb",
+   "target": "artifact:ch65_per_sample.parquet",
+   "kind": "writes"
+  },
+  {
+   "source": "notebooks/chunk65_radiation_replay_finetune.ipynb",
+   "target": "artifact:ch65_report.md",
+   "kind": "writes"
+  },
+  {
+   "source": "notebooks/chunk65_radiation_replay_finetune.ipynb",
+   "target": "artifact:ch65_s11_step.csv",
+   "kind": "writes"
+  },
+  {
+   "source": "notebooks/chunk65_radiation_replay_finetune.ipynb",
+   "target": "artifact:ch65_validation.png",
+   "kind": "writes"
+  },
+  {
+   "source": "notebooks/chunk65_radiation_replay_finetune.ipynb",
+   "target": "artifact:ch65_{}.csv",
+   "kind": "writes"
+  },
+  {
+   "source": "notebooks/chunk65_radiation_replay_finetune.ipynb",
+   "target": "artifact:indices.json",
+   "kind": "reads"
+  },
+  {
+   "source": "notebooks/chunk65_radiation_replay_finetune.ipynb",
+   "target": "artifact:s11_ch52.npz",
+   "kind": "reads"
+  },
+  {
+   "source": "notebooks/chunk65_radiation_replay_finetune.ipynb",
+   "target": "artifact:s11_{}.npy",
+   "kind": "reads"
+  },
+  {
+   "source": "notebooks/chunk65_radiation_replay_finetune.ipynb",
+   "target": "artifact:seed_mask_{}.npy",
+   "kind": "reads"
+  },
+  {
+   "source": "notebooks/chunk65_radiation_replay_finetune.ipynb",
+   "target": "artifact:selection.csv",
+   "kind": "reads"
+  },
+  {
+   "source": "notebooks/chunk65_radiation_replay_finetune.ipynb",
+   "target": "src/feed_component.py",
+   "kind": "imports"
+  },
+  {
+   "source": "notebooks/chunk65_radiation_replay_finetune.ipynb",
    "target": "src/model.py",
    "kind": "imports"
   },
