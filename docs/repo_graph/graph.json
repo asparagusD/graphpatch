@@ -732,11 +732,11 @@
   {
    "path": "DEBUG_LOG.md",
    "type": "markdown",
-   "size": 15012,
+   "size": 19372,
    "chunk": null,
-   "sha": "5d3ef33b573077128391a6d16877315cd013cc23",
-   "summary": "Debugging log for the web app: entry format (date, subchunk, symptom, reproducer, localisation, hypotheses with status, root cause, fix commit, verification) and the entries themselves, newest first (latest: the rename's local /graphpatch/ live-suite run failing because the preview ran without BASE_PATH, closed; C7.1 one unreproduced e2e failure under the old /antenna_gnn/ base path, open).",
-   "summary_sha": "5d3ef33b573077128391a6d16877315cd013cc23"
+   "sha": "430c35a97c5d8e914adbc0255c59c1b903402502",
+   "summary": "Debugging log for the web app: entry format (date, subchunk, symptom, reproducer, localisation, hypotheses with status, root cause, fix commit, verification) and the entries themselves, newest first (latest: C65.3, the feed width of the other grids in the pattern simulation; C63.3, wrong batch-norm gradients on the RX 6600 XT, worked around; C62.5, a damaged raw 25x25 file stopping the antenna selection, closed; the rename's local /graphpatch/ live-suite run failing because the preview ran without BASE_PATH, closed; C7.1 one unreproduced e2e failure under the old /antenna_gnn/ base path, open).",
+   "summary_sha": "430c35a97c5d8e914adbc0255c59c1b903402502"
   },
   {
    "path": "DESIGN.md",
@@ -750,18 +750,18 @@
   {
    "path": "Makefile",
    "type": "config",
-   "size": 2351,
+   "size": 2377,
    "chunk": null,
-   "sha": "f1828f5dcee6c213c2dc9ffd9e1376312cc643f9",
+   "sha": "9bccdf9baf7f29663c44eba7951f2c0935f6032d",
    "summary": "Project task runner: `make check` (= check-web + py-test), `make check-web` (typecheck, lint, Vitest incl. ONNX parity tests, the Impeccable design detector; used by CI), `make design-check`, `make e2e` (Playwright), `make graph` (regenerate and fail on drift), `make graph-check`, `make web-setup`, `make py-setup` and `make py-test` (export/ pytest, then the repository-graph builder tests in scripts/repo_graph).",
-   "summary_sha": "f1828f5dcee6c213c2dc9ffd9e1376312cc643f9"
+   "summary_sha": "9bccdf9baf7f29663c44eba7951f2c0935f6032d"
   },
   {
    "path": "PRODUCT.md",
    "type": "markdown",
-   "size": 5867,
+   "size": 5891,
    "chunk": null,
-   "sha": "05ac5329c7eb9c718c41d35ad0a4df88b0ed0e35",
+   "sha": "8179654a262aa58d14512aee4aea80b0a885f89d",
    "summary": "Product record for GraphPatch (Impeccable init): users (RF researchers, students, reviewers of the paper under review), purpose (instant in-browser |S11| prediction from a painted pattern), positioning (one 587k-parameter GATv2 for five grids, client-side, single-band scope), constraints (static, offline, WCAG AA, 1e-4 dB parity), brand commitments, evidence (Chunk 52 per-grid test error and Chunk 53 CNN comparison) and product principles.",
    "summary_sha": "05ac5329c7eb9c718c41d35ad0a4df88b0ed0e35"
   },
@@ -777,9 +777,9 @@
   {
    "path": "README.md",
    "type": "markdown",
-   "size": 24252,
+   "size": 26419,
    "chunk": null,
-   "sha": "1b041f8b5a39935abae4c4daa9946d9482b34588",
+   "sha": "920949f11dda09690e213afed38ddf5ec3dca31a",
    "summary": "Project README for GraphPatch: a Web app section (live link https://asparagusd.github.io/graphpatch/, the deployed ch52_bal_ft45_s0 model, Chunk 52 accuracy, parity and speed, links to webapp/README.md and the docs), then the research: problem and data (five grids, 201-point |S11| from alternate.m simulations), graph representation, GATv2 architecture, model lineage up to the Chunk 44/45/50 natural-distribution models, the Gupta et al. CNN baseline, a research log of every notebook, source modules, conventions (Drive paths still MyDrive/antenna_gnn/) and known caveats. It predates Chunks 51-53 in its headline table (it names ch44_ft15_from4_replay_p100_s0 as the final five-grid model).",
    "summary_sha": "1b041f8b5a39935abae4c4daa9946d9482b34588"
   },
@@ -2143,7 +2143,988 @@
    "summary_sha": null
   },
   {
+   "path": "artifact:ch55_{}_{}.json",
+   "type": "artifact",
+   "size": null,
+   "chunk": 55,
+   "external": true,
+   "summary": "",
+   "summary_sha": null
+  },
+  {
+   "path": "artifact:ch56_curves.csv",
+   "type": "artifact",
+   "size": null,
+   "chunk": 56,
+   "external": true,
+   "summary": "",
+   "summary_sha": null
+  },
+  {
+   "path": "artifact:ch56_curves.png",
+   "type": "artifact",
+   "size": null,
+   "chunk": 56,
+   "external": true,
+   "summary": "",
+   "summary_sha": null
+  },
+  {
+   "path": "artifact:ch56_examples.png",
+   "type": "artifact",
+   "size": null,
+   "chunk": 56,
+   "external": true,
+   "summary": "",
+   "summary_sha": null
+  },
+  {
+   "path": "artifact:ch56_metrics.csv",
+   "type": "artifact",
+   "size": null,
+   "chunk": 56,
+   "external": true,
+   "summary": "",
+   "summary_sha": null
+  },
+  {
+   "path": "artifact:ch56_paired.csv",
+   "type": "artifact",
+   "size": null,
+   "chunk": 56,
+   "external": true,
+   "summary": "",
+   "summary_sha": null
+  },
+  {
+   "path": "artifact:ch56_per_sample.parquet",
+   "type": "artifact",
+   "size": null,
+   "chunk": 56,
+   "external": true,
+   "summary": "",
+   "summary_sha": null
+  },
+  {
+   "path": "artifact:ch56_report.md",
+   "type": "artifact",
+   "size": null,
+   "chunk": 56,
+   "external": true,
+   "summary": "",
+   "summary_sha": null
+  },
+  {
+   "path": "artifact:ch56_ro3006_s11_mean.npy",
+   "type": "artifact",
+   "size": null,
+   "chunk": 56,
+   "external": true,
+   "summary": "",
+   "summary_sha": null
+  },
+  {
+   "path": "artifact:ch56_ro3006_s11_std.npy",
+   "type": "artifact",
+   "size": null,
+   "chunk": 56,
+   "external": true,
+   "summary": "",
+   "summary_sha": null
+  },
+  {
+   "path": "artifact:ch56_runs.csv",
+   "type": "artifact",
+   "size": null,
+   "chunk": 56,
+   "external": true,
+   "summary": "",
+   "summary_sha": null
+  },
+  {
+   "path": "artifact:ch56_test_predictions.npz",
+   "type": "artifact",
+   "size": null,
+   "chunk": 56,
+   "external": true,
+   "summary": "",
+   "summary_sha": null
+  },
+  {
+   "path": "artifact:ch56_{}.pt",
+   "type": "artifact",
+   "size": null,
+   "chunk": 56,
+   "external": true,
+   "summary": "",
+   "summary_sha": null
+  },
+  {
+   "path": "artifact:ch57_curves.csv",
+   "type": "artifact",
+   "size": null,
+   "chunk": 57,
+   "external": true,
+   "summary": "",
+   "summary_sha": null
+  },
+  {
+   "path": "artifact:ch57_curves.png",
+   "type": "artifact",
+   "size": null,
+   "chunk": 57,
+   "external": true,
+   "summary": "",
+   "summary_sha": null
+  },
+  {
+   "path": "artifact:ch57_examples.png",
+   "type": "artifact",
+   "size": null,
+   "chunk": 57,
+   "external": true,
+   "summary": "",
+   "summary_sha": null
+  },
+  {
+   "path": "artifact:ch57_metrics.csv",
+   "type": "artifact",
+   "size": null,
+   "chunk": 57,
+   "external": true,
+   "summary": "",
+   "summary_sha": null
+  },
+  {
+   "path": "artifact:ch57_paired.csv",
+   "type": "artifact",
+   "size": null,
+   "chunk": 57,
+   "external": true,
+   "summary": "",
+   "summary_sha": null
+  },
+  {
+   "path": "artifact:ch57_per_sample.parquet",
+   "type": "artifact",
+   "size": null,
+   "chunk": 57,
+   "external": true,
+   "summary": "",
+   "summary_sha": null
+  },
+  {
+   "path": "artifact:ch57_phase1_test.csv",
+   "type": "artifact",
+   "size": null,
+   "chunk": 57,
+   "external": true,
+   "summary": "",
+   "summary_sha": null
+  },
+  {
+   "path": "artifact:ch57_report.md",
+   "type": "artifact",
+   "size": null,
+   "chunk": 57,
+   "external": true,
+   "summary": "",
+   "summary_sha": null
+  },
+  {
+   "path": "artifact:ch57_ro3006_s11_mean.npy",
+   "type": "artifact",
+   "size": null,
+   "chunk": 57,
+   "external": true,
+   "summary": "",
+   "summary_sha": null
+  },
+  {
+   "path": "artifact:ch57_ro3006_s11_std.npy",
+   "type": "artifact",
+   "size": null,
+   "chunk": 57,
+   "external": true,
+   "summary": "",
+   "summary_sha": null
+  },
+  {
+   "path": "artifact:ch57_runs.csv",
+   "type": "artifact",
+   "size": null,
+   "chunk": 57,
+   "external": true,
+   "summary": "",
+   "summary_sha": null
+  },
+  {
+   "path": "artifact:ch57_test_predictions.npz",
+   "type": "artifact",
+   "size": null,
+   "chunk": 57,
+   "external": true,
+   "summary": "",
+   "summary_sha": null
+  },
+  {
+   "path": "artifact:ch57_{}_p1.pt",
+   "type": "artifact",
+   "size": null,
+   "chunk": 57,
+   "external": true,
+   "summary": "",
+   "summary_sha": null
+  },
+  {
+   "path": "artifact:ch58_curves.csv",
+   "type": "artifact",
+   "size": null,
+   "chunk": 58,
+   "external": true,
+   "summary": "",
+   "summary_sha": null
+  },
+  {
+   "path": "artifact:ch58_cuts.png",
+   "type": "artifact",
+   "size": null,
+   "chunk": 58,
+   "external": true,
+   "summary": "",
+   "summary_sha": null
+  },
+  {
+   "path": "artifact:ch58_frozen_s0.pt",
+   "type": "artifact",
+   "size": null,
+   "chunk": 58,
+   "external": true,
+   "summary": "",
+   "summary_sha": null
+  },
+  {
+   "path": "artifact:ch58_frozen_s{}.pt",
+   "type": "artifact",
+   "size": null,
+   "chunk": 58,
+   "external": true,
+   "summary": "",
+   "summary_sha": null
+  },
+  {
+   "path": "artifact:ch58_joint_s{}.pt",
+   "type": "artifact",
+   "size": null,
+   "chunk": 58,
+   "external": true,
+   "summary": "",
+   "summary_sha": null
+  },
+  {
+   "path": "artifact:ch58_learning.png",
+   "type": "artifact",
+   "size": null,
+   "chunk": 58,
+   "external": true,
+   "summary": "",
+   "summary_sha": null
+  },
+  {
+   "path": "artifact:ch58_learning_curve.csv",
+   "type": "artifact",
+   "size": null,
+   "chunk": 58,
+   "external": true,
+   "summary": "",
+   "summary_sha": null
+  },
+  {
+   "path": "artifact:ch58_metrics.csv",
+   "type": "artifact",
+   "size": null,
+   "chunk": 58,
+   "external": true,
+   "summary": "",
+   "summary_sha": null
+  },
+  {
+   "path": "artifact:ch58_paired.csv",
+   "type": "artifact",
+   "size": null,
+   "chunk": 58,
+   "external": true,
+   "summary": "",
+   "summary_sha": null
+  },
+  {
+   "path": "artifact:ch58_per_sample.parquet",
+   "type": "artifact",
+   "size": null,
+   "chunk": 58,
+   "external": true,
+   "summary": "",
+   "summary_sha": null
+  },
+  {
+   "path": "artifact:ch58_report.md",
+   "type": "artifact",
+   "size": null,
+   "chunk": 58,
+   "external": true,
+   "summary": "",
+   "summary_sha": null
+  },
+  {
+   "path": "artifact:ch58_{}_s{}.pt",
+   "type": "artifact",
+   "size": null,
+   "chunk": 58,
+   "external": true,
+   "summary": "",
+   "summary_sha": null
+  },
+  {
+   "path": "artifact:ch59_cnn.pt",
+   "type": "artifact",
+   "size": null,
+   "chunk": 59,
+   "external": true,
+   "summary": "",
+   "summary_sha": null
+  },
+  {
+   "path": "artifact:ch59_curves.csv",
+   "type": "artifact",
+   "size": null,
+   "chunk": 59,
+   "external": true,
+   "summary": "",
+   "summary_sha": null
+  },
+  {
+   "path": "artifact:ch59_cuts.png",
+   "type": "artifact",
+   "size": null,
+   "chunk": 59,
+   "external": true,
+   "summary": "",
+   "summary_sha": null
+  },
+  {
+   "path": "artifact:ch59_gatv2_s0.pt",
+   "type": "artifact",
+   "size": null,
+   "chunk": 59,
+   "external": true,
+   "summary": "",
+   "summary_sha": null
+  },
+  {
+   "path": "artifact:ch59_learning.png",
+   "type": "artifact",
+   "size": null,
+   "chunk": 59,
+   "external": true,
+   "summary": "",
+   "summary_sha": null
+  },
+  {
+   "path": "artifact:ch59_learning_curve.csv",
+   "type": "artifact",
+   "size": null,
+   "chunk": 59,
+   "external": true,
+   "summary": "",
+   "summary_sha": null
+  },
+  {
+   "path": "artifact:ch59_metrics.csv",
+   "type": "artifact",
+   "size": null,
+   "chunk": 59,
+   "external": true,
+   "summary": "",
+   "summary_sha": null
+  },
+  {
+   "path": "artifact:ch59_paired.csv",
+   "type": "artifact",
+   "size": null,
+   "chunk": 59,
+   "external": true,
+   "summary": "",
+   "summary_sha": null
+  },
+  {
+   "path": "artifact:ch59_per_sample.parquet",
+   "type": "artifact",
+   "size": null,
+   "chunk": 59,
+   "external": true,
+   "summary": "",
+   "summary_sha": null
+  },
+  {
+   "path": "artifact:ch59_report.md",
+   "type": "artifact",
+   "size": null,
+   "chunk": 59,
+   "external": true,
+   "summary": "",
+   "summary_sha": null
+  },
+  {
+   "path": "artifact:ch59_{}.pt",
+   "type": "artifact",
+   "size": null,
+   "chunk": 59,
+   "external": true,
+   "summary": "",
+   "summary_sha": null
+  },
+  {
+   "path": "artifact:ch60_curves.csv",
+   "type": "artifact",
+   "size": null,
+   "chunk": 60,
+   "external": true,
+   "summary": "",
+   "summary_sha": null
+  },
+  {
+   "path": "artifact:ch60_cuts.png",
+   "type": "artifact",
+   "size": null,
+   "chunk": 60,
+   "external": true,
+   "summary": "",
+   "summary_sha": null
+  },
+  {
+   "path": "artifact:ch60_gate.csv",
+   "type": "artifact",
+   "size": null,
+   "chunk": 60,
+   "external": true,
+   "summary": "",
+   "summary_sha": null
+  },
+  {
+   "path": "artifact:ch60_learning.png",
+   "type": "artifact",
+   "size": null,
+   "chunk": 60,
+   "external": true,
+   "summary": "",
+   "summary_sha": null
+  },
+  {
+   "path": "artifact:ch60_metrics.csv",
+   "type": "artifact",
+   "size": null,
+   "chunk": 60,
+   "external": true,
+   "summary": "",
+   "summary_sha": null
+  },
+  {
+   "path": "artifact:ch60_paired.csv",
+   "type": "artifact",
+   "size": null,
+   "chunk": 60,
+   "external": true,
+   "summary": "",
+   "summary_sha": null
+  },
+  {
+   "path": "artifact:ch60_per_sample.parquet",
+   "type": "artifact",
+   "size": null,
+   "chunk": 60,
+   "external": true,
+   "summary": "",
+   "summary_sha": null
+  },
+  {
+   "path": "artifact:ch60_pipeline.csv",
+   "type": "artifact",
+   "size": null,
+   "chunk": 60,
+   "external": true,
+   "summary": "",
+   "summary_sha": null
+  },
+  {
+   "path": "artifact:ch60_report.md",
+   "type": "artifact",
+   "size": null,
+   "chunk": 60,
+   "external": true,
+   "summary": "",
+   "summary_sha": null
+  },
+  {
+   "path": "artifact:ch60_{}.pt",
+   "type": "artifact",
+   "size": null,
+   "chunk": 60,
+   "external": true,
+   "summary": "",
+   "summary_sha": null
+  },
+  {
+   "path": "artifact:ch61_curves.csv",
+   "type": "artifact",
+   "size": null,
+   "chunk": 61,
+   "external": true,
+   "summary": "",
+   "summary_sha": null
+  },
+  {
+   "path": "artifact:ch61_cuts.png",
+   "type": "artifact",
+   "size": null,
+   "chunk": 61,
+   "external": true,
+   "summary": "",
+   "summary_sha": null
+  },
+  {
+   "path": "artifact:ch61_gate.csv",
+   "type": "artifact",
+   "size": null,
+   "chunk": 61,
+   "external": true,
+   "summary": "",
+   "summary_sha": null
+  },
+  {
+   "path": "artifact:ch61_learning.png",
+   "type": "artifact",
+   "size": null,
+   "chunk": 61,
+   "external": true,
+   "summary": "",
+   "summary_sha": null
+  },
+  {
+   "path": "artifact:ch61_metrics.csv",
+   "type": "artifact",
+   "size": null,
+   "chunk": 61,
+   "external": true,
+   "summary": "",
+   "summary_sha": null
+  },
+  {
+   "path": "artifact:ch61_paired.csv",
+   "type": "artifact",
+   "size": null,
+   "chunk": 61,
+   "external": true,
+   "summary": "",
+   "summary_sha": null
+  },
+  {
+   "path": "artifact:ch61_per_sample.parquet",
+   "type": "artifact",
+   "size": null,
+   "chunk": 61,
+   "external": true,
+   "summary": "",
+   "summary_sha": null
+  },
+  {
+   "path": "artifact:ch61_pipeline.csv",
+   "type": "artifact",
+   "size": null,
+   "chunk": 61,
+   "external": true,
+   "summary": "",
+   "summary_sha": null
+  },
+  {
+   "path": "artifact:ch61_report.md",
+   "type": "artifact",
+   "size": null,
+   "chunk": 61,
+   "external": true,
+   "summary": "",
+   "summary_sha": null
+  },
+  {
+   "path": "artifact:ch61_{}.pt",
+   "type": "artifact",
+   "size": null,
+   "chunk": 61,
+   "external": true,
+   "summary": "",
+   "summary_sha": null
+  },
+  {
+   "path": "artifact:ch62_curves.csv",
+   "type": "artifact",
+   "size": null,
+   "chunk": 62,
+   "external": true,
+   "summary": "",
+   "summary_sha": null
+  },
+  {
+   "path": "artifact:ch62_cuts.png",
+   "type": "artifact",
+   "size": null,
+   "chunk": 62,
+   "external": true,
+   "summary": "",
+   "summary_sha": null
+  },
+  {
+   "path": "artifact:ch62_learning.png",
+   "type": "artifact",
+   "size": null,
+   "chunk": 62,
+   "external": true,
+   "summary": "",
+   "summary_sha": null
+  },
+  {
+   "path": "artifact:ch62_metrics.csv",
+   "type": "artifact",
+   "size": null,
+   "chunk": 62,
+   "external": true,
+   "summary": "",
+   "summary_sha": null
+  },
+  {
+   "path": "artifact:ch62_per_sample.parquet",
+   "type": "artifact",
+   "size": null,
+   "chunk": 62,
+   "external": true,
+   "summary": "",
+   "summary_sha": null
+  },
+  {
+   "path": "artifact:ch62_report.md",
+   "type": "artifact",
+   "size": null,
+   "chunk": 62,
+   "external": true,
+   "summary": "",
+   "summary_sha": null
+  },
+  {
+   "path": "artifact:ch62_{}.csv",
+   "type": "artifact",
+   "size": null,
+   "chunk": 62,
+   "external": true,
+   "summary": "",
+   "summary_sha": null
+  },
+  {
+   "path": "artifact:ch62_{}.pt",
+   "type": "artifact",
+   "size": null,
+   "chunk": 62,
+   "external": true,
+   "summary": "",
+   "summary_sha": null
+  },
+  {
+   "path": "artifact:ch63_curves.csv",
+   "type": "artifact",
+   "size": null,
+   "chunk": 63,
+   "external": true,
+   "summary": "",
+   "summary_sha": null
+  },
+  {
+   "path": "artifact:ch63_cuts.png",
+   "type": "artifact",
+   "size": null,
+   "chunk": 63,
+   "external": true,
+   "summary": "",
+   "summary_sha": null
+  },
+  {
+   "path": "artifact:ch63_learning.png",
+   "type": "artifact",
+   "size": null,
+   "chunk": 63,
+   "external": true,
+   "summary": "",
+   "summary_sha": null
+  },
+  {
+   "path": "artifact:ch63_metrics.csv",
+   "type": "artifact",
+   "size": null,
+   "chunk": 63,
+   "external": true,
+   "summary": "",
+   "summary_sha": null
+  },
+  {
+   "path": "artifact:ch63_per_sample.parquet",
+   "type": "artifact",
+   "size": null,
+   "chunk": 63,
+   "external": true,
+   "summary": "",
+   "summary_sha": null
+  },
+  {
+   "path": "artifact:ch63_report.md",
+   "type": "artifact",
+   "size": null,
+   "chunk": 63,
+   "external": true,
+   "summary": "",
+   "summary_sha": null
+  },
+  {
+   "path": "artifact:ch63_{}.csv",
+   "type": "artifact",
+   "size": null,
+   "chunk": 63,
+   "external": true,
+   "summary": "",
+   "summary_sha": null
+  },
+  {
+   "path": "artifact:ch63_{}.pt",
+   "type": "artifact",
+   "size": null,
+   "chunk": 63,
+   "external": true,
+   "summary": "",
+   "summary_sha": null
+  },
+  {
+   "path": "artifact:ch64_curves.csv",
+   "type": "artifact",
+   "size": null,
+   "chunk": 64,
+   "external": true,
+   "summary": "",
+   "summary_sha": null
+  },
+  {
+   "path": "artifact:ch64_per_sample.parquet",
+   "type": "artifact",
+   "size": null,
+   "chunk": 64,
+   "external": true,
+   "summary": "",
+   "summary_sha": null
+  },
+  {
+   "path": "artifact:ch64_report.md",
+   "type": "artifact",
+   "size": null,
+   "chunk": 64,
+   "external": true,
+   "summary": "",
+   "summary_sha": null
+  },
+  {
+   "path": "artifact:ch64_validation.png",
+   "type": "artifact",
+   "size": null,
+   "chunk": 64,
+   "external": true,
+   "summary": "",
+   "summary_sha": null
+  },
+  {
+   "path": "artifact:ch64_{}.csv",
+   "type": "artifact",
+   "size": null,
+   "chunk": 64,
+   "external": true,
+   "summary": "",
+   "summary_sha": null
+  },
+  {
+   "path": "artifact:ch64_{}.pt",
+   "type": "artifact",
+   "size": null,
+   "chunk": 64,
+   "external": true,
+   "summary": "",
+   "summary_sha": null
+  },
+  {
+   "path": "artifact:ch65_curves.csv",
+   "type": "artifact",
+   "size": null,
+   "chunk": 65,
+   "external": true,
+   "summary": "",
+   "summary_sha": null
+  },
+  {
+   "path": "artifact:ch65_ft{}.pt",
+   "type": "artifact",
+   "size": null,
+   "chunk": 65,
+   "external": true,
+   "summary": "",
+   "summary_sha": null
+  },
+  {
+   "path": "artifact:ch65_per_sample.parquet",
+   "type": "artifact",
+   "size": null,
+   "chunk": 65,
+   "external": true,
+   "summary": "",
+   "summary_sha": null
+  },
+  {
+   "path": "artifact:ch65_report.md",
+   "type": "artifact",
+   "size": null,
+   "chunk": 65,
+   "external": true,
+   "summary": "",
+   "summary_sha": null
+  },
+  {
+   "path": "artifact:ch65_s11_step.csv",
+   "type": "artifact",
+   "size": null,
+   "chunk": 65,
+   "external": true,
+   "summary": "",
+   "summary_sha": null
+  },
+  {
+   "path": "artifact:ch65_validation.png",
+   "type": "artifact",
+   "size": null,
+   "chunk": 65,
+   "external": true,
+   "summary": "",
+   "summary_sha": null
+  },
+  {
+   "path": "artifact:ch65_{}.csv",
+   "type": "artifact",
+   "size": null,
+   "chunk": 65,
+   "external": true,
+   "summary": "",
+   "summary_sha": null
+  },
+  {
+   "path": "artifact:ch66_{}.pt",
+   "type": "artifact",
+   "size": null,
+   "chunk": 66,
+   "external": true,
+   "summary": "",
+   "summary_sha": null
+  },
+  {
+   "path": "artifact:ch67_{}.pt",
+   "type": "artifact",
+   "size": null,
+   "chunk": 67,
+   "external": true,
+   "summary": "",
+   "summary_sha": null
+  },
+  {
+   "path": "artifact:ch67_{}x{}.pt",
+   "type": "artifact",
+   "size": null,
+   "chunk": 67,
+   "external": true,
+   "summary": "",
+   "summary_sha": null
+  },
+  {
+   "path": "artifact:ch68_curves.csv",
+   "type": "artifact",
+   "size": null,
+   "chunk": 68,
+   "external": true,
+   "summary": "",
+   "summary_sha": null
+  },
+  {
+   "path": "artifact:ch68_ft{}.pt",
+   "type": "artifact",
+   "size": null,
+   "chunk": 68,
+   "external": true,
+   "summary": "",
+   "summary_sha": null
+  },
+  {
+   "path": "artifact:ch68_per_sample.parquet",
+   "type": "artifact",
+   "size": null,
+   "chunk": 68,
+   "external": true,
+   "summary": "",
+   "summary_sha": null
+  },
+  {
+   "path": "artifact:ch68_report.md",
+   "type": "artifact",
+   "size": null,
+   "chunk": 68,
+   "external": true,
+   "summary": "",
+   "summary_sha": null
+  },
+  {
+   "path": "artifact:ch68_s11_step.csv",
+   "type": "artifact",
+   "size": null,
+   "chunk": 68,
+   "external": true,
+   "summary": "",
+   "summary_sha": null
+  },
+  {
+   "path": "artifact:ch68_validation.png",
+   "type": "artifact",
+   "size": null,
+   "chunk": 68,
+   "external": true,
+   "summary": "",
+   "summary_sha": null
+  },
+  {
+   "path": "artifact:ch68_{}.csv",
+   "type": "artifact",
+   "size": null,
+   "chunk": 68,
+   "external": true,
+   "summary": "",
+   "summary_sha": null
+  },
+  {
    "path": "artifact:cnn_split_indices.json",
+   "type": "artifact",
+   "size": null,
+   "chunk": null,
+   "external": true,
+   "summary": "",
+   "summary_sha": null
+  },
+  {
+   "path": "artifact:extra{}.npz",
    "type": "artifact",
    "size": null,
    "chunk": null,
@@ -2224,7 +3205,25 @@
    "summary_sha": null
   },
   {
+   "path": "artifact:joint.pt",
+   "type": "artifact",
+   "size": null,
+   "chunk": 58,
+   "external": true,
+   "summary": "",
+   "summary_sha": null
+  },
+  {
    "path": "artifact:path_length_data_25x25.csv",
+   "type": "artifact",
+   "size": null,
+   "chunk": null,
+   "external": true,
+   "summary": "",
+   "summary_sha": null
+  },
+  {
+   "path": "artifact:pred_{}.npz",
    "type": "artifact",
    "size": null,
    "chunk": null,
@@ -2287,6 +3286,33 @@
    "summary_sha": null
   },
   {
+   "path": "artifact:repair{}.npy",
+   "type": "artifact",
+   "size": null,
+   "chunk": 67,
+   "external": true,
+   "summary": "",
+   "summary_sha": null
+  },
+  {
+   "path": "artifact:res{}.npz",
+   "type": "artifact",
+   "size": null,
+   "chunk": null,
+   "external": true,
+   "summary": "",
+   "summary_sha": null
+  },
+  {
+   "path": "artifact:s11_ch52.npz",
+   "type": "artifact",
+   "size": null,
+   "chunk": null,
+   "external": true,
+   "summary": "",
+   "summary_sha": null
+  },
+  {
    "path": "artifact:s11_mean.npy",
    "type": "artifact",
    "size": null,
@@ -2300,6 +3326,15 @@
    "type": "artifact",
    "size": null,
    "chunk": 5,
+   "external": true,
+   "summary": "",
+   "summary_sha": null
+  },
+  {
+   "path": "artifact:s11_{}.npy",
+   "type": "artifact",
+   "size": null,
+   "chunk": null,
    "external": true,
    "summary": "",
    "summary_sha": null
@@ -2368,6 +3403,15 @@
    "summary_sha": null
   },
   {
+   "path": "artifact:seed_mask_{}_ro3006.npy",
+   "type": "artifact",
+   "size": null,
+   "chunk": 55,
+   "external": true,
+   "summary": "",
+   "summary_sha": null
+  },
+  {
    "path": "artifact:seed_stability_ch22.csv",
    "type": "artifact",
    "size": null,
@@ -2378,6 +3422,15 @@
   },
   {
    "path": "artifact:seed_stability_ch23.csv",
+   "type": "artifact",
+   "size": null,
+   "chunk": null,
+   "external": true,
+   "summary": "",
+   "summary_sha": null
+  },
+  {
+   "path": "artifact:selection.csv",
    "type": "artifact",
    "size": null,
    "chunk": null,
@@ -2431,7 +3484,25 @@
    "summary_sha": null
   },
   {
+   "path": "artifact:{}.npz",
+   "type": "artifact",
+   "size": null,
+   "chunk": null,
+   "external": true,
+   "summary": "",
+   "summary_sha": null
+  },
+  {
    "path": "artifact:{}.pt",
+   "type": "artifact",
+   "size": null,
+   "chunk": null,
+   "external": true,
+   "summary": "",
+   "summary_sha": null
+  },
+  {
+   "path": "artifact:{}x{}_ro3006.npz",
    "type": "artifact",
    "size": null,
    "chunk": null,
@@ -2460,11 +3531,11 @@
   {
    "path": "docs/repo_graph/REPO_MAP.md",
    "type": "markdown",
-   "size": 22774,
+   "size": 26139,
    "chunk": null,
-   "sha": "aaf69716388c927cde30c16a45bb68491bf1a0fa",
-   "summary": "Human-readable repository map: Mermaid diagrams of the model lineage (deployed Chunk 52 chain best_model -> bal_ft12 -> bal_ft15 -> bal_ft35 -> bal_ft45, with Chunk 51 data and Chunk 53 CNN comparison, plus the earlier natural-distribution lineage), src/ module dependencies and the planned web-app data flow; a table of every notebook through Chunk 54; the browser model assets and golden fixtures; and the files and exact graph-builder specification the web app depends on.",
-   "summary_sha": "aaf69716388c927cde30c16a45bb68491bf1a0fa"
+   "sha": "d8cab3e2150cebc8a4393eccd02ec6748c06da89",
+   "summary": "Human-readable repository map: Mermaid diagrams of the model lineage (deployed Chunk 52 chain best_model -> bal_ft12 -> bal_ft15 -> bal_ft35 -> bal_ft45, with Chunk 51 data and Chunk 53 CNN comparison, plus the earlier natural-distribution lineage), src/ module dependencies and the planned web-app data flow; a table of every notebook through Chunk 65; the browser model assets and golden fixtures; and the files and exact graph-builder specification the web app depends on.",
+   "summary_sha": "d8cab3e2150cebc8a4393eccd02ec6748c06da89"
   },
   {
    "path": "docs/repo_graph/graph.json",
@@ -4266,6 +5337,475 @@
    "summary_sha": "189b8907758386995d318abb8a71ae0f774cf6a8"
   },
   {
+   "path": "notebooks/chunk55_ro3006_balanced_data.ipynb",
+   "type": "notebook",
+   "size": 386694,
+   "chunk": 55,
+   "sha": "c9f981ca77a6ab90670338c262dad27ff90e0c26",
+   "cells": 29,
+   "code_cells": 14,
+   "src_imports": [
+    "src/feed_component.py",
+    "src/model.py"
+   ],
+   "reads": [
+    "s11_mean.npy",
+    "s11_std.npy",
+    "sample_{}.pt"
+   ],
+   "writes": [
+    "sample_{}.pt",
+    "seed_mask_{}_ro3006.npy"
+   ],
+   "summary": "Selects and preprocesses balanced RO3006 (eps_r 6.15, inset-fed) datasets from the 9,999 12x12 and 10,000 35x35 pool in Drive's 'fine-tuning dataset/new dataset': Chunk 51 classification, pattern de-duplication, 2,500 single-band functioning + 2,500 non-functioning per grid, 4,000/500/500 splits each exactly 50% functioning. Builds graphs with the frozen builder, new seed masks and a stored feed_component 6th feature, because the air feed pixel lies in the inset notch and AppendFeedComponentFeature would return zeros. Trains nothing.",
+   "summary_sha": "c9f981ca77a6ab90670338c262dad27ff90e0c26"
+  },
+  {
+   "path": "notebooks/chunk56_two_substrate_gatv2.ipynb",
+   "type": "notebook",
+   "size": 4177271,
+   "chunk": 56,
+   "sha": "b48c6e830ad3b912510ee043c4d6355afefe4223",
+   "cells": 25,
+   "code_cells": 12,
+   "src_imports": [
+    "src/feed_component.py",
+    "src/model.py"
+   ],
+   "reads": [
+    "best_model.pt",
+    "ch55_{}_{}.json",
+    "indices.json",
+    "processed_{}.zip",
+    "s11_mean.npy",
+    "s11_std.npy",
+    "sample_{}.pt"
+   ],
+   "writes": [
+    "ch56_curves.csv",
+    "ch56_curves.png",
+    "ch56_examples.png",
+    "ch56_metrics.csv",
+    "ch56_paired.csv",
+    "ch56_per_sample.parquet",
+    "ch56_report.md",
+    "ch56_ro3006_s11_mean.npy",
+    "ch56_ro3006_s11_std.npy",
+    "ch56_runs.csv",
+    "ch56_test_predictions.npz",
+    "ch56_{}.pt"
+   ],
+   "summary": "Fine-tunes one GATv2 for air and RO3006 from best_model.pt (zero columns for feed component and substrate input) in two phases: RO3006 12x12 + air 25x25, then RO3006 35x35 + air 25x25. RO3006 targets use their own mean per frequency and one shared std. Test MSE/MAE of both_s0: 12x12 1.308/0.335 (worse MSE than the average curve, 1.260; forgotten in Phase 2), 35x35 0.841/0.227, air 25x25 1.442/0.395 (theta_0 1.318/0.374). Controls nosub and scratch are as good or better on 35x35. No functioning RO3006 antenna is predicted below -10 dB. The _p1 and _p2 rows are the same checkpoint.",
+   "summary_sha": "b48c6e830ad3b912510ee043c4d6355afefe4223"
+  },
+  {
+   "path": "notebooks/chunk57_two_phase_replay_12x12.ipynb",
+   "type": "notebook",
+   "size": 644348,
+   "chunk": 57,
+   "sha": "f7a451964cf835bf0558379a47430400ac4f30fb",
+   "cells": 27,
+   "code_cells": 13,
+   "src_imports": [
+    "src/feed_component.py",
+    "src/model.py"
+   ],
+   "reads": [
+    "best_model.pt",
+    "ch55_{}_{}.json",
+    "indices.json",
+    "processed_{}.zip",
+    "s11_mean.npy",
+    "s11_std.npy",
+    "sample_{}.pt"
+   ],
+   "writes": [
+    "ch57_curves.csv",
+    "ch57_curves.png",
+    "ch57_examples.png",
+    "ch57_metrics.csv",
+    "ch57_paired.csv",
+    "ch57_per_sample.parquet",
+    "ch57_phase1_test.csv",
+    "ch57_report.md",
+    "ch57_ro3006_s11_mean.npy",
+    "ch57_ro3006_s11_std.npy",
+    "ch57_runs.csv",
+    "ch57_test_predictions.npz",
+    "ch57_{}_p1.pt"
+   ],
+   "summary": "Repeats Chunk 56's two-phase air/RO3006 fine-tuning with RO3006 12x12 replayed in Phase 2 (16 RO3006 12x12 + 16 RO3006 35x35 + 32 air 25x25), because Chunk 56 forgot 12x12. Saves the Phase 1 and Phase 2 models separately, restarts the optimiser per phase, and scores both models on the Chunk 55 and air 25x25 test sets, with a forgetting check (S5) and a comparison with Chunk 56 (S6). Controls: no substrate input, and random start. By default only Phase 1 of the main model is trained (about 35 min) and section 8b reports its test MSE and MAE; the full study is optional. Only Phase 1 has been run. With substrate input: test MSE/MAE 0.981/0.317 on RO3006 12x12 (average curve 1.260/0.384) and 1.410/0.390 on air 25x25 (theta_0 1.318/0.374); no functioning RO3006 antenna is predicted below -10 dB. Without it (stopped early, epoch 14 kept): 1.062/0.346 and 1.434/0.398.",
+   "summary_sha": "f7a451964cf835bf0558379a47430400ac4f30fb"
+  },
+  {
+   "path": "notebooks/chunk58_radiation_pattern_head.ipynb",
+   "type": "notebook",
+   "size": 924816,
+   "chunk": 58,
+   "sha": "dc097162a86d30520686bb1e98d4b4a30365e679",
+   "cells": 25,
+   "code_cells": 12,
+   "src_imports": [
+    "src/feed_component.py",
+    "src/model.py"
+   ],
+   "reads": [
+    "best_model.pt",
+    "indices.json",
+    "processed_25x25.zip",
+    "s11_{}.npy",
+    "sample_{}.pt"
+   ],
+   "writes": [
+    "ch58_curves.csv",
+    "ch58_cuts.png",
+    "ch58_frozen_s{}.pt",
+    "ch58_joint_s{}.pt",
+    "ch58_learning.png",
+    "ch58_learning_curve.csv",
+    "ch58_metrics.csv",
+    "ch58_paired.csv",
+    "ch58_per_sample.parquet",
+    "ch58_report.md",
+    "ch58_{}_s{}.pt",
+    "joint.pt"
+   ],
+   "summary": "Adds a radiation-pattern head to the 25x25 GATv2: 256-number antenna summary + frequency -> 49 spherical-harmonic coefficients -> 37 x 72 directivity pattern. Trains the head on frozen theta_0 and a joint S11 + pattern fine-tune, against average, frequency, frequency + simulated S11 and simulated-S11-curve baselines, on 15,000 balanced antennas under the existing 25x25 split. Test pattern RMSE, single-band / non-resonant: frozen 1.188 / 2.323 dB, joint 1.158 / 2.301, simulated S11 curve 1.131 / 2.029, frequency only 1.466 / 2.660. Neither model beats the S11-curve baseline, and joint raises the 25x25 S11 MSE from 1.3175 to 1.3993.",
+   "summary_sha": "dc097162a86d30520686bb1e98d4b4a30365e679"
+  },
+  {
+   "path": "notebooks/chunk59_radiation_gnn.ipynb",
+   "type": "notebook",
+   "size": 696591,
+   "chunk": 59,
+   "sha": "ec820c3d58afc62c7eed6744756e380772945a1f",
+   "cells": 25,
+   "code_cells": 12,
+   "src_imports": [
+    "src/feed_component.py",
+    "src/model.py"
+   ],
+   "reads": [
+    "best_model.pt",
+    "ch58_frozen_s0.pt",
+    "indices.json",
+    "processed_25x25.zip",
+    "s11_{}.npy",
+    "sample_{}.pt"
+   ],
+   "writes": [
+    "ch59_curves.csv",
+    "ch59_cuts.png",
+    "ch59_learning.png",
+    "ch59_learning_curve.csv",
+    "ch59_metrics.csv",
+    "ch59_paired.csv",
+    "ch59_per_sample.parquet",
+    "ch59_report.md",
+    "ch59_{}.pt"
+   ],
+   "summary": "Chunk 59 (run in Colab): radiation graph networks (GatedGCN, GATv2) with a position-keeping readout and mirror symmetry on 40,000 25x25 air patterns, against a CNN, S11-based and Chunk 58 baselines. The CNN is best: single-band test MSE 1.435 dB2 against 1.793 for GATv2; the two graph networks tie.",
+   "summary_sha": "ec820c3d58afc62c7eed6744756e380772945a1f"
+  },
+  {
+   "path": "notebooks/chunk60_radiation_single_band.ipynb",
+   "type": "notebook",
+   "size": 40169,
+   "chunk": 60,
+   "sha": "7540518be8230323de26bdab47b6d958e5be5771",
+   "cells": 25,
+   "code_cells": 12,
+   "src_imports": [
+    "src/feed_component.py",
+    "src/model.py"
+   ],
+   "reads": [
+    "best_model.pt",
+    "ch59_gatv2_s0.pt",
+    "ch59_per_sample.parquet",
+    "indices.json",
+    "processed_25x25.zip",
+    "s11_{}.npy",
+    "sample_{}.pt"
+   ],
+   "writes": [
+    "ch60_curves.csv",
+    "ch60_cuts.png",
+    "ch60_gate.csv",
+    "ch60_learning.png",
+    "ch60_metrics.csv",
+    "ch60_paired.csv",
+    "ch60_per_sample.parquet",
+    "ch60_pipeline.csv",
+    "ch60_report.md",
+    "ch60_{}.pt"
+   ],
+   "summary": "Chunk 60 (not run in Colab yet): trains a 586,740-parameter GATv2 radiation network (the S11 network's size) from scratch on single-band 25x25 air antennas only, compares it with the saved Chunk 59 models, and tests the full pipeline: S11 prediction, functioning check, predicted resonance frequency, 3D radiation pattern.",
+   "summary_sha": "7540518be8230323de26bdab47b6d958e5be5771"
+  },
+  {
+   "path": "notebooks/chunk61_radiation_cnn_any_grid.ipynb",
+   "type": "notebook",
+   "size": 772443,
+   "chunk": 61,
+   "sha": "a4ec1561c50cd4109af694dad20c03e478dceb4c",
+   "cells": 25,
+   "code_cells": 12,
+   "src_imports": [
+    "src/feed_component.py",
+    "src/model.py"
+   ],
+   "reads": [
+    "best_model.pt",
+    "ch59_cnn.pt",
+    "ch59_per_sample.parquet",
+    "indices.json",
+    "processed_25x25.zip",
+    "s11_{}.npy",
+    "sample_{}.pt"
+   ],
+   "writes": [
+    "ch61_curves.csv",
+    "ch61_cuts.png",
+    "ch61_gate.csv",
+    "ch61_learning.png",
+    "ch61_metrics.csv",
+    "ch61_paired.csv",
+    "ch61_per_sample.parquet",
+    "ch61_pipeline.csv",
+    "ch61_report.md",
+    "ch61_{}.pt"
+   ],
+   "summary": "Chunk 61 (run in Colab): Chunk 60 with a resolution-agnostic CNN instead of the GATv2 as radiation network. Every antenna is redrawn on a common 50x50 grid of the same 32.375 mm patch; same single-band 25x25 air data, recipe and pipeline tests, compared with the Chunk 60 GATv2 and the Chunk 59 models. Single-band test MSE 1.325 dB2, MAE 0.621 dB; in the pipeline 0.294 / 0.320 for the 1,393 of 1,997 antennas that pass the S11 step.",
+   "summary_sha": "a4ec1561c50cd4109af694dad20c03e478dceb4c"
+  },
+  {
+   "path": "notebooks/chunk62_radiation_gnn_directional.ipynb",
+   "type": "notebook",
+   "size": 973505,
+   "chunk": 62,
+   "sha": "37a83e8f481c6357a086685f4f725c12c8261f3b",
+   "cells": 25,
+   "code_cells": 12,
+   "src_imports": [
+    "src/feed_component.py",
+    "src/model.py"
+   ],
+   "reads": [
+    "ch59_per_sample.parquet",
+    "ch61_metrics.csv",
+    "indices.json",
+    "processed_25x25.zip",
+    "s11_{}.npy",
+    "sample_{}.pt"
+   ],
+   "writes": [
+    "ch62_curves.csv",
+    "ch62_cuts.png",
+    "ch62_learning.png",
+    "ch62_metrics.csv",
+    "ch62_per_sample.parquet",
+    "ch62_report.md",
+    "ch62_{}.csv",
+    "ch62_{}.pt"
+   ],
+   "summary": "Chunk 62 (run in Colab): a 311,105-parameter radiation GNN for every grid, trained on single-band 25x25 air antennas. GATv2 attention with separate message weights per link direction on a fixed 25x25 mesh in millimetres, coarsened to a 7x7 map; 81 spherical harmonics. Tests the full pipeline with best_model.pt and the all-grid Chunk 52 S11 model against a 0.20 dB2 target, and compares with Chunks 59 to 61. Pipeline MSE 0.355 dB2 against 0.294 for the Chunk 61 CNN; the target is not reached.",
+   "summary_sha": "37a83e8f481c6357a086685f4f725c12c8261f3b"
+  },
+  {
+   "path": "notebooks/chunk63_radiation_gnn_40k.ipynb",
+   "type": "notebook",
+   "size": 323945,
+   "chunk": 63,
+   "sha": "1d1218322b1af8a1976fed14551a3c7af853b558",
+   "cells": 25,
+   "code_cells": 12,
+   "src_imports": [
+    "src/feed_component.py",
+    "src/model.py"
+   ],
+   "reads": [
+    "ch52_runs.csv",
+    "indices.json",
+    "s11_{}.npy",
+    "seed_mask_25.npy"
+   ],
+   "writes": [
+    "ch63_curves.csv",
+    "ch63_cuts.png",
+    "ch63_learning.png",
+    "ch63_metrics.csv",
+    "ch63_per_sample.parquet",
+    "ch63_report.md",
+    "ch63_{}.csv",
+    "ch63_{}.pt"
+   ],
+   "summary": "Chunk 63 (trained and tested on the local RX 6600 XT): the Chunk 62 direction-aware radiation GNN in two sizes (311,105 and 586,786 parameters), trained on 40,714 single-band 25x25 air antennas, 24,703 of them newly simulated. Validation picks the size; the full pipeline is tested against a 0.20 dB2 target and compared with Chunks 59 to 62. Pipeline test MSE with the all-grid Chunk 52 S11 model: 0.216 dB2 (587k, chosen on validation) and 0.250 (311k); the target is not reached.",
+   "summary_sha": "1d1218322b1af8a1976fed14551a3c7af853b558"
+  },
+  {
+   "path": "notebooks/chunk64_radiation_gnn_frequency_finetune.ipynb",
+   "type": "notebook",
+   "size": 102835,
+   "chunk": 64,
+   "sha": "57d00eadc93c0887aaf8331b33eae0a909656b6e",
+   "cells": 25,
+   "code_cells": 12,
+   "src_imports": [
+    "src/feed_component.py",
+    "src/model.py"
+   ],
+   "reads": [
+    "ch52_runs.csv",
+    "indices.json",
+    "s11_{}.npy",
+    "seed_mask_25.npy"
+   ],
+   "writes": [
+    "ch64_curves.csv",
+    "ch64_per_sample.parquet",
+    "ch64_report.md",
+    "ch64_validation.png",
+    "ch64_{}.csv",
+    "ch64_{}.pt"
+   ],
+   "summary": "Chunk 64 (run on the local RX 6600 XT): fine-tunes the Chunk 63 587k radiation GNN so that it copes with the frequency errors of the S11 head. Three recipes (true, S11-head and randomly shifted frequencies) are compared on validation; the S11-head recipe wins and lowers the full-pipeline test MSE from 0.216 to 0.210 dB2, above the 0.20 target.",
+   "summary_sha": "57d00eadc93c0887aaf8331b33eae0a909656b6e"
+  },
+  {
+   "path": "notebooks/chunk65_radiation_replay_finetune.ipynb",
+   "type": "notebook",
+   "size": 123097,
+   "chunk": 65,
+   "sha": "8d8bc69668079d2a885df7f532ed46ee1f0aa097",
+   "cells": 27,
+   "code_cells": 13,
+   "src_imports": [
+    "src/feed_component.py",
+    "src/model.py"
+   ],
+   "reads": [
+    "ch51_manifest.parquet",
+    "ch52_runs.csv",
+    "indices.json",
+    "s11_ch52.npz",
+    "s11_{}.npy",
+    "seed_mask_{}.npy",
+    "selection.csv"
+   ],
+   "writes": [
+    "ch65_curves.csv",
+    "ch65_ft{}.pt",
+    "ch65_per_sample.parquet",
+    "ch65_report.md",
+    "ch65_s11_step.csv",
+    "ch65_validation.png",
+    "ch65_{}.csv"
+   ],
+   "summary": "Chunk 65 (run on the local RX 6600 XT): tests the final 25x25 radiation GNN zero-shot on 12x12, 15x15, 35x35 and 45x45 single-band air antennas and fine-tunes one model per grid with 25x25 replay. Full-pipeline test MSE falls from 1.193 / 0.977 / 1.286 / 1.610 to 0.679 / 0.470 / 0.391 / 0.404 dB2.",
+   "summary_sha": "8d8bc69668079d2a885df7f532ed46ee1f0aa097"
+  },
+  {
+   "path": "notebooks/chunk66_ro3006_s11_dip_weight.ipynb",
+   "type": "notebook",
+   "size": 187125,
+   "chunk": 66,
+   "sha": "c35de11fac5e824c95c949e0001b43348ffe57e6",
+   "cells": 15,
+   "code_cells": 8,
+   "src_imports": [],
+   "reads": [
+    "ch55_{}_{}.json",
+    "ch56_ro3006_s11_mean.npy",
+    "ch56_ro3006_s11_std.npy",
+    "ch66_{}.pt",
+    "extra{}.npz",
+    "indices.json",
+    "s11_mean.npy",
+    "s11_std.npy",
+    "{}.npz"
+   ],
+   "writes": [],
+   "summary": "Chunk 66 (run on the local RX 6600 XT): fine-tunes the RO3006 S11 heads for 12x12 and 35x35 with an extra loss term on the curve minimum and 25x25 air replay. The new dips are one-point needles at fixed frequencies; the unchanged Chunk 56/57 heads with lower limits chosen on validation (-1.08 and -4.72 dB) recognise 62% and 97% of the working antennas and are the better choice.",
+   "summary_sha": "c35de11fac5e824c95c949e0001b43348ffe57e6"
+  },
+  {
+   "path": "notebooks/chunk67_ro3006_s11_resonance_layer.ipynb",
+   "type": "notebook",
+   "size": 217738,
+   "chunk": 67,
+   "sha": "3bcf6ed7ab7935cadaf9a3543b7d02c84c32ea93",
+   "cells": 22,
+   "code_cells": 15,
+   "src_imports": [],
+   "reads": [
+    "ch51_manifest.parquet",
+    "ch55_{}_{}.json",
+    "ch56_ro3006_s11_mean.npy",
+    "ch56_ro3006_s11_std.npy",
+    "extra{}.npz",
+    "indices.json",
+    "res{}.npz",
+    "s11_mean.npy",
+    "s11_std.npy",
+    "{}.npz",
+    "{}x{}_ro3006.npz"
+   ],
+   "writes": [
+    "ch67_{}.pt",
+    "repair{}.npy"
+   ],
+   "summary": "Chunk 67 (run on the local RX 6600 XT): repairs the RO3006 training dips with a resonance fit, pre-trains the direction-aware GNN on all air grids and calculates S11 from predicted resonances. At -10 dB it recognises 55.6% (12x12) and 98.0% (35x35) of the working test antennas with 5.2% and 10.8% false alarms; 12x12 dips above 2.5 GHz stay mostly unrecognised.",
+   "summary_sha": "3bcf6ed7ab7935cadaf9a3543b7d02c84c32ea93"
+  },
+  {
+   "path": "notebooks/chunk68_radiation_ro3006.ipynb",
+   "type": "notebook",
+   "size": 99935,
+   "chunk": 68,
+   "sha": "031f7c4aef2358e3042b1ec63d8406131833d2c8",
+   "cells": 28,
+   "code_cells": 13,
+   "src_imports": [
+    "src/feed_component.py",
+    "src/model.py"
+   ],
+   "reads": [
+    "ch67_{}x{}.pt",
+    "extra{}.npz",
+    "indices.json",
+    "s11_ch52.npz",
+    "selection.csv"
+   ],
+   "writes": [
+    "ch68_curves.csv",
+    "ch68_ft{}.pt",
+    "ch68_per_sample.parquet",
+    "ch68_report.md",
+    "ch68_s11_step.csv",
+    "ch68_validation.png",
+    "ch68_{}.csv"
+   ],
+   "summary": "Chunk 68 (run on the local RX 6600 XT): fine-tunes the 25x25 air radiation GNN per grid on simulated RO3006 gain patterns with air replay and tests the full RO3006 pipeline with the Chunk 67 S11 heads at -10 dB: test MSE 0.735 dB2 on 12x12 (56% pass) and 0.411 on 35x35 (98% pass).",
+   "summary_sha": "031f7c4aef2358e3042b1ec63d8406131833d2c8"
+  },
+  {
+   "path": "notebooks/chunk69_antenna_parameters.ipynb",
+   "type": "notebook",
+   "size": 259108,
+   "chunk": 69,
+   "sha": "73540b1f403a3f177951d0ee154e5d978a57f938",
+   "cells": 6,
+   "code_cells": 4,
+   "src_imports": [],
+   "reads": [
+    "pred_{}.npz"
+   ],
+   "writes": [],
+   "summary": "Chunk 69: errors of the full pipeline in peak gain, beam direction, beamwidth, front-to-back ratio and efficiency for five air grids and two RO3006 grids, from the finished models. Peak gain is within 0.03 to 0.05 dB in air and 0.16 to 0.17 dB on RO3006 on average.",
+   "summary_sha": "73540b1f403a3f177951d0ee154e5d978a57f938"
+  },
+  {
    "path": "notebooks/chunk_prereq_multigrid_cache.ipynb",
    "type": "notebook",
    "size": 7221,
@@ -4321,6 +5861,275 @@
    "writes": [],
    "summary": "Maintenance notebook that archives and quarantines the invalid v1.0 fine-tuning artifacts, produced when FinetuneDataset never z-scored targets while evaluate() de-normalised them. It inventories, verifies the surviving files (best_model.pt = 587,001 parameters, splits, graphs, index alignment, normalisation leakage), copies quarantined files to prenorm_archive_v1/, removes the originals, and writes v1_cleanup_report.json. It sits just before v2.0 Chunk 12 and reports no model metrics (v1.0 headline numbers noted in the README: strategy D val MAE 1.1875, AL test MAE 1.2063, random 1.0977).",
    "summary_sha": "be76a2e38a568c3620970d34bcc63a82e26191c0"
+  },
+  {
+   "path": "scripts/radiation_patterns/generate_patterns_25x25.m",
+   "type": "other",
+   "size": 5607,
+   "chunk": null,
+   "sha": "bb6f5c8eb8dc29a4eb4b68fbebfed8d76f08020f",
+   "summary": "MATLAB worker that rebuilds 25x25 air antennas from their saved patch_pattern (alternate.m geometry) and writes full-sphere directivity patterns (37 x 72, 5 degree steps) at each saved resonance, or at the lowest S11 if there is none; one patterns_<block>.mat per 50 antennas with sample_idx equal to the 25x25 graph number. No S11 sweep. Peak gain matches the saved res_gains to 0.014 dB on 60 test antennas. Takes the grid size N as an option (pixel = 32.375 mm / N, default 25). The feed is 1 mm for 25x25 and half a pixel for the other grids.",
+   "summary_sha": "bb6f5c8eb8dc29a4eb4b68fbebfed8d76f08020f"
+  },
+  {
+   "path": "scripts/radiation_patterns/generate_patterns_ro3006.m",
+   "type": "other",
+   "size": 5000,
+   "chunk": null,
+   "sha": "3240e99891609b1d285714ba2236aa00ed2df333",
+   "summary": "MATLAB worker for the RO3006 antennas (12x12, 35x35): rebuilds the inset-fed geometry with copper and dielectric losses and saves the full-sphere gain pattern and efficiency at the saved resonance, with an optional S11 check.",
+   "summary_sha": "3240e99891609b1d285714ba2236aa00ed2df333"
+  },
+  {
+   "path": "scripts/radiation_patterns/pattern_parameters.py",
+   "type": "python",
+   "size": 2186,
+   "chunk": null,
+   "sha": "ef37a3881fdd1aad8c20b892b46a721a146ee965",
+   "imports": [
+    "numpy"
+   ],
+   "functions": [
+    "cut",
+    "beamwidth",
+    "direction",
+    "parameters"
+   ],
+   "classes": [],
+   "src_imports": [],
+   "reads": [],
+   "writes": [],
+   "summary": "Antenna parameters from full-sphere patterns in dBi: peak gain and direction, half-power beamwidth of the 0 and 90 degree cuts, front-to-back ratio, efficiency and directivity.",
+   "summary_sha": "ef37a3881fdd1aad8c20b892b46a721a146ee965"
+  },
+  {
+   "path": "scripts/radiation_patterns/realign_patterns.m",
+   "type": "other",
+   "size": 4021,
+   "chunk": null,
+   "sha": "99ae79c2a9a19edc049b385c0b81ae2c82b50a8c",
+   "summary": "MATLAB second pass for 12x12, 15x15 and 45x45 antennas whose new peak gain differs from the saved one: finds the lowest S11 within 200 MHz of the saved resonance (full search, or a faster downhill walk for 45x45) and takes the radiation pattern there.",
+   "summary_sha": "99ae79c2a9a19edc049b385c0b81ae2c82b50a8c"
+  },
+  {
+   "path": "scripts/radiation_patterns/run_patterns_25x25.py",
+   "type": "python",
+   "size": 10418,
+   "chunk": null,
+   "sha": "5a84c756e462eb3b9ab0c65be95dda225a6e31e3",
+   "imports": [
+    "argparse",
+    "csv",
+    "ctypes",
+    "datetime",
+    "hashlib",
+    "json",
+    "os",
+    "pathlib",
+    "re",
+    "subprocess",
+    "sys",
+    "time"
+   ],
+   "functions": [
+    "list_files",
+    "read_selection",
+    "make_blocks",
+    "pending_blocks",
+    "job_size",
+    "write_job",
+    "check_plan",
+    "powershell",
+    "family",
+    "our_matlab_pids",
+    "stop_leftover_helpers",
+    "hours",
+    "main"
+   ],
+   "classes": [],
+   "src_imports": [],
+   "reads": [],
+   "writes": [],
+   "summary": "Launcher for generate_patterns_25x25.m: runs six MATLAB processes over blocks of 50 antennas, resumes after interruption, retries crashed blocks, reports progress (--pilot, --status, --antennas, --select), keeps the PC awake and stops hidden MATLABWindow helpers left by its own processes. Standard library only. With --grid it also runs 12x12, 15x15, 35x35 or 45x45 from their own raw folder and selection.",
+   "summary_sha": "5a84c756e462eb3b9ab0c65be95dda225a6e31e3"
+  },
+  {
+   "path": "scripts/radiation_patterns/select_balanced_25x25.py",
+   "type": "python",
+   "size": 4603,
+   "chunk": null,
+   "sha": "3076d816d6ed5112d22e9c3917bd60cce0299cf5",
+   "imports": [
+    "argparse",
+    "concurrent.futures",
+    "csv",
+    "functools",
+    "json",
+    "numpy",
+    "pathlib",
+    "run_patterns_25x25",
+    "scipy.io",
+    "scipy.signal"
+   ],
+   "functions": [
+    "classify",
+    "select",
+    "split_ids",
+    "all_single_band",
+    "selected_ids",
+    "read",
+    "classes",
+    "main"
+   ],
+   "classes": [],
+   "src_imports": [],
+   "reads": [],
+   "writes": [],
+   "summary": "Selects a balanced 25x25 air subset for radiation patterns: equal numbers of single-band (Chunk 51 rule, one saved resonance) and non-functioning antennas (lowest S11 not at the sweep edge), seeded and shuffled, written as selection.csv (sample_idx, file, cls) for run_patterns_25x25.py --select; --exclude skips antennas of earlier selections. With --all-single-band it instead selects every unused single-band antenna of the training split.",
+   "summary_sha": "3076d816d6ed5112d22e9c3917bd60cce0299cf5"
+  },
+  {
+   "path": "scripts/radiation_patterns/select_single_band_other_grids.py",
+   "type": "python",
+   "size": 3791,
+   "chunk": null,
+   "sha": "00af99f29e3642f4ededb498686ba5aab4ea36b2",
+   "imports": [
+    "argparse",
+    "concurrent.futures",
+    "csv",
+    "functools",
+    "hashlib",
+    "numpy",
+    "pandas",
+    "pathlib",
+    "run_patterns_25x25",
+    "scipy.io"
+   ],
+   "functions": [
+    "fingerprint",
+    "read",
+    "match",
+    "main"
+   ],
+   "classes": [],
+   "src_imports": [],
+   "reads": [],
+   "writes": [],
+   "summary": "Selects all single-band air antennas of 12x12, 15x15, 35x35, 35x35_extra or 45x45 for radiation patterns, with the Chunk 51 split; finds each raw file by the SHA-1 of its pixels, checks its lowest S11, and writes selection.csv for run_patterns_25x25.py --grid.",
+   "summary_sha": "00af99f29e3642f4ededb498686ba5aab4ea36b2"
+  },
+  {
+   "path": "scripts/radiation_patterns/test_other_grids.py",
+   "type": "python",
+   "size": 3256,
+   "chunk": null,
+   "sha": "ecece4182a87dc14a8a3ee37920b351dfb1ef598",
+   "imports": [
+    "csv",
+    "numpy",
+    "pytest",
+    "run_patterns_25x25",
+    "scipy.io",
+    "select_single_band_other_grids"
+   ],
+   "functions": [
+    "antenna",
+    "row",
+    "test_antennas_are_found_by_their_pixels_not_by_their_number",
+    "test_only_single_band_antennas_without_duplicates_are_kept",
+    "test_an_antenna_with_two_saved_resonances_is_left_out",
+    "test_a_missing_antenna_or_a_wrong_curve_stops_the_selection",
+    "test_files_directly_under_mat_files_are_listed",
+    "test_other_grids_accept_processed_numbers_but_not_unknown_files"
+   ],
+   "classes": [],
+   "src_imports": [],
+   "reads": [],
+   "writes": [],
+   "summary": "Pytest tests of the other-grid selection and launcher options: matching by pixels, class and duplicate filters, missing or mismatched antennas, file listing, and selections with processed graph numbers.",
+   "summary_sha": "ecece4182a87dc14a8a3ee37920b351dfb1ef598"
+  },
+  {
+   "path": "scripts/radiation_patterns/test_pattern_parameters.py",
+   "type": "python",
+   "size": 2561,
+   "chunk": null,
+   "sha": "0f4de943e414969bd5863ad9723691474ca8187b",
+   "imports": [
+    "numpy",
+    "pattern_parameters",
+    "pytest"
+   ],
+   "functions": [
+    "db",
+    "test_weights_and_isotropic_pattern",
+    "test_cosine_beam",
+    "test_loss_lowers_gain_not_directivity",
+    "test_different_beamwidths_and_tilt",
+    "test_cut_order_and_mirror"
+   ],
+   "classes": [],
+   "src_imports": [],
+   "reads": [],
+   "writes": [],
+   "summary": "Tests of pattern_parameters.py on patterns with known answers (isotropic, cosine beam, loss, unequal beamwidths, tilted beam).",
+   "summary_sha": "0f4de943e414969bd5863ad9723691474ca8187b"
+  },
+  {
+   "path": "scripts/radiation_patterns/test_run_patterns.py",
+   "type": "python",
+   "size": 3275,
+   "chunk": null,
+   "sha": "50e56792b144392ffdcc518cc127f06a0a637fe3",
+   "imports": [
+    "run_patterns_25x25"
+   ],
+   "functions": [
+    "make",
+    "test_files_follow_the_graph_numbering",
+    "test_blocks_cover_every_antenna_once",
+    "test_pending_skips_finished_blocks_and_ignores_partial_files",
+    "test_job_file_lines",
+    "test_plan_change_is_refused",
+    "test_family_follows_grandchildren_only_of_our_processes",
+    "test_small_runs_still_use_every_process",
+    "test_selection_keeps_graph_numbers_and_order",
+    "test_selection_from_another_file_list_is_refused"
+   ],
+   "classes": [],
+   "src_imports": [],
+   "reads": [],
+   "writes": [],
+   "summary": "Pytest tests of the pattern launcher's planning logic: file order equals the graph numbering, blocks cover every antenna once, finished blocks are skipped, a changed file list is refused, and only descendants of its own processes are tracked.",
+   "summary_sha": "50e56792b144392ffdcc518cc127f06a0a637fe3"
+  },
+  {
+   "path": "scripts/radiation_patterns/test_select_balanced.py",
+   "type": "python",
+   "size": 2875,
+   "chunk": null,
+   "sha": "ddf83c23e60d5aee6821b4049e3b00d4ef487cb3",
+   "imports": [
+    "numpy",
+    "pytest",
+    "scipy.io",
+    "select_balanced_25x25"
+   ],
+   "functions": [
+    "curve",
+    "test_classes",
+    "test_selection_is_balanced_repeatable_and_mixed",
+    "test_excluded_antennas_are_never_selected_again",
+    "test_all_single_band_of_one_split",
+    "test_a_damaged_file_stops_the_selection_unless_it_is_excluded"
+   ],
+   "classes": [],
+   "src_imports": [],
+   "reads": [],
+   "writes": [],
+   "summary": "Pytest tests of the balanced selection: class rules on synthetic S11 curves, and balanced, repeatable, shuffled sampling. Also covers the all-single-band option and damaged raw files.",
+   "summary_sha": "ddf83c23e60d5aee6821b4049e3b00d4ef487cb3"
   },
   {
    "path": "scripts/repo_graph/build_graph.py",
@@ -4698,9 +6507,9 @@
   {
    "path": "webapp/e2e/results.spec.ts",
    "type": "typescript",
-   "size": 5675,
+   "size": 5688,
    "chunk": null,
-   "sha": "1a7fff44ba13ed9ef62ef1d38727cc1c132a29be",
+   "sha": "fa433154a579f706166048f833fe632690558dea",
    "summary": "Playwright tests of C5.4 using the e2e test hook: results panel values (functioning, resonance, depth, band count, bandwidth and range) match analyse() of fixture 25x25 rand-fill70; the scope notice appears for a synthetic 2-band curve (band_vectors.json) and is absent for the real single-band prediction of 35x35 rand-fill70; the 25x25 wording; the validity note's per-grid MAE and repository link (github.com/asparagusD/graphpatch).",
    "summary_sha": "1a7fff44ba13ed9ef62ef1d38727cc1c132a29be"
   },
@@ -5193,27 +7002,27 @@
   {
    "path": "webapp/src/components/ValidityNote.css",
    "type": "other",
-   "size": 847,
+   "size": 667,
    "chunk": null,
-   "sha": "f0e05d6fc341d4f77b820a47ddd9d9a55ad56e1b",
+   "sha": "51f2d9c78cacc4d6acb7bb23770230945e821300",
    "summary": "Validity note styles: ruled section under the results, uppercase heading, small body text capped at 60ch per paragraph, bold test-error line, underlined repository link.",
    "summary_sha": "f0e05d6fc341d4f77b820a47ddd9d9a55ad56e1b"
   },
   {
    "path": "webapp/src/components/ValidityNote.test.tsx",
    "type": "typescript",
-   "size": 2451,
+   "size": 2388,
    "chunk": null,
-   "sha": "bfe2b4c2d1c0dba4369702a0c8fc8cce6ac91c4b",
+   "sha": "df2fe230be085e32c0c6d32730cc053dd872ff6a",
    "summary": "Vitest tests of ValidityNote: the stated training facts and surrogate caveat, per-grid test MAE and test-set size from meta.json for all five grids, the balanced-test-set caveat, and a single repository link (github.com/asparagusD/graphpatch) with no paper citation.",
    "summary_sha": "bfe2b4c2d1c0dba4369702a0c8fc8cce6ac91c4b"
   },
   {
    "path": "webapp/src/components/ValidityNote.tsx",
    "type": "typescript",
-   "size": 2004,
+   "size": 1769,
    "chunk": null,
-   "sha": "5aedf89150d5510d7e8312b9e23234f2f223a937",
+   "sha": "15aaf9847c2b27703090face369707fe19b2c395",
    "summary": "'About this prediction' note: surrogate not full-wave; trained on randomly generated pixel antennas (five grids, 1-4 GHz, fixed patch and feed); 12/15/35/45 single-band and non-functioning only; hand-drawn shapes may be out of distribution; the selected grid's test MAE from meta.json scope.test; link to the GitHub repository (https://github.com/asparagusD/graphpatch) only.",
    "summary_sha": "5aedf89150d5510d7e8312b9e23234f2f223a937"
   },
@@ -8329,6 +10138,11 @@
   },
   {
    "source": "notebooks/chunk54_independent_replay_finetune.ipynb",
+   "target": "notebooks/chunk55_ro3006_balanced_data.ipynb",
+   "kind": "precedes"
+  },
+  {
+   "source": "notebooks/chunk54_independent_replay_finetune.ipynb",
    "target": "src/feed_component.py",
    "kind": "imports"
   },
@@ -8336,6 +10150,1171 @@
    "source": "notebooks/chunk54_independent_replay_finetune.ipynb",
    "target": "src/model.py",
    "kind": "imports"
+  },
+  {
+   "source": "notebooks/chunk55_ro3006_balanced_data.ipynb",
+   "target": "artifact:s11_mean.npy",
+   "kind": "reads"
+  },
+  {
+   "source": "notebooks/chunk55_ro3006_balanced_data.ipynb",
+   "target": "artifact:s11_std.npy",
+   "kind": "reads"
+  },
+  {
+   "source": "notebooks/chunk55_ro3006_balanced_data.ipynb",
+   "target": "artifact:sample_{}.pt",
+   "kind": "produces"
+  },
+  {
+   "source": "notebooks/chunk55_ro3006_balanced_data.ipynb",
+   "target": "artifact:sample_{}.pt",
+   "kind": "reads"
+  },
+  {
+   "source": "notebooks/chunk55_ro3006_balanced_data.ipynb",
+   "target": "artifact:seed_mask_{}_ro3006.npy",
+   "kind": "writes"
+  },
+  {
+   "source": "notebooks/chunk55_ro3006_balanced_data.ipynb",
+   "target": "notebooks/chunk56_two_substrate_gatv2.ipynb",
+   "kind": "precedes"
+  },
+  {
+   "source": "notebooks/chunk55_ro3006_balanced_data.ipynb",
+   "target": "src/feed_component.py",
+   "kind": "imports"
+  },
+  {
+   "source": "notebooks/chunk55_ro3006_balanced_data.ipynb",
+   "target": "src/model.py",
+   "kind": "imports"
+  },
+  {
+   "source": "notebooks/chunk56_two_substrate_gatv2.ipynb",
+   "target": "artifact:best_model.pt",
+   "kind": "reads"
+  },
+  {
+   "source": "notebooks/chunk56_two_substrate_gatv2.ipynb",
+   "target": "artifact:ch55_{}_{}.json",
+   "kind": "reads"
+  },
+  {
+   "source": "notebooks/chunk56_two_substrate_gatv2.ipynb",
+   "target": "artifact:ch56_curves.csv",
+   "kind": "writes"
+  },
+  {
+   "source": "notebooks/chunk56_two_substrate_gatv2.ipynb",
+   "target": "artifact:ch56_curves.png",
+   "kind": "writes"
+  },
+  {
+   "source": "notebooks/chunk56_two_substrate_gatv2.ipynb",
+   "target": "artifact:ch56_examples.png",
+   "kind": "writes"
+  },
+  {
+   "source": "notebooks/chunk56_two_substrate_gatv2.ipynb",
+   "target": "artifact:ch56_metrics.csv",
+   "kind": "writes"
+  },
+  {
+   "source": "notebooks/chunk56_two_substrate_gatv2.ipynb",
+   "target": "artifact:ch56_paired.csv",
+   "kind": "writes"
+  },
+  {
+   "source": "notebooks/chunk56_two_substrate_gatv2.ipynb",
+   "target": "artifact:ch56_per_sample.parquet",
+   "kind": "writes"
+  },
+  {
+   "source": "notebooks/chunk56_two_substrate_gatv2.ipynb",
+   "target": "artifact:ch56_report.md",
+   "kind": "writes"
+  },
+  {
+   "source": "notebooks/chunk56_two_substrate_gatv2.ipynb",
+   "target": "artifact:ch56_ro3006_s11_mean.npy",
+   "kind": "writes"
+  },
+  {
+   "source": "notebooks/chunk56_two_substrate_gatv2.ipynb",
+   "target": "artifact:ch56_ro3006_s11_std.npy",
+   "kind": "writes"
+  },
+  {
+   "source": "notebooks/chunk56_two_substrate_gatv2.ipynb",
+   "target": "artifact:ch56_runs.csv",
+   "kind": "writes"
+  },
+  {
+   "source": "notebooks/chunk56_two_substrate_gatv2.ipynb",
+   "target": "artifact:ch56_test_predictions.npz",
+   "kind": "writes"
+  },
+  {
+   "source": "notebooks/chunk56_two_substrate_gatv2.ipynb",
+   "target": "artifact:ch56_{}.pt",
+   "kind": "produces"
+  },
+  {
+   "source": "notebooks/chunk56_two_substrate_gatv2.ipynb",
+   "target": "artifact:indices.json",
+   "kind": "reads"
+  },
+  {
+   "source": "notebooks/chunk56_two_substrate_gatv2.ipynb",
+   "target": "artifact:processed_{}.zip",
+   "kind": "reads"
+  },
+  {
+   "source": "notebooks/chunk56_two_substrate_gatv2.ipynb",
+   "target": "artifact:s11_mean.npy",
+   "kind": "reads"
+  },
+  {
+   "source": "notebooks/chunk56_two_substrate_gatv2.ipynb",
+   "target": "artifact:s11_std.npy",
+   "kind": "reads"
+  },
+  {
+   "source": "notebooks/chunk56_two_substrate_gatv2.ipynb",
+   "target": "artifact:sample_{}.pt",
+   "kind": "reads"
+  },
+  {
+   "source": "notebooks/chunk56_two_substrate_gatv2.ipynb",
+   "target": "notebooks/chunk57_two_phase_replay_12x12.ipynb",
+   "kind": "precedes"
+  },
+  {
+   "source": "notebooks/chunk56_two_substrate_gatv2.ipynb",
+   "target": "src/feed_component.py",
+   "kind": "imports"
+  },
+  {
+   "source": "notebooks/chunk56_two_substrate_gatv2.ipynb",
+   "target": "src/model.py",
+   "kind": "imports"
+  },
+  {
+   "source": "notebooks/chunk57_two_phase_replay_12x12.ipynb",
+   "target": "artifact:best_model.pt",
+   "kind": "reads"
+  },
+  {
+   "source": "notebooks/chunk57_two_phase_replay_12x12.ipynb",
+   "target": "artifact:ch55_{}_{}.json",
+   "kind": "reads"
+  },
+  {
+   "source": "notebooks/chunk57_two_phase_replay_12x12.ipynb",
+   "target": "artifact:ch57_curves.csv",
+   "kind": "writes"
+  },
+  {
+   "source": "notebooks/chunk57_two_phase_replay_12x12.ipynb",
+   "target": "artifact:ch57_curves.png",
+   "kind": "writes"
+  },
+  {
+   "source": "notebooks/chunk57_two_phase_replay_12x12.ipynb",
+   "target": "artifact:ch57_examples.png",
+   "kind": "writes"
+  },
+  {
+   "source": "notebooks/chunk57_two_phase_replay_12x12.ipynb",
+   "target": "artifact:ch57_metrics.csv",
+   "kind": "writes"
+  },
+  {
+   "source": "notebooks/chunk57_two_phase_replay_12x12.ipynb",
+   "target": "artifact:ch57_paired.csv",
+   "kind": "writes"
+  },
+  {
+   "source": "notebooks/chunk57_two_phase_replay_12x12.ipynb",
+   "target": "artifact:ch57_per_sample.parquet",
+   "kind": "writes"
+  },
+  {
+   "source": "notebooks/chunk57_two_phase_replay_12x12.ipynb",
+   "target": "artifact:ch57_phase1_test.csv",
+   "kind": "writes"
+  },
+  {
+   "source": "notebooks/chunk57_two_phase_replay_12x12.ipynb",
+   "target": "artifact:ch57_report.md",
+   "kind": "writes"
+  },
+  {
+   "source": "notebooks/chunk57_two_phase_replay_12x12.ipynb",
+   "target": "artifact:ch57_ro3006_s11_mean.npy",
+   "kind": "writes"
+  },
+  {
+   "source": "notebooks/chunk57_two_phase_replay_12x12.ipynb",
+   "target": "artifact:ch57_ro3006_s11_std.npy",
+   "kind": "writes"
+  },
+  {
+   "source": "notebooks/chunk57_two_phase_replay_12x12.ipynb",
+   "target": "artifact:ch57_runs.csv",
+   "kind": "writes"
+  },
+  {
+   "source": "notebooks/chunk57_two_phase_replay_12x12.ipynb",
+   "target": "artifact:ch57_test_predictions.npz",
+   "kind": "writes"
+  },
+  {
+   "source": "notebooks/chunk57_two_phase_replay_12x12.ipynb",
+   "target": "artifact:ch57_{}_p1.pt",
+   "kind": "produces"
+  },
+  {
+   "source": "notebooks/chunk57_two_phase_replay_12x12.ipynb",
+   "target": "artifact:indices.json",
+   "kind": "reads"
+  },
+  {
+   "source": "notebooks/chunk57_two_phase_replay_12x12.ipynb",
+   "target": "artifact:processed_{}.zip",
+   "kind": "reads"
+  },
+  {
+   "source": "notebooks/chunk57_two_phase_replay_12x12.ipynb",
+   "target": "artifact:s11_mean.npy",
+   "kind": "reads"
+  },
+  {
+   "source": "notebooks/chunk57_two_phase_replay_12x12.ipynb",
+   "target": "artifact:s11_std.npy",
+   "kind": "reads"
+  },
+  {
+   "source": "notebooks/chunk57_two_phase_replay_12x12.ipynb",
+   "target": "artifact:sample_{}.pt",
+   "kind": "reads"
+  },
+  {
+   "source": "notebooks/chunk57_two_phase_replay_12x12.ipynb",
+   "target": "notebooks/chunk58_radiation_pattern_head.ipynb",
+   "kind": "precedes"
+  },
+  {
+   "source": "notebooks/chunk57_two_phase_replay_12x12.ipynb",
+   "target": "src/feed_component.py",
+   "kind": "imports"
+  },
+  {
+   "source": "notebooks/chunk57_two_phase_replay_12x12.ipynb",
+   "target": "src/model.py",
+   "kind": "imports"
+  },
+  {
+   "source": "notebooks/chunk58_radiation_pattern_head.ipynb",
+   "target": "artifact:best_model.pt",
+   "kind": "reads"
+  },
+  {
+   "source": "notebooks/chunk58_radiation_pattern_head.ipynb",
+   "target": "artifact:ch58_curves.csv",
+   "kind": "writes"
+  },
+  {
+   "source": "notebooks/chunk58_radiation_pattern_head.ipynb",
+   "target": "artifact:ch58_cuts.png",
+   "kind": "writes"
+  },
+  {
+   "source": "notebooks/chunk58_radiation_pattern_head.ipynb",
+   "target": "artifact:ch58_frozen_s{}.pt",
+   "kind": "produces"
+  },
+  {
+   "source": "notebooks/chunk58_radiation_pattern_head.ipynb",
+   "target": "artifact:ch58_joint_s{}.pt",
+   "kind": "produces"
+  },
+  {
+   "source": "notebooks/chunk58_radiation_pattern_head.ipynb",
+   "target": "artifact:ch58_learning.png",
+   "kind": "writes"
+  },
+  {
+   "source": "notebooks/chunk58_radiation_pattern_head.ipynb",
+   "target": "artifact:ch58_learning_curve.csv",
+   "kind": "writes"
+  },
+  {
+   "source": "notebooks/chunk58_radiation_pattern_head.ipynb",
+   "target": "artifact:ch58_metrics.csv",
+   "kind": "writes"
+  },
+  {
+   "source": "notebooks/chunk58_radiation_pattern_head.ipynb",
+   "target": "artifact:ch58_paired.csv",
+   "kind": "writes"
+  },
+  {
+   "source": "notebooks/chunk58_radiation_pattern_head.ipynb",
+   "target": "artifact:ch58_per_sample.parquet",
+   "kind": "writes"
+  },
+  {
+   "source": "notebooks/chunk58_radiation_pattern_head.ipynb",
+   "target": "artifact:ch58_report.md",
+   "kind": "writes"
+  },
+  {
+   "source": "notebooks/chunk58_radiation_pattern_head.ipynb",
+   "target": "artifact:ch58_{}_s{}.pt",
+   "kind": "produces"
+  },
+  {
+   "source": "notebooks/chunk58_radiation_pattern_head.ipynb",
+   "target": "artifact:indices.json",
+   "kind": "reads"
+  },
+  {
+   "source": "notebooks/chunk58_radiation_pattern_head.ipynb",
+   "target": "artifact:joint.pt",
+   "kind": "produces"
+  },
+  {
+   "source": "notebooks/chunk58_radiation_pattern_head.ipynb",
+   "target": "artifact:processed_25x25.zip",
+   "kind": "reads"
+  },
+  {
+   "source": "notebooks/chunk58_radiation_pattern_head.ipynb",
+   "target": "artifact:s11_{}.npy",
+   "kind": "reads"
+  },
+  {
+   "source": "notebooks/chunk58_radiation_pattern_head.ipynb",
+   "target": "artifact:sample_{}.pt",
+   "kind": "reads"
+  },
+  {
+   "source": "notebooks/chunk58_radiation_pattern_head.ipynb",
+   "target": "notebooks/chunk59_radiation_gnn.ipynb",
+   "kind": "precedes"
+  },
+  {
+   "source": "notebooks/chunk58_radiation_pattern_head.ipynb",
+   "target": "src/feed_component.py",
+   "kind": "imports"
+  },
+  {
+   "source": "notebooks/chunk58_radiation_pattern_head.ipynb",
+   "target": "src/model.py",
+   "kind": "imports"
+  },
+  {
+   "source": "notebooks/chunk59_radiation_gnn.ipynb",
+   "target": "artifact:best_model.pt",
+   "kind": "reads"
+  },
+  {
+   "source": "notebooks/chunk59_radiation_gnn.ipynb",
+   "target": "artifact:ch58_frozen_s0.pt",
+   "kind": "reads"
+  },
+  {
+   "source": "notebooks/chunk59_radiation_gnn.ipynb",
+   "target": "artifact:ch59_curves.csv",
+   "kind": "writes"
+  },
+  {
+   "source": "notebooks/chunk59_radiation_gnn.ipynb",
+   "target": "artifact:ch59_cuts.png",
+   "kind": "writes"
+  },
+  {
+   "source": "notebooks/chunk59_radiation_gnn.ipynb",
+   "target": "artifact:ch59_learning.png",
+   "kind": "writes"
+  },
+  {
+   "source": "notebooks/chunk59_radiation_gnn.ipynb",
+   "target": "artifact:ch59_learning_curve.csv",
+   "kind": "writes"
+  },
+  {
+   "source": "notebooks/chunk59_radiation_gnn.ipynb",
+   "target": "artifact:ch59_metrics.csv",
+   "kind": "writes"
+  },
+  {
+   "source": "notebooks/chunk59_radiation_gnn.ipynb",
+   "target": "artifact:ch59_paired.csv",
+   "kind": "writes"
+  },
+  {
+   "source": "notebooks/chunk59_radiation_gnn.ipynb",
+   "target": "artifact:ch59_per_sample.parquet",
+   "kind": "writes"
+  },
+  {
+   "source": "notebooks/chunk59_radiation_gnn.ipynb",
+   "target": "artifact:ch59_report.md",
+   "kind": "writes"
+  },
+  {
+   "source": "notebooks/chunk59_radiation_gnn.ipynb",
+   "target": "artifact:ch59_{}.pt",
+   "kind": "produces"
+  },
+  {
+   "source": "notebooks/chunk59_radiation_gnn.ipynb",
+   "target": "artifact:indices.json",
+   "kind": "reads"
+  },
+  {
+   "source": "notebooks/chunk59_radiation_gnn.ipynb",
+   "target": "artifact:processed_25x25.zip",
+   "kind": "reads"
+  },
+  {
+   "source": "notebooks/chunk59_radiation_gnn.ipynb",
+   "target": "artifact:s11_{}.npy",
+   "kind": "reads"
+  },
+  {
+   "source": "notebooks/chunk59_radiation_gnn.ipynb",
+   "target": "artifact:sample_{}.pt",
+   "kind": "reads"
+  },
+  {
+   "source": "notebooks/chunk59_radiation_gnn.ipynb",
+   "target": "notebooks/chunk60_radiation_single_band.ipynb",
+   "kind": "precedes"
+  },
+  {
+   "source": "notebooks/chunk59_radiation_gnn.ipynb",
+   "target": "src/feed_component.py",
+   "kind": "imports"
+  },
+  {
+   "source": "notebooks/chunk59_radiation_gnn.ipynb",
+   "target": "src/model.py",
+   "kind": "imports"
+  },
+  {
+   "source": "notebooks/chunk60_radiation_single_band.ipynb",
+   "target": "artifact:best_model.pt",
+   "kind": "reads"
+  },
+  {
+   "source": "notebooks/chunk60_radiation_single_band.ipynb",
+   "target": "artifact:ch59_gatv2_s0.pt",
+   "kind": "reads"
+  },
+  {
+   "source": "notebooks/chunk60_radiation_single_band.ipynb",
+   "target": "artifact:ch59_per_sample.parquet",
+   "kind": "reads"
+  },
+  {
+   "source": "notebooks/chunk60_radiation_single_band.ipynb",
+   "target": "artifact:ch60_curves.csv",
+   "kind": "writes"
+  },
+  {
+   "source": "notebooks/chunk60_radiation_single_band.ipynb",
+   "target": "artifact:ch60_cuts.png",
+   "kind": "writes"
+  },
+  {
+   "source": "notebooks/chunk60_radiation_single_band.ipynb",
+   "target": "artifact:ch60_gate.csv",
+   "kind": "writes"
+  },
+  {
+   "source": "notebooks/chunk60_radiation_single_band.ipynb",
+   "target": "artifact:ch60_learning.png",
+   "kind": "writes"
+  },
+  {
+   "source": "notebooks/chunk60_radiation_single_band.ipynb",
+   "target": "artifact:ch60_metrics.csv",
+   "kind": "writes"
+  },
+  {
+   "source": "notebooks/chunk60_radiation_single_band.ipynb",
+   "target": "artifact:ch60_paired.csv",
+   "kind": "writes"
+  },
+  {
+   "source": "notebooks/chunk60_radiation_single_band.ipynb",
+   "target": "artifact:ch60_per_sample.parquet",
+   "kind": "writes"
+  },
+  {
+   "source": "notebooks/chunk60_radiation_single_band.ipynb",
+   "target": "artifact:ch60_pipeline.csv",
+   "kind": "writes"
+  },
+  {
+   "source": "notebooks/chunk60_radiation_single_band.ipynb",
+   "target": "artifact:ch60_report.md",
+   "kind": "writes"
+  },
+  {
+   "source": "notebooks/chunk60_radiation_single_band.ipynb",
+   "target": "artifact:ch60_{}.pt",
+   "kind": "produces"
+  },
+  {
+   "source": "notebooks/chunk60_radiation_single_band.ipynb",
+   "target": "artifact:indices.json",
+   "kind": "reads"
+  },
+  {
+   "source": "notebooks/chunk60_radiation_single_band.ipynb",
+   "target": "artifact:processed_25x25.zip",
+   "kind": "reads"
+  },
+  {
+   "source": "notebooks/chunk60_radiation_single_band.ipynb",
+   "target": "artifact:s11_{}.npy",
+   "kind": "reads"
+  },
+  {
+   "source": "notebooks/chunk60_radiation_single_band.ipynb",
+   "target": "artifact:sample_{}.pt",
+   "kind": "reads"
+  },
+  {
+   "source": "notebooks/chunk60_radiation_single_band.ipynb",
+   "target": "notebooks/chunk61_radiation_cnn_any_grid.ipynb",
+   "kind": "precedes"
+  },
+  {
+   "source": "notebooks/chunk60_radiation_single_band.ipynb",
+   "target": "src/feed_component.py",
+   "kind": "imports"
+  },
+  {
+   "source": "notebooks/chunk60_radiation_single_band.ipynb",
+   "target": "src/model.py",
+   "kind": "imports"
+  },
+  {
+   "source": "notebooks/chunk61_radiation_cnn_any_grid.ipynb",
+   "target": "artifact:best_model.pt",
+   "kind": "reads"
+  },
+  {
+   "source": "notebooks/chunk61_radiation_cnn_any_grid.ipynb",
+   "target": "artifact:ch59_cnn.pt",
+   "kind": "reads"
+  },
+  {
+   "source": "notebooks/chunk61_radiation_cnn_any_grid.ipynb",
+   "target": "artifact:ch59_per_sample.parquet",
+   "kind": "reads"
+  },
+  {
+   "source": "notebooks/chunk61_radiation_cnn_any_grid.ipynb",
+   "target": "artifact:ch61_curves.csv",
+   "kind": "writes"
+  },
+  {
+   "source": "notebooks/chunk61_radiation_cnn_any_grid.ipynb",
+   "target": "artifact:ch61_cuts.png",
+   "kind": "writes"
+  },
+  {
+   "source": "notebooks/chunk61_radiation_cnn_any_grid.ipynb",
+   "target": "artifact:ch61_gate.csv",
+   "kind": "writes"
+  },
+  {
+   "source": "notebooks/chunk61_radiation_cnn_any_grid.ipynb",
+   "target": "artifact:ch61_learning.png",
+   "kind": "writes"
+  },
+  {
+   "source": "notebooks/chunk61_radiation_cnn_any_grid.ipynb",
+   "target": "artifact:ch61_metrics.csv",
+   "kind": "writes"
+  },
+  {
+   "source": "notebooks/chunk61_radiation_cnn_any_grid.ipynb",
+   "target": "artifact:ch61_paired.csv",
+   "kind": "writes"
+  },
+  {
+   "source": "notebooks/chunk61_radiation_cnn_any_grid.ipynb",
+   "target": "artifact:ch61_per_sample.parquet",
+   "kind": "writes"
+  },
+  {
+   "source": "notebooks/chunk61_radiation_cnn_any_grid.ipynb",
+   "target": "artifact:ch61_pipeline.csv",
+   "kind": "writes"
+  },
+  {
+   "source": "notebooks/chunk61_radiation_cnn_any_grid.ipynb",
+   "target": "artifact:ch61_report.md",
+   "kind": "writes"
+  },
+  {
+   "source": "notebooks/chunk61_radiation_cnn_any_grid.ipynb",
+   "target": "artifact:ch61_{}.pt",
+   "kind": "produces"
+  },
+  {
+   "source": "notebooks/chunk61_radiation_cnn_any_grid.ipynb",
+   "target": "artifact:indices.json",
+   "kind": "reads"
+  },
+  {
+   "source": "notebooks/chunk61_radiation_cnn_any_grid.ipynb",
+   "target": "artifact:processed_25x25.zip",
+   "kind": "reads"
+  },
+  {
+   "source": "notebooks/chunk61_radiation_cnn_any_grid.ipynb",
+   "target": "artifact:s11_{}.npy",
+   "kind": "reads"
+  },
+  {
+   "source": "notebooks/chunk61_radiation_cnn_any_grid.ipynb",
+   "target": "artifact:sample_{}.pt",
+   "kind": "reads"
+  },
+  {
+   "source": "notebooks/chunk61_radiation_cnn_any_grid.ipynb",
+   "target": "notebooks/chunk62_radiation_gnn_directional.ipynb",
+   "kind": "precedes"
+  },
+  {
+   "source": "notebooks/chunk61_radiation_cnn_any_grid.ipynb",
+   "target": "src/feed_component.py",
+   "kind": "imports"
+  },
+  {
+   "source": "notebooks/chunk61_radiation_cnn_any_grid.ipynb",
+   "target": "src/model.py",
+   "kind": "imports"
+  },
+  {
+   "source": "notebooks/chunk62_radiation_gnn_directional.ipynb",
+   "target": "artifact:ch59_per_sample.parquet",
+   "kind": "reads"
+  },
+  {
+   "source": "notebooks/chunk62_radiation_gnn_directional.ipynb",
+   "target": "artifact:ch61_metrics.csv",
+   "kind": "reads"
+  },
+  {
+   "source": "notebooks/chunk62_radiation_gnn_directional.ipynb",
+   "target": "artifact:ch62_curves.csv",
+   "kind": "writes"
+  },
+  {
+   "source": "notebooks/chunk62_radiation_gnn_directional.ipynb",
+   "target": "artifact:ch62_cuts.png",
+   "kind": "writes"
+  },
+  {
+   "source": "notebooks/chunk62_radiation_gnn_directional.ipynb",
+   "target": "artifact:ch62_learning.png",
+   "kind": "writes"
+  },
+  {
+   "source": "notebooks/chunk62_radiation_gnn_directional.ipynb",
+   "target": "artifact:ch62_metrics.csv",
+   "kind": "writes"
+  },
+  {
+   "source": "notebooks/chunk62_radiation_gnn_directional.ipynb",
+   "target": "artifact:ch62_per_sample.parquet",
+   "kind": "writes"
+  },
+  {
+   "source": "notebooks/chunk62_radiation_gnn_directional.ipynb",
+   "target": "artifact:ch62_report.md",
+   "kind": "writes"
+  },
+  {
+   "source": "notebooks/chunk62_radiation_gnn_directional.ipynb",
+   "target": "artifact:ch62_{}.csv",
+   "kind": "writes"
+  },
+  {
+   "source": "notebooks/chunk62_radiation_gnn_directional.ipynb",
+   "target": "artifact:ch62_{}.pt",
+   "kind": "produces"
+  },
+  {
+   "source": "notebooks/chunk62_radiation_gnn_directional.ipynb",
+   "target": "artifact:indices.json",
+   "kind": "reads"
+  },
+  {
+   "source": "notebooks/chunk62_radiation_gnn_directional.ipynb",
+   "target": "artifact:processed_25x25.zip",
+   "kind": "reads"
+  },
+  {
+   "source": "notebooks/chunk62_radiation_gnn_directional.ipynb",
+   "target": "artifact:s11_{}.npy",
+   "kind": "reads"
+  },
+  {
+   "source": "notebooks/chunk62_radiation_gnn_directional.ipynb",
+   "target": "artifact:sample_{}.pt",
+   "kind": "reads"
+  },
+  {
+   "source": "notebooks/chunk62_radiation_gnn_directional.ipynb",
+   "target": "notebooks/chunk63_radiation_gnn_40k.ipynb",
+   "kind": "precedes"
+  },
+  {
+   "source": "notebooks/chunk62_radiation_gnn_directional.ipynb",
+   "target": "src/feed_component.py",
+   "kind": "imports"
+  },
+  {
+   "source": "notebooks/chunk62_radiation_gnn_directional.ipynb",
+   "target": "src/model.py",
+   "kind": "imports"
+  },
+  {
+   "source": "notebooks/chunk63_radiation_gnn_40k.ipynb",
+   "target": "artifact:ch52_runs.csv",
+   "kind": "reads"
+  },
+  {
+   "source": "notebooks/chunk63_radiation_gnn_40k.ipynb",
+   "target": "artifact:ch63_curves.csv",
+   "kind": "writes"
+  },
+  {
+   "source": "notebooks/chunk63_radiation_gnn_40k.ipynb",
+   "target": "artifact:ch63_cuts.png",
+   "kind": "writes"
+  },
+  {
+   "source": "notebooks/chunk63_radiation_gnn_40k.ipynb",
+   "target": "artifact:ch63_learning.png",
+   "kind": "writes"
+  },
+  {
+   "source": "notebooks/chunk63_radiation_gnn_40k.ipynb",
+   "target": "artifact:ch63_metrics.csv",
+   "kind": "writes"
+  },
+  {
+   "source": "notebooks/chunk63_radiation_gnn_40k.ipynb",
+   "target": "artifact:ch63_per_sample.parquet",
+   "kind": "writes"
+  },
+  {
+   "source": "notebooks/chunk63_radiation_gnn_40k.ipynb",
+   "target": "artifact:ch63_report.md",
+   "kind": "writes"
+  },
+  {
+   "source": "notebooks/chunk63_radiation_gnn_40k.ipynb",
+   "target": "artifact:ch63_{}.csv",
+   "kind": "writes"
+  },
+  {
+   "source": "notebooks/chunk63_radiation_gnn_40k.ipynb",
+   "target": "artifact:ch63_{}.pt",
+   "kind": "produces"
+  },
+  {
+   "source": "notebooks/chunk63_radiation_gnn_40k.ipynb",
+   "target": "artifact:indices.json",
+   "kind": "reads"
+  },
+  {
+   "source": "notebooks/chunk63_radiation_gnn_40k.ipynb",
+   "target": "artifact:s11_{}.npy",
+   "kind": "reads"
+  },
+  {
+   "source": "notebooks/chunk63_radiation_gnn_40k.ipynb",
+   "target": "artifact:seed_mask_25.npy",
+   "kind": "reads"
+  },
+  {
+   "source": "notebooks/chunk63_radiation_gnn_40k.ipynb",
+   "target": "notebooks/chunk64_radiation_gnn_frequency_finetune.ipynb",
+   "kind": "precedes"
+  },
+  {
+   "source": "notebooks/chunk63_radiation_gnn_40k.ipynb",
+   "target": "src/feed_component.py",
+   "kind": "imports"
+  },
+  {
+   "source": "notebooks/chunk63_radiation_gnn_40k.ipynb",
+   "target": "src/model.py",
+   "kind": "imports"
+  },
+  {
+   "source": "notebooks/chunk64_radiation_gnn_frequency_finetune.ipynb",
+   "target": "artifact:ch52_runs.csv",
+   "kind": "reads"
+  },
+  {
+   "source": "notebooks/chunk64_radiation_gnn_frequency_finetune.ipynb",
+   "target": "artifact:ch64_curves.csv",
+   "kind": "writes"
+  },
+  {
+   "source": "notebooks/chunk64_radiation_gnn_frequency_finetune.ipynb",
+   "target": "artifact:ch64_per_sample.parquet",
+   "kind": "writes"
+  },
+  {
+   "source": "notebooks/chunk64_radiation_gnn_frequency_finetune.ipynb",
+   "target": "artifact:ch64_report.md",
+   "kind": "writes"
+  },
+  {
+   "source": "notebooks/chunk64_radiation_gnn_frequency_finetune.ipynb",
+   "target": "artifact:ch64_validation.png",
+   "kind": "writes"
+  },
+  {
+   "source": "notebooks/chunk64_radiation_gnn_frequency_finetune.ipynb",
+   "target": "artifact:ch64_{}.csv",
+   "kind": "writes"
+  },
+  {
+   "source": "notebooks/chunk64_radiation_gnn_frequency_finetune.ipynb",
+   "target": "artifact:ch64_{}.pt",
+   "kind": "produces"
+  },
+  {
+   "source": "notebooks/chunk64_radiation_gnn_frequency_finetune.ipynb",
+   "target": "artifact:indices.json",
+   "kind": "reads"
+  },
+  {
+   "source": "notebooks/chunk64_radiation_gnn_frequency_finetune.ipynb",
+   "target": "artifact:s11_{}.npy",
+   "kind": "reads"
+  },
+  {
+   "source": "notebooks/chunk64_radiation_gnn_frequency_finetune.ipynb",
+   "target": "artifact:seed_mask_25.npy",
+   "kind": "reads"
+  },
+  {
+   "source": "notebooks/chunk64_radiation_gnn_frequency_finetune.ipynb",
+   "target": "notebooks/chunk65_radiation_replay_finetune.ipynb",
+   "kind": "precedes"
+  },
+  {
+   "source": "notebooks/chunk64_radiation_gnn_frequency_finetune.ipynb",
+   "target": "src/feed_component.py",
+   "kind": "imports"
+  },
+  {
+   "source": "notebooks/chunk64_radiation_gnn_frequency_finetune.ipynb",
+   "target": "src/model.py",
+   "kind": "imports"
+  },
+  {
+   "source": "notebooks/chunk65_radiation_replay_finetune.ipynb",
+   "target": "artifact:ch51_manifest.parquet",
+   "kind": "reads"
+  },
+  {
+   "source": "notebooks/chunk65_radiation_replay_finetune.ipynb",
+   "target": "artifact:ch52_runs.csv",
+   "kind": "reads"
+  },
+  {
+   "source": "notebooks/chunk65_radiation_replay_finetune.ipynb",
+   "target": "artifact:ch65_curves.csv",
+   "kind": "writes"
+  },
+  {
+   "source": "notebooks/chunk65_radiation_replay_finetune.ipynb",
+   "target": "artifact:ch65_ft{}.pt",
+   "kind": "produces"
+  },
+  {
+   "source": "notebooks/chunk65_radiation_replay_finetune.ipynb",
+   "target": "artifact:ch65_per_sample.parquet",
+   "kind": "writes"
+  },
+  {
+   "source": "notebooks/chunk65_radiation_replay_finetune.ipynb",
+   "target": "artifact:ch65_report.md",
+   "kind": "writes"
+  },
+  {
+   "source": "notebooks/chunk65_radiation_replay_finetune.ipynb",
+   "target": "artifact:ch65_s11_step.csv",
+   "kind": "writes"
+  },
+  {
+   "source": "notebooks/chunk65_radiation_replay_finetune.ipynb",
+   "target": "artifact:ch65_validation.png",
+   "kind": "writes"
+  },
+  {
+   "source": "notebooks/chunk65_radiation_replay_finetune.ipynb",
+   "target": "artifact:ch65_{}.csv",
+   "kind": "writes"
+  },
+  {
+   "source": "notebooks/chunk65_radiation_replay_finetune.ipynb",
+   "target": "artifact:indices.json",
+   "kind": "reads"
+  },
+  {
+   "source": "notebooks/chunk65_radiation_replay_finetune.ipynb",
+   "target": "artifact:s11_ch52.npz",
+   "kind": "reads"
+  },
+  {
+   "source": "notebooks/chunk65_radiation_replay_finetune.ipynb",
+   "target": "artifact:s11_{}.npy",
+   "kind": "reads"
+  },
+  {
+   "source": "notebooks/chunk65_radiation_replay_finetune.ipynb",
+   "target": "artifact:seed_mask_{}.npy",
+   "kind": "reads"
+  },
+  {
+   "source": "notebooks/chunk65_radiation_replay_finetune.ipynb",
+   "target": "artifact:selection.csv",
+   "kind": "reads"
+  },
+  {
+   "source": "notebooks/chunk65_radiation_replay_finetune.ipynb",
+   "target": "notebooks/chunk66_ro3006_s11_dip_weight.ipynb",
+   "kind": "precedes"
+  },
+  {
+   "source": "notebooks/chunk65_radiation_replay_finetune.ipynb",
+   "target": "src/feed_component.py",
+   "kind": "imports"
+  },
+  {
+   "source": "notebooks/chunk65_radiation_replay_finetune.ipynb",
+   "target": "src/model.py",
+   "kind": "imports"
+  },
+  {
+   "source": "notebooks/chunk66_ro3006_s11_dip_weight.ipynb",
+   "target": "artifact:ch55_{}_{}.json",
+   "kind": "reads"
+  },
+  {
+   "source": "notebooks/chunk66_ro3006_s11_dip_weight.ipynb",
+   "target": "artifact:ch56_ro3006_s11_mean.npy",
+   "kind": "reads"
+  },
+  {
+   "source": "notebooks/chunk66_ro3006_s11_dip_weight.ipynb",
+   "target": "artifact:ch56_ro3006_s11_std.npy",
+   "kind": "reads"
+  },
+  {
+   "source": "notebooks/chunk66_ro3006_s11_dip_weight.ipynb",
+   "target": "artifact:ch66_{}.pt",
+   "kind": "reads"
+  },
+  {
+   "source": "notebooks/chunk66_ro3006_s11_dip_weight.ipynb",
+   "target": "artifact:extra{}.npz",
+   "kind": "reads"
+  },
+  {
+   "source": "notebooks/chunk66_ro3006_s11_dip_weight.ipynb",
+   "target": "artifact:indices.json",
+   "kind": "reads"
+  },
+  {
+   "source": "notebooks/chunk66_ro3006_s11_dip_weight.ipynb",
+   "target": "artifact:s11_mean.npy",
+   "kind": "reads"
+  },
+  {
+   "source": "notebooks/chunk66_ro3006_s11_dip_weight.ipynb",
+   "target": "artifact:s11_std.npy",
+   "kind": "reads"
+  },
+  {
+   "source": "notebooks/chunk66_ro3006_s11_dip_weight.ipynb",
+   "target": "artifact:{}.npz",
+   "kind": "reads"
+  },
+  {
+   "source": "notebooks/chunk66_ro3006_s11_dip_weight.ipynb",
+   "target": "notebooks/chunk67_ro3006_s11_resonance_layer.ipynb",
+   "kind": "precedes"
+  },
+  {
+   "source": "notebooks/chunk67_ro3006_s11_resonance_layer.ipynb",
+   "target": "artifact:ch51_manifest.parquet",
+   "kind": "reads"
+  },
+  {
+   "source": "notebooks/chunk67_ro3006_s11_resonance_layer.ipynb",
+   "target": "artifact:ch55_{}_{}.json",
+   "kind": "reads"
+  },
+  {
+   "source": "notebooks/chunk67_ro3006_s11_resonance_layer.ipynb",
+   "target": "artifact:ch56_ro3006_s11_mean.npy",
+   "kind": "reads"
+  },
+  {
+   "source": "notebooks/chunk67_ro3006_s11_resonance_layer.ipynb",
+   "target": "artifact:ch56_ro3006_s11_std.npy",
+   "kind": "reads"
+  },
+  {
+   "source": "notebooks/chunk67_ro3006_s11_resonance_layer.ipynb",
+   "target": "artifact:ch67_{}.pt",
+   "kind": "produces"
+  },
+  {
+   "source": "notebooks/chunk67_ro3006_s11_resonance_layer.ipynb",
+   "target": "artifact:extra{}.npz",
+   "kind": "reads"
+  },
+  {
+   "source": "notebooks/chunk67_ro3006_s11_resonance_layer.ipynb",
+   "target": "artifact:indices.json",
+   "kind": "reads"
+  },
+  {
+   "source": "notebooks/chunk67_ro3006_s11_resonance_layer.ipynb",
+   "target": "artifact:repair{}.npy",
+   "kind": "writes"
+  },
+  {
+   "source": "notebooks/chunk67_ro3006_s11_resonance_layer.ipynb",
+   "target": "artifact:res{}.npz",
+   "kind": "reads"
+  },
+  {
+   "source": "notebooks/chunk67_ro3006_s11_resonance_layer.ipynb",
+   "target": "artifact:s11_mean.npy",
+   "kind": "reads"
+  },
+  {
+   "source": "notebooks/chunk67_ro3006_s11_resonance_layer.ipynb",
+   "target": "artifact:s11_std.npy",
+   "kind": "reads"
+  },
+  {
+   "source": "notebooks/chunk67_ro3006_s11_resonance_layer.ipynb",
+   "target": "artifact:{}.npz",
+   "kind": "reads"
+  },
+  {
+   "source": "notebooks/chunk67_ro3006_s11_resonance_layer.ipynb",
+   "target": "artifact:{}x{}_ro3006.npz",
+   "kind": "reads"
+  },
+  {
+   "source": "notebooks/chunk67_ro3006_s11_resonance_layer.ipynb",
+   "target": "notebooks/chunk68_radiation_ro3006.ipynb",
+   "kind": "precedes"
+  },
+  {
+   "source": "notebooks/chunk68_radiation_ro3006.ipynb",
+   "target": "artifact:ch67_{}x{}.pt",
+   "kind": "reads"
+  },
+  {
+   "source": "notebooks/chunk68_radiation_ro3006.ipynb",
+   "target": "artifact:ch68_curves.csv",
+   "kind": "writes"
+  },
+  {
+   "source": "notebooks/chunk68_radiation_ro3006.ipynb",
+   "target": "artifact:ch68_ft{}.pt",
+   "kind": "produces"
+  },
+  {
+   "source": "notebooks/chunk68_radiation_ro3006.ipynb",
+   "target": "artifact:ch68_per_sample.parquet",
+   "kind": "writes"
+  },
+  {
+   "source": "notebooks/chunk68_radiation_ro3006.ipynb",
+   "target": "artifact:ch68_report.md",
+   "kind": "writes"
+  },
+  {
+   "source": "notebooks/chunk68_radiation_ro3006.ipynb",
+   "target": "artifact:ch68_s11_step.csv",
+   "kind": "writes"
+  },
+  {
+   "source": "notebooks/chunk68_radiation_ro3006.ipynb",
+   "target": "artifact:ch68_validation.png",
+   "kind": "writes"
+  },
+  {
+   "source": "notebooks/chunk68_radiation_ro3006.ipynb",
+   "target": "artifact:ch68_{}.csv",
+   "kind": "writes"
+  },
+  {
+   "source": "notebooks/chunk68_radiation_ro3006.ipynb",
+   "target": "artifact:extra{}.npz",
+   "kind": "reads"
+  },
+  {
+   "source": "notebooks/chunk68_radiation_ro3006.ipynb",
+   "target": "artifact:indices.json",
+   "kind": "reads"
+  },
+  {
+   "source": "notebooks/chunk68_radiation_ro3006.ipynb",
+   "target": "artifact:s11_ch52.npz",
+   "kind": "reads"
+  },
+  {
+   "source": "notebooks/chunk68_radiation_ro3006.ipynb",
+   "target": "artifact:selection.csv",
+   "kind": "reads"
+  },
+  {
+   "source": "notebooks/chunk68_radiation_ro3006.ipynb",
+   "target": "notebooks/chunk69_antenna_parameters.ipynb",
+   "kind": "precedes"
+  },
+  {
+   "source": "notebooks/chunk68_radiation_ro3006.ipynb",
+   "target": "src/feed_component.py",
+   "kind": "imports"
+  },
+  {
+   "source": "notebooks/chunk68_radiation_ro3006.ipynb",
+   "target": "src/model.py",
+   "kind": "imports"
+  },
+  {
+   "source": "notebooks/chunk69_antenna_parameters.ipynb",
+   "target": "artifact:pred_{}.npz",
+   "kind": "reads"
   },
   {
    "source": "notebooks/chunk_seed_stability.ipynb",

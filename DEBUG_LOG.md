@@ -24,6 +24,60 @@ hypotheses** on the same failure, stop and report this log to the user.
 
 ## Entries
 
+### 2026-12-30: C65.3: new patterns of the other grids differ from the saved gains
+
+- **Status:** closed for 35x35; 12x12 and 15x15 need a second pass for narrow-band antennas
+- **Symptom:** peak gains of the new 12x12 / 15x15 patterns differ from `res_gains` by up to 5.3 dB (25x25: 0.04 dB); a few
+  35x35 and 45x45 antennas differ by up to 3 dB.
+- **Reproducer:** S11 solved at the generator's own sweep points (every 0.1 GHz) against the saved curve: 25x25 agrees to
+  1e-4 dB, 12x12 is 0.018 dB too high and 35x35 0.040 dB too low at 2 GHz.
+- **Hypotheses:**
+  1. Another simulator version was used in October. **refuted**: the April 35x35 files show the same difference.
+  2. The pixel size or overlap differs (tested: many sizes, 1.01 and 1.02 overlap, finer mesh). **refuted**: none matches.
+  3. The feed scales with the pixel. **confirmed**: with a feed of half a pixel both 35x35 sets agree within 7e-4 dB.
+- **Root cause:** `generate_patterns_25x25.m` used the 25x25 feed (1 mm, the toolbox default) for every grid. The other
+  grids were generated with a feed of half a pixel.
+- **Fix:** `FeedDiameter` = half a pixel for every grid except 25x25.
+- **Verification:** 300 antennas of 35x35: largest gain difference 0.016 dB, none above 0.05 dB (22 of 300 before).
+  12x12 and 15x15 still react to rounding, because their mesh is coarse; `realign_patterns.m` repeats their outliers at the
+  resonance the solver finds (40 tried: 37 closer to the saved gain).
+
+### 2026-12-29: C63.3: wrong gradients on the RX 6600 XT
+
+- **Status:** closed (worked around; the library fault itself is AMD's)
+- **Symptom:** with torch 2.11.0+rocm7.13.0 on Windows, the radiation GNN gives the same outputs and loss as the
+  processor (within 5e-7) but wrong gradients: the error of the whole gradient is 380 times its size. No warning.
+- **Reproducer:** `local_tools/gpu_grad.py` (local only): the same weights and 32 real antennas on both devices,
+  against a double-precision processor run.
+- **Localised to:** the first two graph layers and the input layer, all on the 25x25 mesh; the coarser layers are right.
+- **Hypotheses:**
+  1. The strided slices of the coarsening step have a wrong backward pass. Check: every operation alone. **refuted**:
+     slices, padding, stacking, convolutions, einsum and softmax are all right.
+  2. MIOpen's batch norm is wrong at this size. Check: batch norm alone, with and without MIOpen. **confirmed**:
+     5 to 8% gradient error at 25x25 with MIOpen, about 1e-7 at 13x13 and 7x7 and with PyTorch's own version.
+- **Root cause:** the backward pass of MIOpen's batch norm on this card (gfx1032) for 25x25 inputs.
+- **Fix:** local GPU runs import `local_tools/safe_bn.py`, which runs batch norm with MIOpen switched off. Colab is not
+  affected.
+- **Verification:** whole-gradient error 2e-5 (311k) and 9e-6 (587k); 14 passes on 512 antennas give validation MSE 1.964
+  against 1.950 on the processor.
+
+### 2026-12-29: C62.5: the antenna selection stops on a damaged raw file
+
+- **Status:** closed (the damaged raw file itself is not repaired)
+- **Symptom:** `select_balanced_25x25.py` stopped with `zlib.error: Error -3 while decompressing data: incorrect data check`.
+- **Reproducer:** the selection command with `--all-single-band` and `--exclude` for the two earlier sets.
+- **Localised to:** one of the 99,833 raw 25x25 files: `Batch-1/Mat_Files/Antenna_Seed_12080.mat` (`sample_12065`).
+- **Hypotheses:**
+  1. The read failed temporarily. Check: read every file once and each failure three more times. **refuted**:
+     only this file fails, every time, with the same bytes.
+  2. The file is damaged on the disk but not needed. Check: look the antenna up in the earlier selections.
+     **confirmed**: it is in `25x25_balanced_extra_25k`, so it already has its pattern. It was readable on 2026-12-27;
+     its size and date look normal, Windows reports the disk as healthy, and no second copy was found.
+- **Root cause:** a damaged raw file, and a selector that opened files it was going to exclude anyway.
+- **Fix:** excluded antennas are no longer opened; damage in any other file still stops the selection. Regression test:
+  `test_select_balanced.py::test_a_damaged_file_stops_the_selection_unless_it_is_excluded`.
+- **Verification:** the selection gives 24,703 antennas, none in validation, test or the earlier sets.
+
 ### 2026-11-06: rename: live suite fails 50/50 against a local /graphpatch/ preview
 
 - **Status:** closed (test set-up; no product or test change)
