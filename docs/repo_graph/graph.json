@@ -3034,6 +3034,15 @@
    "summary_sha": null
   },
   {
+   "path": "artifact:ch67_{}.pt",
+   "type": "artifact",
+   "size": null,
+   "chunk": 67,
+   "external": true,
+   "summary": "",
+   "summary_sha": null
+  },
+  {
    "path": "artifact:cnn_split_indices.json",
    "type": "artifact",
    "size": null,
@@ -3188,6 +3197,24 @@
   },
   {
    "path": "artifact:raw_cache_{}x{}.pt",
+   "type": "artifact",
+   "size": null,
+   "chunk": null,
+   "external": true,
+   "summary": "",
+   "summary_sha": null
+  },
+  {
+   "path": "artifact:repair{}.npy",
+   "type": "artifact",
+   "size": null,
+   "chunk": 67,
+   "external": true,
+   "summary": "",
+   "summary_sha": null
+  },
+  {
+   "path": "artifact:res{}.npz",
    "type": "artifact",
    "size": null,
    "chunk": null,
@@ -3386,6 +3413,15 @@
   },
   {
    "path": "artifact:{}.pt",
+   "type": "artifact",
+   "size": null,
+   "chunk": null,
+   "external": true,
+   "summary": "",
+   "summary_sha": null
+  },
+  {
+   "path": "artifact:{}x{}_ro3006.npz",
    "type": "artifact",
    "size": null,
    "chunk": null,
@@ -5611,6 +5647,35 @@
    "writes": [],
    "summary": "Chunk 66 (run on the local RX 6600 XT): fine-tunes the RO3006 S11 heads for 12x12 and 35x35 with an extra loss term on the curve minimum and 25x25 air replay. The new dips are one-point needles at fixed frequencies; the unchanged Chunk 56/57 heads with lower limits chosen on validation (-1.08 and -4.72 dB) recognise 62% and 97% of the working antennas and are the better choice.",
    "summary_sha": "c35de11fac5e824c95c949e0001b43348ffe57e6"
+  },
+  {
+   "path": "notebooks/chunk67_ro3006_s11_resonance_layer.ipynb",
+   "type": "notebook",
+   "size": 217738,
+   "chunk": 67,
+   "sha": "3bcf6ed7ab7935cadaf9a3543b7d02c84c32ea93",
+   "cells": 22,
+   "code_cells": 15,
+   "src_imports": [],
+   "reads": [
+    "ch51_manifest.parquet",
+    "ch55_{}_{}.json",
+    "ch56_ro3006_s11_mean.npy",
+    "ch56_ro3006_s11_std.npy",
+    "extra{}.npz",
+    "indices.json",
+    "res{}.npz",
+    "s11_mean.npy",
+    "s11_std.npy",
+    "{}.npz",
+    "{}x{}_ro3006.npz"
+   ],
+   "writes": [
+    "ch67_{}.pt",
+    "repair{}.npy"
+   ],
+   "summary": "Chunk 67 (run on the local RX 6600 XT): repairs the RO3006 training dips with a resonance fit, pre-trains the direction-aware GNN on all air grids and calculates S11 from predicted resonances. At -10 dB it recognises 55.6% (12x12) and 98.0% (35x35) of the working test antennas with 5.2% and 10.8% false alarms; 12x12 dips above 2.5 GHz stay mostly unrecognised.",
+   "summary_sha": "3bcf6ed7ab7935cadaf9a3543b7d02c84c32ea93"
   },
   {
    "path": "notebooks/chunk_prereq_multigrid_cache.ipynb",
@@ -10909,6 +10974,76 @@
   {
    "source": "notebooks/chunk66_ro3006_s11_dip_weight.ipynb",
    "target": "artifact:{}.npz",
+   "kind": "reads"
+  },
+  {
+   "source": "notebooks/chunk66_ro3006_s11_dip_weight.ipynb",
+   "target": "notebooks/chunk67_ro3006_s11_resonance_layer.ipynb",
+   "kind": "precedes"
+  },
+  {
+   "source": "notebooks/chunk67_ro3006_s11_resonance_layer.ipynb",
+   "target": "artifact:ch51_manifest.parquet",
+   "kind": "reads"
+  },
+  {
+   "source": "notebooks/chunk67_ro3006_s11_resonance_layer.ipynb",
+   "target": "artifact:ch55_{}_{}.json",
+   "kind": "reads"
+  },
+  {
+   "source": "notebooks/chunk67_ro3006_s11_resonance_layer.ipynb",
+   "target": "artifact:ch56_ro3006_s11_mean.npy",
+   "kind": "reads"
+  },
+  {
+   "source": "notebooks/chunk67_ro3006_s11_resonance_layer.ipynb",
+   "target": "artifact:ch56_ro3006_s11_std.npy",
+   "kind": "reads"
+  },
+  {
+   "source": "notebooks/chunk67_ro3006_s11_resonance_layer.ipynb",
+   "target": "artifact:ch67_{}.pt",
+   "kind": "produces"
+  },
+  {
+   "source": "notebooks/chunk67_ro3006_s11_resonance_layer.ipynb",
+   "target": "artifact:extra{}.npz",
+   "kind": "reads"
+  },
+  {
+   "source": "notebooks/chunk67_ro3006_s11_resonance_layer.ipynb",
+   "target": "artifact:indices.json",
+   "kind": "reads"
+  },
+  {
+   "source": "notebooks/chunk67_ro3006_s11_resonance_layer.ipynb",
+   "target": "artifact:repair{}.npy",
+   "kind": "writes"
+  },
+  {
+   "source": "notebooks/chunk67_ro3006_s11_resonance_layer.ipynb",
+   "target": "artifact:res{}.npz",
+   "kind": "reads"
+  },
+  {
+   "source": "notebooks/chunk67_ro3006_s11_resonance_layer.ipynb",
+   "target": "artifact:s11_mean.npy",
+   "kind": "reads"
+  },
+  {
+   "source": "notebooks/chunk67_ro3006_s11_resonance_layer.ipynb",
+   "target": "artifact:s11_std.npy",
+   "kind": "reads"
+  },
+  {
+   "source": "notebooks/chunk67_ro3006_s11_resonance_layer.ipynb",
+   "target": "artifact:{}.npz",
+   "kind": "reads"
+  },
+  {
+   "source": "notebooks/chunk67_ro3006_s11_resonance_layer.ipynb",
+   "target": "artifact:{}x{}_ro3006.npz",
    "kind": "reads"
   },
   {
