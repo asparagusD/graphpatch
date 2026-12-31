@@ -3043,6 +3043,78 @@
    "summary_sha": null
   },
   {
+   "path": "artifact:ch67_{}x{}.pt",
+   "type": "artifact",
+   "size": null,
+   "chunk": 67,
+   "external": true,
+   "summary": "",
+   "summary_sha": null
+  },
+  {
+   "path": "artifact:ch68_curves.csv",
+   "type": "artifact",
+   "size": null,
+   "chunk": 68,
+   "external": true,
+   "summary": "",
+   "summary_sha": null
+  },
+  {
+   "path": "artifact:ch68_ft{}.pt",
+   "type": "artifact",
+   "size": null,
+   "chunk": 68,
+   "external": true,
+   "summary": "",
+   "summary_sha": null
+  },
+  {
+   "path": "artifact:ch68_per_sample.parquet",
+   "type": "artifact",
+   "size": null,
+   "chunk": 68,
+   "external": true,
+   "summary": "",
+   "summary_sha": null
+  },
+  {
+   "path": "artifact:ch68_report.md",
+   "type": "artifact",
+   "size": null,
+   "chunk": 68,
+   "external": true,
+   "summary": "",
+   "summary_sha": null
+  },
+  {
+   "path": "artifact:ch68_s11_step.csv",
+   "type": "artifact",
+   "size": null,
+   "chunk": 68,
+   "external": true,
+   "summary": "",
+   "summary_sha": null
+  },
+  {
+   "path": "artifact:ch68_validation.png",
+   "type": "artifact",
+   "size": null,
+   "chunk": 68,
+   "external": true,
+   "summary": "",
+   "summary_sha": null
+  },
+  {
+   "path": "artifact:ch68_{}.csv",
+   "type": "artifact",
+   "size": null,
+   "chunk": 68,
+   "external": true,
+   "summary": "",
+   "summary_sha": null
+  },
+  {
    "path": "artifact:cnn_split_indices.json",
    "type": "artifact",
    "size": null,
@@ -5678,6 +5750,37 @@
    "summary_sha": "3bcf6ed7ab7935cadaf9a3543b7d02c84c32ea93"
   },
   {
+   "path": "notebooks/chunk68_radiation_ro3006.ipynb",
+   "type": "notebook",
+   "size": 99935,
+   "chunk": 68,
+   "sha": "031f7c4aef2358e3042b1ec63d8406131833d2c8",
+   "cells": 28,
+   "code_cells": 13,
+   "src_imports": [
+    "src/feed_component.py",
+    "src/model.py"
+   ],
+   "reads": [
+    "ch67_{}x{}.pt",
+    "extra{}.npz",
+    "indices.json",
+    "s11_ch52.npz",
+    "selection.csv"
+   ],
+   "writes": [
+    "ch68_curves.csv",
+    "ch68_ft{}.pt",
+    "ch68_per_sample.parquet",
+    "ch68_report.md",
+    "ch68_s11_step.csv",
+    "ch68_validation.png",
+    "ch68_{}.csv"
+   ],
+   "summary": "Chunk 68 (run on the local RX 6600 XT): fine-tunes the 25x25 air radiation GNN per grid on simulated RO3006 gain patterns with air replay and tests the full RO3006 pipeline with the Chunk 67 S11 heads at -10 dB: test MSE 0.735 dB2 on 12x12 (56% pass) and 0.411 on 35x35 (98% pass).",
+   "summary_sha": "031f7c4aef2358e3042b1ec63d8406131833d2c8"
+  },
+  {
    "path": "notebooks/chunk_prereq_multigrid_cache.ipynb",
    "type": "notebook",
    "size": 7221,
@@ -5742,6 +5845,15 @@
    "sha": "bb6f5c8eb8dc29a4eb4b68fbebfed8d76f08020f",
    "summary": "MATLAB worker that rebuilds 25x25 air antennas from their saved patch_pattern (alternate.m geometry) and writes full-sphere directivity patterns (37 x 72, 5 degree steps) at each saved resonance, or at the lowest S11 if there is none; one patterns_<block>.mat per 50 antennas with sample_idx equal to the 25x25 graph number. No S11 sweep. Peak gain matches the saved res_gains to 0.014 dB on 60 test antennas. Takes the grid size N as an option (pixel = 32.375 mm / N, default 25). The feed is 1 mm for 25x25 and half a pixel for the other grids.",
    "summary_sha": "bb6f5c8eb8dc29a4eb4b68fbebfed8d76f08020f"
+  },
+  {
+   "path": "scripts/radiation_patterns/generate_patterns_ro3006.m",
+   "type": "other",
+   "size": 5000,
+   "chunk": null,
+   "sha": "3240e99891609b1d285714ba2236aa00ed2df333",
+   "summary": "MATLAB worker for the RO3006 antennas (12x12, 35x35): rebuilds the inset-fed geometry with copper and dielectric losses and saves the full-sphere gain pattern and efficiency at the saved resonance, with an optional S11 check.",
+   "summary_sha": "3240e99891609b1d285714ba2236aa00ed2df333"
   },
   {
    "path": "scripts/radiation_patterns/realign_patterns.m",
@@ -11045,6 +11157,81 @@
    "source": "notebooks/chunk67_ro3006_s11_resonance_layer.ipynb",
    "target": "artifact:{}x{}_ro3006.npz",
    "kind": "reads"
+  },
+  {
+   "source": "notebooks/chunk67_ro3006_s11_resonance_layer.ipynb",
+   "target": "notebooks/chunk68_radiation_ro3006.ipynb",
+   "kind": "precedes"
+  },
+  {
+   "source": "notebooks/chunk68_radiation_ro3006.ipynb",
+   "target": "artifact:ch67_{}x{}.pt",
+   "kind": "reads"
+  },
+  {
+   "source": "notebooks/chunk68_radiation_ro3006.ipynb",
+   "target": "artifact:ch68_curves.csv",
+   "kind": "writes"
+  },
+  {
+   "source": "notebooks/chunk68_radiation_ro3006.ipynb",
+   "target": "artifact:ch68_ft{}.pt",
+   "kind": "produces"
+  },
+  {
+   "source": "notebooks/chunk68_radiation_ro3006.ipynb",
+   "target": "artifact:ch68_per_sample.parquet",
+   "kind": "writes"
+  },
+  {
+   "source": "notebooks/chunk68_radiation_ro3006.ipynb",
+   "target": "artifact:ch68_report.md",
+   "kind": "writes"
+  },
+  {
+   "source": "notebooks/chunk68_radiation_ro3006.ipynb",
+   "target": "artifact:ch68_s11_step.csv",
+   "kind": "writes"
+  },
+  {
+   "source": "notebooks/chunk68_radiation_ro3006.ipynb",
+   "target": "artifact:ch68_validation.png",
+   "kind": "writes"
+  },
+  {
+   "source": "notebooks/chunk68_radiation_ro3006.ipynb",
+   "target": "artifact:ch68_{}.csv",
+   "kind": "writes"
+  },
+  {
+   "source": "notebooks/chunk68_radiation_ro3006.ipynb",
+   "target": "artifact:extra{}.npz",
+   "kind": "reads"
+  },
+  {
+   "source": "notebooks/chunk68_radiation_ro3006.ipynb",
+   "target": "artifact:indices.json",
+   "kind": "reads"
+  },
+  {
+   "source": "notebooks/chunk68_radiation_ro3006.ipynb",
+   "target": "artifact:s11_ch52.npz",
+   "kind": "reads"
+  },
+  {
+   "source": "notebooks/chunk68_radiation_ro3006.ipynb",
+   "target": "artifact:selection.csv",
+   "kind": "reads"
+  },
+  {
+   "source": "notebooks/chunk68_radiation_ro3006.ipynb",
+   "target": "src/feed_component.py",
+   "kind": "imports"
+  },
+  {
+   "source": "notebooks/chunk68_radiation_ro3006.ipynb",
+   "target": "src/model.py",
+   "kind": "imports"
   },
   {
    "source": "notebooks/chunk_seed_stability.ipynb",
