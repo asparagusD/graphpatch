@@ -3223,6 +3223,15 @@
    "summary_sha": null
   },
   {
+   "path": "artifact:pred_{}.npz",
+   "type": "artifact",
+   "size": null,
+   "chunk": null,
+   "external": true,
+   "summary": "",
+   "summary_sha": null
+  },
+  {
    "path": "artifact:processed_25x25.zip",
    "type": "artifact",
    "size": null,
@@ -5781,6 +5790,22 @@
    "summary_sha": "031f7c4aef2358e3042b1ec63d8406131833d2c8"
   },
   {
+   "path": "notebooks/chunk69_antenna_parameters.ipynb",
+   "type": "notebook",
+   "size": 259108,
+   "chunk": 69,
+   "sha": "73540b1f403a3f177951d0ee154e5d978a57f938",
+   "cells": 6,
+   "code_cells": 4,
+   "src_imports": [],
+   "reads": [
+    "pred_{}.npz"
+   ],
+   "writes": [],
+   "summary": "Chunk 69: errors of the full pipeline in peak gain, beam direction, beamwidth, front-to-back ratio and efficiency for five air grids and two RO3006 grids, from the finished models. Peak gain is within 0.03 to 0.05 dB in air and 0.16 to 0.17 dB on RO3006 on average.",
+   "summary_sha": "73540b1f403a3f177951d0ee154e5d978a57f938"
+  },
+  {
    "path": "notebooks/chunk_prereq_multigrid_cache.ipynb",
    "type": "notebook",
    "size": 7221,
@@ -5854,6 +5879,28 @@
    "sha": "3240e99891609b1d285714ba2236aa00ed2df333",
    "summary": "MATLAB worker for the RO3006 antennas (12x12, 35x35): rebuilds the inset-fed geometry with copper and dielectric losses and saves the full-sphere gain pattern and efficiency at the saved resonance, with an optional S11 check.",
    "summary_sha": "3240e99891609b1d285714ba2236aa00ed2df333"
+  },
+  {
+   "path": "scripts/radiation_patterns/pattern_parameters.py",
+   "type": "python",
+   "size": 2186,
+   "chunk": null,
+   "sha": "ef37a3881fdd1aad8c20b892b46a721a146ee965",
+   "imports": [
+    "numpy"
+   ],
+   "functions": [
+    "cut",
+    "beamwidth",
+    "direction",
+    "parameters"
+   ],
+   "classes": [],
+   "src_imports": [],
+   "reads": [],
+   "writes": [],
+   "summary": "Antenna parameters from full-sphere patterns in dBi: peak gain and direction, half-power beamwidth of the 0 and 90 degree cuts, front-to-back ratio, efficiency and directivity.",
+   "summary_sha": "ef37a3881fdd1aad8c20b892b46a721a146ee965"
   },
   {
    "path": "scripts/radiation_patterns/realign_patterns.m",
@@ -6002,6 +6049,32 @@
    "writes": [],
    "summary": "Pytest tests of the other-grid selection and launcher options: matching by pixels, class and duplicate filters, missing or mismatched antennas, file listing, and selections with processed graph numbers.",
    "summary_sha": "ecece4182a87dc14a8a3ee37920b351dfb1ef598"
+  },
+  {
+   "path": "scripts/radiation_patterns/test_pattern_parameters.py",
+   "type": "python",
+   "size": 2561,
+   "chunk": null,
+   "sha": "0f4de943e414969bd5863ad9723691474ca8187b",
+   "imports": [
+    "numpy",
+    "pattern_parameters",
+    "pytest"
+   ],
+   "functions": [
+    "db",
+    "test_weights_and_isotropic_pattern",
+    "test_cosine_beam",
+    "test_loss_lowers_gain_not_directivity",
+    "test_different_beamwidths_and_tilt",
+    "test_cut_order_and_mirror"
+   ],
+   "classes": [],
+   "src_imports": [],
+   "reads": [],
+   "writes": [],
+   "summary": "Tests of pattern_parameters.py on patterns with known answers (isotropic, cosine beam, loss, unequal beamwidths, tilted beam).",
+   "summary_sha": "0f4de943e414969bd5863ad9723691474ca8187b"
   },
   {
    "path": "scripts/radiation_patterns/test_run_patterns.py",
@@ -11225,6 +11298,11 @@
   },
   {
    "source": "notebooks/chunk68_radiation_ro3006.ipynb",
+   "target": "notebooks/chunk69_antenna_parameters.ipynb",
+   "kind": "precedes"
+  },
+  {
+   "source": "notebooks/chunk68_radiation_ro3006.ipynb",
    "target": "src/feed_component.py",
    "kind": "imports"
   },
@@ -11232,6 +11310,11 @@
    "source": "notebooks/chunk68_radiation_ro3006.ipynb",
    "target": "src/model.py",
    "kind": "imports"
+  },
+  {
+   "source": "notebooks/chunk69_antenna_parameters.ipynb",
+   "target": "artifact:pred_{}.npz",
+   "kind": "reads"
   },
   {
    "source": "notebooks/chunk_seed_stability.ipynb",
